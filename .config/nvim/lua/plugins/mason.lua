@@ -29,13 +29,6 @@ return {
                         "yaml-language-server",
                         "zls",
 
-                        -- DAP -------------------
-                        -- "chrome",
-                        "firefox-debug-adapter",
-                        -- "go-debug-adapter",
-                        "netcoredbg",
-                        -- "node2",
-
                         -- Linter ----------------
                         "shellcheck",
 

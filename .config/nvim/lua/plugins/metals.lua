@@ -1,25 +1,3 @@
-local setup_dap = function()
-    require("dap").configurations.scala = {
-        {
-            type = "scala",
-            request = "launch",
-            name = "RunOrTest",
-            metals = {
-                runType = "runOrTestFile",
-                --args = { "firstArg", "secondArg", "thirdArg" }, -- here just as an example
-            },
-        },
-        {
-            type = "scala",
-            request = "launch",
-            name = "Test Target",
-            metals = {
-                runType = "testTarget",
-            },
-        },
-    }
-end
-
 return {
     {
         "scalameta/nvim-metals",
@@ -44,10 +22,6 @@ return {
                 },
             }
 
-            metals_config.on_attach = function()
-                require("metals").setup_dap()
-            end
-
             return metals_config
         end,
         config = function(self, metals_config)
@@ -55,8 +29,6 @@ return {
 
             local capabilities = vim.lsp.protocol.make_client_capabilities()
             metals_config.capabilities = require("blink.cmp").get_lsp_capabilities(capabilities)
-
-            setup_dap()
 
             vim.api.nvim_create_autocmd("FileType", {
                 pattern = self.ft,
@@ -66,7 +38,5 @@ return {
                 group = nvim_metals_group,
             })
         end
-
-
     },
 }

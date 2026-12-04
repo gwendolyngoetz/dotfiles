@@ -28,7 +28,6 @@ extendedClientCapabilities.resolveAdditionalTextEditsSupport = true
 local project_name = vim.fn.fnamemodify(vim.fn.getcwd(), ":p:h:t")
 local workspace_dir = WORKSPACE_PATH .. project_name
 local mason_packages_dir = home .. "/.local/share/nvim/mason/packages"
-JAVA_DAP_ACTIVE = true
 
 local bundles = {
     vim.fn.glob(mason_packages_dir .. "/java-debug-adapter/extension/server/com.microsoft.java.debug.plugin-*.jar"),
