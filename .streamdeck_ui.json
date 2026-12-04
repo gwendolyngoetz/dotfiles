@@ -6,7 +6,7 @@
                 "0": {
                     "0": {
                         "icon": "/home/gwendolyn/.config/streamdeck/icons/streamdeck_key_swap_mon_1_2.png",
-                        "command": "i3-companion swap --output1=DisplayPort-0 --output2=DisplayPort-1",
+                        "command": "/home/gwendolyn/.config/sway/scripts/sway-companion.sh DP-1 DP-2",
                         "write": ""
                     },
                     "1": {
