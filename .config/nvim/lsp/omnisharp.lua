@@ -1,7 +1,7 @@
 ---@type vim.lsp.Config
 return {
     cmd = {
-        vim.fn.stdpath('data') .. '/mason/bin/omnisharp',
+        vim.fn.stdpath('data') .. '/mason/bin/OmniSharp',
         '-z', -- https://github.com/OmniSharp/omnisharp-vscode/pull/4300
         '--hostPID',
         tostring(vim.fn.getpid()),
