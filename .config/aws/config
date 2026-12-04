@@ -2,6 +2,6 @@
 region=us-west-2
 output=json
 
-[profile AWSAdministratorAccess]
+[profile civiform-dev]
 region=us-west-2
 output=json
