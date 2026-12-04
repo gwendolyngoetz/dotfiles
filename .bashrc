@@ -143,3 +143,14 @@ fi
 #     tmux attach-session -t $TMUX_SESSION || tmux new-session -s $TMUX_SESSION
 # fi
 
+
+# opencode
+export PATH=/home/gwendolyn/.opencode/bin:$PATH
+
+# pnpm
+export PNPM_HOME='/home/gwendolyn/.local/share/pnpm'
+case ":$PATH:" in
+  ":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+# pnpm end
