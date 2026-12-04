@@ -1,6 +1,6 @@
 return {
     {
-        "williamboman/mason.nvim",
+        "mason-org/mason.nvim",
         dependencies = {
             {
                 "WhoIsSethDaniel/mason-tool-installer.nvim",
@@ -20,7 +20,7 @@ return {
                         "lua-language-server",
                         -- "nginx-language-server",
                         -- "ocaml-lsp ",
-                        "omnisharp",
+                        { "omnisharp", version = "v1.39.15" },
                         "pyright",
                         "rust-analyzer",
                         "sqlls",
@@ -42,9 +42,9 @@ return {
                         "prettier",
                         "sql-formatter",
                         "stylua",
-                        "xmlformatter"
-                    }
-                }
+                        "xmlformatter",
+                    },
+                },
             },
         },
         opts = {
@@ -56,6 +56,6 @@ return {
                     package_uninstalled = "✗",
                 },
             },
-        }
+        },
     },
 }
