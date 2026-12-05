@@ -38,10 +38,10 @@ autocmd("BufWinEnter", {
     end,
 })
 
--- Highlight yanked text
-autocmd("TextYankPost", {
+-- Highlight yanked and put text
+autocmd({ "TextYankPost", "TextPutPost" }, {
     callback = function()
-        vim.hl.on_yank({ higroup = "Visual", timeout = 200 })
+        vim.hl.hl_op({ higroup = "Visual", timeout = 200 })
     end,
 })
 
