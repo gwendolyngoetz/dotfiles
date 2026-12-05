@@ -1,16 +1,29 @@
--- Use 'q' to quit from common plugins
-vim.api.nvim_create_autocmd({ "FileType" }, {
-    pattern = { "qf", "help", "man", "lspinfo", "spectre_panel", "lir" },
-    callback = function()
-        vim.cmd([[
-      nnoremap <silent> <buffer> q :close<CR>
-      set nobuflisted
-    ]])
+local group = vim.api.nvim_create_augroup("user-autocmds", { clear = true })
+local autocmd = function(event, opts)
+    vim.api.nvim_create_autocmd(event, vim.tbl_extend("force", { group = group }, opts))
+end
+
+-- Docker compose filetype (detection, not an autocmd)
+vim.filetype.add({
+    filename = {
+        ["compose.yaml"] = "yaml.docker-compose",
+        ["compose.yml"] = "yaml.docker-compose",
+        ["docker-compose.yaml"] = "yaml.docker-compose",
+        ["docker-compose.yml"] = "yaml.docker-compose",
+    },
+})
+
+-- Use 'q' to close helper windows
+autocmd("FileType", {
+    pattern = { "qf", "help", "man", "checkhealth", "spectre_panel", "lir" },
+    callback = function(ev)
+        vim.bo[ev.buf].buflisted = false
+        vim.keymap.set("n", "q", "<Cmd>close<CR>", { buffer = ev.buf, silent = true })
     end,
 })
 
--- Set wrap and spell in markdown and gitcommit
-vim.api.nvim_create_autocmd({ "FileType" }, {
+-- Wrap and spell for prose
+autocmd("FileType", {
     pattern = { "gitcommit", "markdown" },
     callback = function()
         vim.opt_local.wrap = true
@@ -18,83 +31,60 @@ vim.api.nvim_create_autocmd({ "FileType" }, {
     end,
 })
 
--- Reset filetype for docker compose files
-vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
-    pattern = { "compose.yaml", "compose.yml", "docker-compose.yaml", "docker-compose.yml" },
+-- Don't continue comments on new lines (runs after ftplugins reset it)
+autocmd("BufWinEnter", {
     callback = function()
-        vim.opt.filetype = "yaml.docker-compose"
+        vim.opt_local.formatoptions:remove({ "c", "r", "o" })
     end,
 })
 
--- Fixes Autocomment
-vim.api.nvim_create_autocmd({ "BufWinEnter" }, {
-    callback = function()
-        vim.cmd("set formatoptions-=cro")
-    end,
-})
-
--- Highlight Yanked Text
-vim.api.nvim_create_autocmd({ "TextYankPost" }, {
+-- Highlight yanked text
+autocmd("TextYankPost", {
     callback = function()
         vim.hl.on_yank({ higroup = "Visual", timeout = 200 })
     end,
 })
 
--- Hover diagnostics
-vim.api.nvim_create_autocmd("CursorHold", {
+-- Show diagnostics under the cursor
+autocmd("CursorHold", {
     callback = function()
-        local opts = {
+        vim.diagnostic.open_float({
             focusable = false,
-            close_events = { "BufLeave", "CursorMoved", "InsertEnter", "FocusLost" },
-            border = "rounded",
-            source = "always",
-            prefix = " ",
             scope = "cursor",
-        }
-        vim.diagnostic.open_float(nil, opts)
+            source = true,
+            prefix = " ",
+            border = "rounded",
+        })
     end,
 })
 
 -- LSP
-vim.api.nvim_create_autocmd("LspAttach", {
-    group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),
-    callback = function(event)
-        local map = function(keys, func, desc)
-            vim.keymap.set("n", keys, func, { buffer = event.buf, desc = "LSP: " .. desc })
+autocmd("LspAttach", {
+    callback = function(ev)
+        local client = vim.lsp.get_client_by_id(ev.data.client_id)
+        if not client then
+            return
         end
 
-        --  To jump back, press <C-t>.
-        map("gd", require("snacks.picker").lsp_definitions, "[G]oto [D]efinition")
-        map("gr", require("snacks.picker").lsp_references, "[G]oto [R]eferences")
-        map("gi", require("snacks.picker").lsp_implementations, "[G]oto [I]mplementation")
+        local picker = require("snacks.picker")
+        local map = function(keys, func, desc)
+            vim.keymap.set("n", keys, func, { buffer = ev.buf, desc = "LSP: " .. desc })
+        end
 
-        map("<leader>D", require("snacks.picker").lsp_type_definitions, "Type [D]efinition")
-        map("<leader>ds", require("snacks.picker").lsp_symbols, "[D]ocument [S]ymbols")
-        map("<leader>ws", require("snacks.picker").lsp_workspace_symbols, "[W]orkspace [S]ymbols")
-        map("<leader>lr", vim.lsp.buf.rename, "Rename")
-        map("<leader>ca", vim.lsp.buf.code_action, "[C]ode [A]ction")
-        map("K", vim.lsp.buf.hover, "Hover Documentation")
-        map("gD", vim.lsp.buf.declaration, "[G]oto [D]eclaration")
-
-        local client = vim.lsp.get_client_by_id(event.data.client_id)
+        map("gd", picker.lsp_definitions, "Goto definition")
+        map("gD", vim.lsp.buf.declaration, "Goto declaration")
+        map("grr", picker.lsp_references, "Goto references")
+        map("gri", picker.lsp_implementations, "Goto implementation")
+        map("grt", picker.lsp_type_definitions, "Goto type definition")
+        map("<leader>ds", picker.lsp_symbols, "Document symbols")
+        map("<leader>ws", picker.lsp_workspace_symbols, "Workspace symbols")
 
         if client:supports_method("textDocument/foldingRange") then
-            local win = vim.api.nvim_get_current_win()
-            vim.wo[win][0].foldexpr = "v:lua.vim.lsp.foldexpr()"
+            local win = vim.fn.bufwinid(ev.buf)
+            if win ~= -1 then
+                vim.wo[win][0].foldmethod = "expr"
+                vim.wo[win][0].foldexpr = "v:lua.vim.lsp.foldexpr()"
+            end
         end
-
-        -- -- Enable CodeLens if supported by the server
-        -- if client.server_capabilities.codeLensProvider then
-        --     -- Add keybinding to manually refresh CodeLens
-        --     local opts = { buffer = event.buf, noremap = true, silent = true }
-        --     vim.keymap.set('n', '<leader>cl', vim.lsp.codelens.run, opts)
-        --     vim.keymap.set('n', '<leader>cr', vim.lsp.codelens.refresh, opts)
-
-        --     -- Automatically show CodeLens
-        --     vim.api.nvim_create_autocmd({ "BufEnter", "CursorHold", "InsertLeave" }, {
-        --         buffer = event.buf,
-        --         callback = vim.lsp.codelens.refresh
-        --     })
-        -- end
     end,
 })
