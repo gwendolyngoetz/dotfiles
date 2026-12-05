@@ -61,8 +61,14 @@ vim.g.python3_host_prog = "/usr/bin/python3"
 vim.g.netrw_banner = 0
 
 function _G.custom_foldtext()
+    local foldicon = ""
     local line = vim.fn.getline(vim.v.foldstart)
-    return "" .. string.sub(tostring(line), 2)
+
+    if line:match("^%s") then
+        return foldicon .. line:sub(2)
+    end
+
+    return foldicon .. " " .. line
 end
 
 --vim.opt.viewoptions:remove("options")
