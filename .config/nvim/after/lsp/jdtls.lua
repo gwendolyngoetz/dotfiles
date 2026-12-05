@@ -6,8 +6,10 @@
 local lombok = vim.fn.stdpath("data") .. "/mason/packages/jdtls/lombok.jar"
 
 local root_markers = {
-    -- Multi-module projects first, so a submodule's pom.xml doesn't win.
-    { "mvnw", "gradlew", "settings.gradle", "settings.gradle.kts" },
+    -- Multi-module projects first, so a submodule's pom.xml doesn't win. build.sbt
+    -- covers Play/sbt projects, which jdtls opens through the .project/.classpath
+    -- files sbt-eclipse generates.
+    { "mvnw", "gradlew", "settings.gradle", "settings.gradle.kts", "build.sbt" },
     { "pom.xml", "build.gradle", "build.gradle.kts", "build.xml" },
     { ".git" },
 }
