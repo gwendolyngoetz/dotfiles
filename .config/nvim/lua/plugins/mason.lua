@@ -21,6 +21,7 @@ return {
                         -- "nginx-language-server",
                         -- "ocaml-lsp ",
                         { "omnisharp", version = "v1.39.15" },
+                        "postgres-language-server",
                         "pyright",
                         "rust-analyzer",
                         "sqlls",
