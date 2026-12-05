@@ -24,7 +24,6 @@ return {
                         "postgres-language-server",
                         "pyright",
                         "rust-analyzer",
-                        "sqlls",
                         "terraform-ls",
                         "typescript-language-server",
                         "yaml-language-server",
