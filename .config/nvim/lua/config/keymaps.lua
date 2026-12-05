@@ -30,8 +30,8 @@ vim.keymap.set("n", "<S-l>", "<cmd>bnext<CR>", { desc = "Navigate to next buffer
 vim.keymap.set("n", "<S-h>", "<cmd>bprevious<CR>", { desc = "Navigate to the previous buffer" })
 
 -- Move text up and down
-vim.keymap.set("n", "<A-j>", "<Esc><cmd>m .+1<CR>==gi", { desc = "Move line down" })
-vim.keymap.set("n", "<A-k>", "<Esc><cmd>m .-2<CR>==gi", { desc = "Move line up" })
+vim.keymap.set("n", "<A-j>", "<cmd>m .+1<CR>==", { desc = "Move line down" })
+vim.keymap.set("n", "<A-k>", "<cmd>m .-2<CR>==", { desc = "Move line up" })
 
 -- Clear highlights
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear highlights" })
