@@ -37,8 +37,8 @@ vim.keymap.set("n", "<A-k>", "<cmd>m .-2<CR>==", { desc = "Move line up" })
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear highlights" })
 
 -- Close buffers
-vim.keymap.set("n", "<S-q>", "<cmd>Bdelete!<CR>", { desc = "Close buffer" })
-vim.keymap.set("n", "<S-w>", "<cmd>Bdelete<CR>", { desc = "Close buffer" })
+vim.keymap.set("n", "<leader>bD", "<cmd>Bdelete!<CR>", { desc = "Close buffer" })
+vim.keymap.set("n", "<leader>bd", "<cmd>Bdelete<CR>", { desc = "Close buffer" })
 
 -- Better paste
 vim.keymap.set("v", "p", '"_dP', { desc = "Paste" })
