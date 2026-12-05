@@ -20,7 +20,7 @@ vim.lsp.enable({
     "bashls",
     "cssls",
     "eslint",
-    "dockercompose_ls",
+    "docker_compose_language_service",
     "dockerls",
     "gopls",
     "html",
