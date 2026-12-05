@@ -46,7 +46,6 @@ vim.opt.wrap = false
 vim.opt.writebackup = false
 vim.opt.iskeyword:append("-")
 vim.opt.shortmess:append("c")
-vim.opt.shortmess:remove("F") -- Disable for Metals
 vim.opt.whichwrap:append("<,>,[,]")
 
 -- Must set leader and localleader before plugins
