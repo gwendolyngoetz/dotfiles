@@ -1,5 +1,4 @@
 local prettier = { "prettierd", "prettier", stop_after_first = true }
--- local prettier = { "prettierd", "eslint_d" }
 
 return {
     "stevearc/conform.nvim",
@@ -43,7 +42,4 @@ return {
             lsp_format = "fallback",
         },
     },
-    -- keys = {
-    --     { "<leader>f", "<cmd>lua require('conform').format()<CR>", desc = "Format" }
-    -- }
 }
