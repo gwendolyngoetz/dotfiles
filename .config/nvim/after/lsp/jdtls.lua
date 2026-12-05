@@ -8,13 +8,11 @@ local lombok = vim.fn.stdpath("data") .. "/mason/packages/jdtls/lombok.jar"
 local root_markers = {
     -- Multi-module projects first, so a submodule's pom.xml doesn't win. build.sbt
     -- covers Play/sbt projects, which jdtls opens through the .project/.classpath
-    -- files sbt-eclipse generates.
-    { "mvnw", "gradlew", "settings.gradle", "settings.gradle.kts", "build.sbt" },
+    -- files sbt-eclipse generates. .git catches multi-module Maven repos without
+    -- mvnw, where the parent pom.xml can't be told apart from a submodule's.
+    { "mvnw", "gradlew", "settings.gradle", "settings.gradle.kts", "build.sbt", ".git" },
     { "pom.xml", "build.gradle", "build.gradle.kts", "build.xml" },
-    { ".git" },
 }
-
-local ok, extended_capabilities = pcall(require, "jdtls.capabilities")
 
 ---@type vim.lsp.Config
 return {
@@ -55,10 +53,6 @@ return {
             desc = "LSP: Goto definition (Play routes to controller)",
         })
     end,
-
-    init_options = {
-        extendedClientCapabilities = ok and extended_capabilities or nil,
-    },
 
     settings = {
         java = {
