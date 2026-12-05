@@ -1,12 +1,11 @@
 local config = function()
-    local helpers = require("config.helpers")
-
-    local packageColors = helpers.require("tokyonight.colors")
-    if not packageColors then
+    local ok, tokyonight_colors = pcall(require, "tokyonight.colors")
+    if not ok then
+        vim.notify("Missing module: tokyonight.colors")
         return
     end
 
-    local colors = packageColors.setup()
+    local colors = tokyonight_colors.setup()
 
     require("scrollbar").setup({
         marks = {
