@@ -114,15 +114,15 @@ local config = {
             -- BEGIN CRUCIAL
             project = {
                 sourcePaths = {
-                    'app',
+                    "app",
                     -- 'target/scala-2.13/classes',
-                    'target/scala-2.13/src_managed/main',
-                    'target/scala-2.13/routes/main',
+                    "target/scala-2.13/src_managed/main",
+                    "target/scala-2.13/routes/main",
                 },
                 resourcePaths = {
-                    'conf',
-                    'public'
-                }
+                    "conf",
+                    "public",
+                },
             },
             -- END CRUCIAL
             implementationsCodeLens = {
@@ -211,8 +211,6 @@ local opts = { silent = true }
 keymap("n", "<leader>jo", "<Cmd>lua require'jdtls'.organize_imports()<CR>", opts)
 keymap("n", "<leader>jv", "<Cmd>lua require('jdtls').extract_variable()<CR>", opts)
 keymap("n", "<leader>jc", "<Cmd>lua require('jdtls').extract_constant()<CR>", opts)
-keymap("n", "<leader>jt", "<Cmd>lua require'jdtls'.test_nearest_method()<CR>", opts)
-keymap("n", "<leader>jT", "<Cmd>lua require'jdtls'.test_class()<CR>", opts)
 keymap("n", "<leader>ju", "<Cmd>JdtUpdateConfig<CR>", opts)
 
 keymap("v", "<leader>jv", "<Esc><Cmd>lua require('jdtls').extract_variable(true)<CR>", opts)
