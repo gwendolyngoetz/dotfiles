@@ -1,8 +1,8 @@
 ---@type vim.lsp.Config
 return {
-    cmd = { vim.fn.stdpath('data') .. '/mason/bin/ocamllsp' },
-    filetypes = { 'ocaml', 'menhir', 'ocamlinterface', 'ocamllex', 'reason', 'dune' },
-    root_markers = { '.opam', 'esy.json', 'package.json', '.git', 'dune-project', 'dune-workspace' },
+    cmd = { vim.fn.stdpath("data") .. "/mason/bin/ocamllsp" },
+    filetypes = { "ocaml", "menhir", "ocamlinterface", "ocamllex", "reason", "dune" },
+    root_markers = { ".opam", "esy.json", "package.json", ".git", "dune-project", "dune-workspace" },
     settings = {
         Lua = {
             completion = {
@@ -16,14 +16,14 @@ return {
             },
             workspace = {
                 library = {
-                    vim.env.VIMRUNTIME
+                    vim.env.VIMRUNTIME,
                 },
             },
             telemetry = {
-                enable = false
-            }
-        }
-    }
+                enable = false,
+            },
+        },
+    },
 }
 
 -- vim.fn.stdpath('data') . '/mason/bin/lua-language-server'

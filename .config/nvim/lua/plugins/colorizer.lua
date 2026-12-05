@@ -2,7 +2,7 @@ return {
     {
         "catgoose/nvim-colorizer.lua",
         keys = {
-            { "<C-c>", "<cmd>ColorizerToggle<CR>", desc = "Toggle Colorizer" }
+            { "<C-c>", "<cmd>ColorizerToggle<CR>", desc = "Toggle Colorizer" },
         },
         opts = {
             filetypes = {
@@ -12,8 +12,8 @@ return {
             },
             user_default_options = {
                 css = true,
-                names = false
-            }
-        }
+                names = false,
+            },
+        },
     },
 }

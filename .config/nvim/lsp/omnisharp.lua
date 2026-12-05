@@ -1,17 +1,17 @@
 ---@type vim.lsp.Config
 return {
     cmd = {
-        vim.fn.stdpath('data') .. '/mason/bin/OmniSharp',
-        '-z', -- https://github.com/OmniSharp/omnisharp-vscode/pull/4300
-        '--hostPID',
+        vim.fn.stdpath("data") .. "/mason/bin/OmniSharp",
+        "-z", -- https://github.com/OmniSharp/omnisharp-vscode/pull/4300
+        "--hostPID",
         tostring(vim.fn.getpid()),
-        'DotNet:enablePackageRestore=false',
-        '--encoding',
-        'utf-8',
-        '--languageserver',
+        "DotNet:enablePackageRestore=false",
+        "--encoding",
+        "utf-8",
+        "--languageserver",
     },
-    filetypes = { 'cs' },
-    root_markers = { '.sln', '.csproj', 'omnisharp.json', 'function.json' },
+    filetypes = { "cs" },
+    root_markers = { ".sln", ".csproj", "omnisharp.json", "function.json" },
     settings = {
         FormattingOptions = {
             -- Enables support for reading code style, naming convention and analyzer
@@ -49,5 +49,5 @@ return {
             -- determining which version to use for project loading.
             IncludePrereleases = true,
         },
-    }
+    },
 }

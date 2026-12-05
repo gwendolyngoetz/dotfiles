@@ -12,6 +12,6 @@ return {
         opts = {
             background_colour = "Normal",
             max_width = 60,
-        }
+        },
     },
 }

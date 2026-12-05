@@ -1,50 +1,50 @@
 ---@type vim.lsp.Config
 return {
-    cmd = { vim.fn.stdpath('data') .. '/mason/bin/vscode-eslint-language-server', "--stdio" },
+    cmd = { vim.fn.stdpath("data") .. "/mason/bin/vscode-eslint-language-server", "--stdio" },
     filetypes = {
-        'javascript',
-        'javascriptreact',
-        'javascript.tsx',
-        'typescript',
-        'typescriptreact',
-        'typescript.tsx'
+        "javascript",
+        "javascriptreact",
+        "javascript.tsx",
+        "typescript",
+        "typescriptreact",
+        "typescript.tsx",
     },
     root_markers = {
-        '.eslintrc',
-        '.eslintrc.js',
-        '.eslintrc.cjs',
-        '.eslintrc.yaml',
-        '.eslintrc.yml',
-        '.eslintrc.json',
-        'eslint.config.js',
-        'eslint.config.mjs',
-        'eslint.config.cjs',
-        'eslint.config.ts',
-        'eslint.config.mts',
-        'eslint.config.cts',
+        ".eslintrc",
+        ".eslintrc.js",
+        ".eslintrc.cjs",
+        ".eslintrc.yaml",
+        ".eslintrc.yml",
+        ".eslintrc.json",
+        "eslint.config.js",
+        "eslint.config.mjs",
+        "eslint.config.cjs",
+        "eslint.config.ts",
+        "eslint.config.mts",
+        "eslint.config.cts",
     },
     settings = {
         codeAction = {
             disableRuleComment = {
                 enable = true,
-                location = "separateLine"
+                location = "separateLine",
             },
             showDocumentation = {
-                enable = true
-            }
+                enable = true,
+            },
         },
         codeActionOnSave = {
             enable = false,
-            mode = "all"
+            mode = "all",
         },
         experimental = {
-            useFlatConfig = false
+            useFlatConfig = false,
         },
         format = true,
         nodePath = "",
         onIgnoredFiles = "off",
         problems = {
-            shortenToSingleLine = false
+            shortenToSingleLine = false,
         },
         quiet = false,
         rulesCustomizations = {},
@@ -52,7 +52,7 @@ return {
         useESLintClass = false,
         validate = "on",
         workingDirectory = {
-            mode = "location"
-        }
-    }
+            mode = "location",
+        },
+    },
 }

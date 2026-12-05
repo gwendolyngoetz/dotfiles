@@ -23,7 +23,7 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
     pattern = { "compose.yaml", "compose.yml", "docker-compose.yaml", "docker-compose.yml" },
     callback = function()
         vim.opt.filetype = "yaml.docker-compose"
-    end
+    end,
 })
 
 -- Fixes Autocomment
@@ -55,7 +55,6 @@ vim.api.nvim_create_autocmd("CursorHold", {
     end,
 })
 
-
 -- LSP
 vim.api.nvim_create_autocmd("LspAttach", {
     group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),
@@ -79,11 +78,10 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
         local client = vim.lsp.get_client_by_id(event.data.client_id)
 
-        if client:supports_method('textDocument/foldingRange') then
+        if client:supports_method("textDocument/foldingRange") then
             local win = vim.api.nvim_get_current_win()
-            vim.wo[win][0].foldexpr = 'v:lua.vim.lsp.foldexpr()'
+            vim.wo[win][0].foldexpr = "v:lua.vim.lsp.foldexpr()"
         end
-
 
         -- -- Enable CodeLens if supported by the server
         -- if client.server_capabilities.codeLensProvider then

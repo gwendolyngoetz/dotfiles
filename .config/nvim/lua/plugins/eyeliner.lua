@@ -19,7 +19,7 @@ return {
             require("eyeliner").setup(opts)
         end,
         opts = {
-            highlight_on_key = true
-        }
+            highlight_on_key = true,
+        },
     },
 }

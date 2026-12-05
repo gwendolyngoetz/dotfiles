@@ -21,6 +21,6 @@ return {
                     text = icons.git.changedelete,
                 },
             },
-        }
+        },
     },
 }

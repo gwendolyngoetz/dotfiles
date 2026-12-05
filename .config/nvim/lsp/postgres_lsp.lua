@@ -1,8 +1,8 @@
 ---@type vim.lsp.Config
 return {
-    cmd = { vim.fn.stdpath('data') .. '/mason/bin/postgres-language-server', 'lsp-proxy' },
+    cmd = { vim.fn.stdpath("data") .. "/mason/bin/postgres-language-server", "lsp-proxy" },
     filetypes = {
-        'sql',
+        "sql",
     },
-    root_markers = { 'postgrestools.jsonc' },
+    root_markers = { "postgrestools.jsonc" },
 }
