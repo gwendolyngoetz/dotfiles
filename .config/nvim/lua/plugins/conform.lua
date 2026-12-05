@@ -35,7 +35,7 @@ return {
             terraform = { "terraform_fmt" },
             typescript = prettier,
             typescriptreact = prettier,
-            xml = { "xmlformat" },
+            xml = { "xmlformatter" },
             yaml = prettier,
         },
         format_on_save = {
