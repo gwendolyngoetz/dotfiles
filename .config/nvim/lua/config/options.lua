@@ -8,7 +8,6 @@ vim.opt.conceallevel = 0
 vim.opt.cursorline = true
 vim.opt.emoji = false
 vim.opt.expandtab = true
-vim.opt.fileencoding = "utf-8"
 vim.opt.foldmethod = "expr"
 vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 vim.opt.foldlevel = 9999
