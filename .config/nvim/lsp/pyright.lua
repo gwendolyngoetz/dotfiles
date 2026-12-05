@@ -1,37 +1,32 @@
-local function organize_imports()
-    local params = {
-        command = "pyright.organizeimports",
-        arguments = { vim.uri_from_bufnr(0) },
-    }
+local function get_clients(bufnr)
+    return vim.lsp.get_clients({ bufnr = bufnr, name = "pyright" })
+end
 
-    local clients = vim.lsp.get_clients({
-        bufnr = vim.api.nvim_get_current_buf(),
-        name = "pyright",
-    })
-    for _, client in ipairs(clients) do
-        client.request("workspace/executeCommand", params, nil, 0)
+local function organize_imports()
+    local bufnr = vim.api.nvim_get_current_buf()
+    for _, client in ipairs(get_clients(bufnr)) do
+        client:exec_cmd({
+            title = "Organize Imports",
+            command = "pyright.organizeimports",
+            arguments = { vim.uri_from_bufnr(bufnr) },
+        }, { bufnr = bufnr })
     end
 end
 
-local function set_python_path(path)
-    local clients = vim.lsp.get_clients({
-        bufnr = vim.api.nvim_get_current_buf(),
-        name = "pyright",
-    })
-    for _, client in ipairs(clients) do
-        if client.settings then
-            client.settings.python = vim.tbl_deep_extend("force", client.settings.python, { pythonPath = path })
-        else
-            client.config.settings =
-                vim.tbl_deep_extend("force", client.config.settings, { python = { pythonPath = path } })
-        end
-        client.notify("workspace/didChangeConfiguration", { settings = nil })
+local function set_python_path(opts)
+    local path = vim.fn.expand(opts.args)
+    for _, client in ipairs(get_clients(vim.api.nvim_get_current_buf())) do
+        client.settings = vim.tbl_deep_extend("force", client.settings or {}, {
+            python = { pythonPath = path },
+        })
+        -- pyright re-pulls config via workspace/configuration, which reads client.settings
+        client:notify("workspace/didChangeConfiguration", { settings = nil })
     end
 end
 
 ---@type vim.lsp.Config
 return {
-    cmd = { vim.fn.stdpath("data") .. "/mason/bin/pyright-langserver", "--stdio" },
+    cmd = { "pyright-langserver", "--stdio" },
     filetypes = { "python" },
     root_markers = {
         "pyproject.toml",
@@ -51,11 +46,11 @@ return {
             },
         },
     },
-    on_attach = function()
-        vim.api.nvim_buf_create_user_command(0, "PyrightOrganizeImports", organize_imports, {
+    on_attach = function(_, bufnr)
+        vim.api.nvim_buf_create_user_command(bufnr, "PyrightOrganizeImports", organize_imports, {
             desc = "Organize Imports",
         })
-        vim.api.nvim_buf_create_user_command(0, "PyrightSetPythonPath", set_python_path, {
+        vim.api.nvim_buf_create_user_command(bufnr, "PyrightSetPythonPath", set_python_path, {
             desc = "Reconfigure pyright with the provided python path",
             nargs = 1,
             complete = "file",
