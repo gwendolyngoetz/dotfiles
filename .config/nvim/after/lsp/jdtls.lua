@@ -48,6 +48,14 @@ return {
         on_dir(root or vim.fs.dirname(vim.api.nvim_buf_get_name(bufnr)))
     end,
 
+    -- Runs after the LspAttach autocmd, so this replaces its gd in Java buffers.
+    on_attach = function(_, bufnr)
+        vim.keymap.set("n", "gd", require("config.play").goto_definition, {
+            buffer = bufnr,
+            desc = "LSP: Goto definition (Play routes to controller)",
+        })
+    end,
+
     init_options = {
         extendedClientCapabilities = ok and extended_capabilities or nil,
     },
