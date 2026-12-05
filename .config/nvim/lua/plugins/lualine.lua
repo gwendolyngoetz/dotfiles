@@ -40,16 +40,9 @@ local config = function()
             return ""
         end
 
-        local names = vim.iter(clients)
-            :map(function(client)
-                local icon = require("nvim-web-devicons").get_icon_by_filetype(vim.bo.filetype, { default = true })
-                local name = client.name:gsub("language.server", "ls")
-                return icon or name
-            end)
-            :totable()
-
-        -- return icons.lualine.language_server .. #clients
-        return icons.lualine.language_server .. table.concat(names, ", ") .. " "
+        local icon = require("nvim-web-devicons").get_icon_by_filetype(vim.bo.filetype, { default = true })
+        local client_icons = vim.fn["repeat"]({ icon }, #clients)
+        return icons.lualine.language_server .. table.concat(client_icons, ", ") .. " "
     end
 
     local filetype_exclusions = {
