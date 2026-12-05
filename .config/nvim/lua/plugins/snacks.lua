@@ -13,7 +13,7 @@ return {
         { "<leader>fk", function() require("snacks.picker").keymaps() end,            { desc = "Find Keymaps" } },
         -- { "<leader>fm", "<cmd>lua require('telescope').extensions.notify.notify()<CR>",      { desc = "Show messages" } },
         { "<leader>fd", function() require("snacks.picker").diagnostics_buffer() end, { desc = "Show diagnostics" } },
-        { "<leader>fd", function() require("snacks.picker").diagnostics() end,        { desc = "Show all diagnostics" } },
+        { "<leader>fa", function() require("snacks.picker").diagnostics() end,        { desc = "Show all diagnostics" } },
         { "<leader>sh", function() require("snacks.picker").help() end,               { desc = "Show help" } },
         { "<leader>ss", function() require("snacks.picker").commands() end,           { desc = "Search Snacks" } },
         { "<leader>sw", function() require("snacks.picker").grep_word() end,          { desc = "Search current word" } },
