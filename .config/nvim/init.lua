@@ -28,7 +28,6 @@ vim.lsp.enable({
     "jqls",
     "jsonls",
     "lua_ls",
-    -- 'nginx_ls',
     "ocamllsp",
     "omnisharp",
     "postgres_lsp",

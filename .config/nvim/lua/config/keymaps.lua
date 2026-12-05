@@ -1,8 +1,4 @@
--- Normal --
-vim.keymap.set("n", "<Up>", "<Nop>")
-vim.keymap.set("n", "<Down>", "<Nop>")
-vim.keymap.set("n", "<Left>", "<Nop>")
-vim.keymap.set("n", "<Right>", "<Nop>")
+-- Insert: disable arrows --
 vim.keymap.set("i", "<Up>", "<Nop>")
 vim.keymap.set("i", "<Down>", "<Nop>")
 vim.keymap.set("i", "<Left>", "<Nop>")
@@ -37,7 +33,7 @@ vim.keymap.set("n", "<A-k>", "<cmd>m .-2<CR>==", { desc = "Move line up" })
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear highlights" })
 
 -- Close buffers
-vim.keymap.set("n", "<leader>bD", "<cmd>Bdelete!<CR>", { desc = "Close buffer" })
+vim.keymap.set("n", "<leader>bD", "<cmd>Bdelete!<CR>", { desc = "Force close buffer" })
 vim.keymap.set("n", "<leader>bd", "<cmd>Bdelete<CR>", { desc = "Close buffer" })
 
 -- Better paste
@@ -51,10 +47,8 @@ vim.keymap.set("v", "<", "<gv", { desc = "Outdent" })
 vim.keymap.set("v", ">", ">gv", { desc = "Indent" })
 
 -- Diagnostics
-vim.keymap.set("n", "[d", "<cmd>lua vim.diagnostic.jump({ count = -1, float = true })<CR>") -- prev diagnostic
-vim.keymap.set("n", "]d", "<cmd>lua vim.diagnostic.jump({ count = 1, float = true })<CR>") -- next diagnostic
-vim.keymap.set("n", "<leader>m", vim.diagnostic.open_float, { desc = "Show diagnostic [E]rror messages" })
-vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostic [Q]uickfix list" })
+vim.keymap.set("n", "<leader>m", vim.diagnostic.open_float, { desc = "Show diagnostic float" })
+vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostic location list" })
 
 -- Neotree
 vim.keymap.set("n", "<leader>e", "<cmd>Neotree toggle<CR>", { desc = "Toggle Neotree" })

@@ -1,36 +1,6 @@
 local M = {}
 
 M.icons = {
-    kind = {
-        Text = "󰉿",
-        Method = "󰆧",
-        Function = "󰆧",
-        Constructor = "󰆧",
-        Field = "",
-        Variable = "",
-        Class = "󰌗",
-        Interface = "",
-        Module = "󰅩",
-        Property = "",
-        Unit = "",
-        Value = "󰎠",
-        Enum = "",
-        Keyword = "󰉨",
-        Snippet = "",
-        Color = "󰏘",
-        File = "󰈙",
-        Reference = "",
-        Folder = "󰉋",
-        EnumMember = "",
-        Constant = "󰇽",
-        Struct = "",
-        Event = "",
-        Operator = "󰆕",
-        TypeParameter = "󰊄",
-    },
-    debugging = {
-        breakpoint = "",
-    },
     git = {
         add = "▎",
         change = "▎",
@@ -80,31 +50,9 @@ M.icons = {
         symlink = "",
         symlink_open = "",
     },
-    telescope = {
-        prompt_prefix = " ",
-        selection_caret = " ",
-    },
-    cmp = {
-        lsp = "LSP",
-        lua = "",
-        snippets = "",
-        buffer = "",
-        path = "",
-        treesitter = "",
-        nerdfont = "",
-    },
     lualine = {
         language_server = "󰒋 ",
         spaces = "",
-    },
-    winbar = {
-        file_separator = ":",
-    },
-    ui = {
-        left = "▏",
-        right = "▕",
-        middle = "│",
-        lower_left_corner = "└",
     },
     truncation_character = "…", -- character to use when truncating the tab label
     neotree = {

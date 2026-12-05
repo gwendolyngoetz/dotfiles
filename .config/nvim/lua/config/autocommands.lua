@@ -15,7 +15,7 @@ vim.filetype.add({
 
 -- Use 'q' to close helper windows
 autocmd("FileType", {
-    pattern = { "qf", "help", "man", "checkhealth", "spectre_panel", "lir" },
+    pattern = { "qf", "help", "man", "checkhealth" },
     callback = function(ev)
         vim.bo[ev.buf].buflisted = false
         vim.keymap.set("n", "q", "<Cmd>close<CR>", { buffer = ev.buf, silent = true })

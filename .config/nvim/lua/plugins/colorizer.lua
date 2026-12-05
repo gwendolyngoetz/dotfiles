@@ -1,6 +1,7 @@
 return {
     {
         "catgoose/nvim-colorizer.lua",
+        ft = { "css", "javascript", "html" },
         keys = {
             { "<C-c>", "<cmd>ColorizerToggle<CR>", desc = "Toggle Colorizer" },
         },
