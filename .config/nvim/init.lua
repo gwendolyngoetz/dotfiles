@@ -24,7 +24,7 @@ vim.lsp.enable({
     "dockerls",
     "gopls",
     "html",
-    -- 'jdtls',
+    "jdtls",
     "jqls",
     "jsonls",
     "lua_ls",
