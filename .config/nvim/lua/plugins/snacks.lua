@@ -1,103 +1,108 @@
 return {
     "folke/snacks.nvim",
+    lazy = false,
+    priority = 1000,
     ---@type snacks.Config
     opts = {
         picker = {},
     },
     keys = {
+        -- find
         {
             "<leader>ff",
             function()
-                require("snacks.picker").files()
+                Snacks.picker.files()
             end,
-            { desc = "Find Files" },
+            desc = "Find files",
         },
         {
             "<leader>fg",
             function()
-                require("snacks.picker").grep()
+                Snacks.picker.grep()
             end,
-            { desc = "Find by Grep" },
+            desc = "Find by grep",
         },
         {
             "<leader>fb",
             function()
-                require("snacks.picker").buffers()
+                Snacks.picker.buffers()
             end,
-            { desc = "Find Buffers" },
+            desc = "Find buffers",
         },
         {
             "<leader>fk",
             function()
-                require("snacks.picker").keymaps()
+                Snacks.picker.keymaps()
             end,
-            { desc = "Find Keymaps" },
+            desc = "Find keymaps",
         },
-        -- { "<leader>fm", "<cmd>lua require('telescope').extensions.notify.notify()<CR>",      { desc = "Show messages" } },
         {
             "<leader>fd",
             function()
-                require("snacks.picker").diagnostics_buffer()
+                Snacks.picker.diagnostics_buffer()
             end,
-            { desc = "Show diagnostics" },
+            desc = "Buffer diagnostics",
         },
         {
             "<leader>fa",
             function()
-                require("snacks.picker").diagnostics()
+                Snacks.picker.diagnostics()
             end,
-            { desc = "Show all diagnostics" },
+            desc = "All diagnostics",
         },
+
+        -- search
         {
             "<leader>sh",
             function()
-                require("snacks.picker").help()
+                Snacks.picker.help()
             end,
-            { desc = "Show help" },
+            desc = "Search help",
         },
         {
             "<leader>ss",
             function()
-                require("snacks.picker").commands()
+                Snacks.picker.commands()
             end,
-            { desc = "Search Snacks" },
+            desc = "Search commands",
         },
         {
             "<leader>sw",
             function()
-                require("snacks.picker").grep_word()
+                Snacks.picker.grep_word()
             end,
-            { desc = "Search current word" },
+            desc = "Search word / selection",
+            mode = { "n", "x" },
         },
         {
             "<leader>sr",
             function()
-                require("snacks.picker").resume()
+                Snacks.picker.resume()
             end,
-            { desc = "Search resume" },
+            desc = "Resume last search",
         },
         {
             "<leader>s.",
             function()
-                require("snacks.picker").recent()
+                Snacks.picker.recent()
             end,
-            { desc = "Search recent" },
+            desc = "Recent files",
         },
 
         -- git
         {
             "<leader>vl",
             function()
-                require("snacks.picker").git_log()
+                Snacks.picker.git_log()
             end,
-            { desc = "Show git log" },
+            desc = "Git log",
         },
         {
             "<leader>vs",
             function()
-                require("snacks.picker").git_status()
+                Snacks.picker.git_status()
             end,
-            { desc = "Show git status" },
+            desc = "Git status",
         },
     },
 }
