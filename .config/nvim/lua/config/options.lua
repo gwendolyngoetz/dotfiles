@@ -13,7 +13,7 @@ vim.opt.foldmethod = "expr"
 vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 vim.opt.foldlevel = 9999
 vim.opt.foldtext = "v:lua.custom_foldtext()"
-vim.opt.fillchars = { eob = "-", fold = " " }
+vim.opt.fillchars = { eob = " ", fold = " " }
 vim.opt.guifont = "monospace:h17"
 vim.opt.hlsearch = true
 vim.opt.ignorecase = true
@@ -44,7 +44,6 @@ vim.opt.undofile = true
 vim.opt.updatetime = 250
 vim.opt.wrap = false
 vim.opt.writebackup = false
-vim.opt.fillchars.eob = " "
 vim.opt.iskeyword:append("-")
 vim.opt.shortmess:append("c")
 vim.opt.shortmess:remove("F") -- Disable for Metals
