@@ -72,3 +72,5 @@ vim.opt.listchars = { -- NOTE: using `vim.opt` instead of `vim.o` to pass rich o
     extends = "»",
     precedes = "«",
 }
+
+vim.o.winborder = settings.ui.border
