@@ -45,19 +45,6 @@ autocmd("TextYankPost", {
     end,
 })
 
--- Show diagnostics under the cursor
-autocmd("CursorHold", {
-    callback = function()
-        vim.diagnostic.open_float({
-            focusable = false,
-            scope = "cursor",
-            source = true,
-            prefix = " ",
-            border = "rounded",
-        })
-    end,
-})
-
 -- LSP
 autocmd("LspAttach", {
     callback = function(ev)
