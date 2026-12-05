@@ -1,10 +1,12 @@
 local config = function()
     local helpers = require("config.helpers")
 
-    local colors = helpers.require("tokyonight.colors")
-    if not colors then
+    local packageColors = helpers.require("tokyonight.colors")
+    if not packageColors then
         return
     end
+
+    local colors = packageColors.setup()
 
     require("scrollbar").setup({
         marks = {
