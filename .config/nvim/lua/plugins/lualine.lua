@@ -42,7 +42,7 @@ local config = function()
 
         local names = vim.iter(clients)
             :map(function(client)
-                local icon = require('nvim-web-devicons').get_icon_by_filetype(vim.bo.filetype, { default = true })
+                local icon = require("nvim-web-devicons").get_icon_by_filetype(vim.bo.filetype, { default = true })
                 local name = client.name:gsub("language.server", "ls")
                 return icon or name
             end)
@@ -53,7 +53,6 @@ local config = function()
     end
 
     local filetype_exclusions = {
-        "TelescopePrompt",
         "neo-tree",
     }
 
@@ -91,9 +90,11 @@ local config = function()
     end
 
     local spaces = function()
-        return icons.lualine.spaces .. " " .. vim.api.nvim_get_option_value("shiftwidth", {
-            buf = 0,
-        })
+        return icons.lualine.spaces
+            .. " "
+            .. vim.api.nvim_get_option_value("shiftwidth", {
+                buf = 0,
+            })
     end
 
     require("lualine").setup({

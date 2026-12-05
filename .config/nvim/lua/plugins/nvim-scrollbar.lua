@@ -22,10 +22,7 @@ local config = function()
         exclude = {
             filetypes = {
                 "prompt",
-                "TelescopePrompt",
-                "noice",
                 "neo-tree",
-                "NvimTree",
                 "mason",
             },
         },
@@ -43,6 +40,6 @@ return {
         dependencies = {
             "lewis6991/gitsigns.nvim",
         },
-        config = config
+        config = config,
     },
 }

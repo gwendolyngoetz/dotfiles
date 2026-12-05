@@ -10,7 +10,6 @@ return {
             exclude = {
                 filetypes = {
                     "help",
-                    "NvimTree",
                     "neo-tree",
                 },
                 buftypes = {
@@ -23,6 +22,6 @@ return {
                 show_start = false,
                 show_end = false,
             },
-        }
+        },
     },
 }

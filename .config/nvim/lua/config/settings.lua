@@ -60,10 +60,6 @@ M.icons = {
         modified = " ",
         removed = " ",
     },
-    nvimtree = {
-        default = "",
-        symlink = "",
-    },
     chevron = {
         down = "",
         left = "",
