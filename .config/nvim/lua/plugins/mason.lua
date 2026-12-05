@@ -39,6 +39,8 @@ return {
                         "google-java-format",
                         "isort",
                         "prettier",
+                        "prettierd",
+                        "shfmt",
                         "sql-formatter",
                         "stylua",
                         "xmlformatter",

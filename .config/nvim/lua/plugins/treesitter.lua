@@ -6,6 +6,7 @@ local config = function(_, opts)
         "c_sharp",
         "cmake",
         "css",
+        "dockerfile",
         "go",
         "hcl",
         "html",
@@ -17,11 +18,16 @@ local config = function(_, opts)
         "markdown_inline",
         "ocaml",
         "python",
+        "rust",
         "scala",
         "sql",
+        "terraform",
+        "tsx",
+        "typescript",
         "vim",
         "vimdoc",
         "yaml",
+        "zig",
     })
 
     local no_highlight = { css = true }
