@@ -18,10 +18,9 @@ Module {
     PwObjectTracker { objects: root.sink ? [root.sink] : [] }
 
     active: audio !== null
-    square: true
     clickable: true
 
-    Icon {
+    InkIcon {
         iconStyle: "solid"
         color: Colors.foreground
         text: root.audio?.muted ? ""

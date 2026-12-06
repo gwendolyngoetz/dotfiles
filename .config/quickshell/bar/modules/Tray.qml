@@ -8,11 +8,10 @@ Module {
     id: root
 
     active: SystemTray.items.values.length > 0
-    square: true
     clickable: true
     panelOpen: panel.open
 
-    Icon {
+    InkIcon {
         iconStyle: "solid"
         color: Colors.foreground
         text: "\uf00a"   // th

@@ -38,36 +38,18 @@ PanelWindow {
     Row {
         anchors.right: parent.right
         height: parent.height
-        spacing: Config.groupGap
+        spacing: 0
 
-        // hardware
-        Row {
-            height: parent.height
-
-            Cpu {}
-            Memory {}
-            Filesystem {}
-            Temperature {}
-        }
-
-        // outside
-        Row {
-            height: parent.height
-
-            Weather {}
-            AirQuality {}
-        }
-
+        Cpu {}
+        Memory {}
+        Filesystem {}
+        Temperature {}
+        Weather {}
+        AirQuality {}
         Eth {}
-
-        // actions: touching square cells, the last one flush with the screen edge
-        Row {
-            height: parent.height
-
-            Tray {}
-            Otp {}
-            Volume {}
-            ShutdownMenu {}
-        }
+        Tray {}
+        Otp {}
+        Volume {}
+        ShutdownMenu {}
     }
 }

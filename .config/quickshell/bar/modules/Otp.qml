@@ -9,11 +9,10 @@ Module {
 
     property string defaultAccount: "tools/github"
 
-    square: true
     clickable: true
     panelOpen: panel.open
 
-    Icon {
+    InkIcon {
         iconStyle: "solid"
         color: Colors.foreground
         text: ""   // key

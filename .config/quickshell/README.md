@@ -10,8 +10,9 @@ Quickshell (0.3.1) bars, app launcher and notification daemon for sway. `launch.
 | `shell.qml` | one `Bar` per screen, the `Launcher`, the `Notifications` daemon |
 | `Config.qml` | geometry, fonts, spacing |
 | `Colors.qml` | palette; the base16 Dracula scheme as constants, with the bar and launcher colors derived from it |
-| `bar/Bar.qml` | top bar: workspaces and spotify left, date and time centered, hardware, outside, network and action modules right, in groups |
-| `bar/Module.qml` | one bar module: padding (or a square cell for icon-only modules), prefix icon, background, underline, highlight while its panel is open, click / scroll signals; hidden when `active` is false |
+| `bar/Bar.qml` | top bar: workspaces and spotify left, date and time centered, system modules right |
+| `bar/Module.qml` | one bar module: padding, prefix icon, background, underline, highlight while its panel is open, click / scroll signals; hidden when `active` is false |
+| `bar/InkIcon.qml` | an icon as wide as its visible glyph, so the gaps between modules look equal |
 | `bar/OtpPanel.qml` | slide-down panel over the password store: generates, shows and copies OTP codes |
 | `bar/ShutdownPanel.qml` | slide-down panel with the session actions: logout, sleep, reboot, shutdown |
 | `bar/TrayPanel.qml` | slide-down panel listing the system tray items |

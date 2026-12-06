@@ -14,7 +14,6 @@ Item {
     property color background: "transparent"
     property color underline: "transparent"
     property int padding: Config.modulePadding
-    property bool square: false        // as wide as the bar is high, for icon-only modules
     property bool active: true
     property bool clickable: false     // pointer cursor on hover
     property bool panelOpen: false     // filled like the focused workspace while its panel is open
@@ -33,15 +32,16 @@ Item {
     Rectangle {
         id: box
         height: parent.height
-        width: root.square ? height : row.width + 2 * root.padding
+        width: Math.round(row.width) + 2 * root.padding
         color: root.panelOpen ? Colors.primary : root.background
 
         Row {
             id: row
-            anchors.centerIn: parent
+            x: root.padding
+            anchors.verticalCenter: parent.verticalCenter
             spacing: Config.iconGap
 
-            Icon {
+            InkIcon {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: text !== ""
                 text: root.prefix

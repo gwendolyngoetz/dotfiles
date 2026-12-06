@@ -20,10 +20,10 @@ Singleton {
     property string brandsFontFamily: "Font Awesome 5 Brands"
     property int brandsPixelSize: 17
 
-    // module spacing in px: neighbours sit 2 * modulePadding apart, groups groupGap further
-    readonly property int modulePadding: 8
-    readonly property int groupGap: 12
-    readonly property int iconGap: 6   // between a module's icon and its text
+    // module spacing in px: modules touch, so neighbours sit 2 * modulePadding apart and the
+    // last one modulePadding from the screen edge
+    readonly property int modulePadding: 10
+    readonly property int iconGap: 5   // between a module's icon and its text, which adds about 1px of its own
 
     // a space of the bar font, the unit of workspacePadding and of the gaps inside panels
     readonly property real spaceWidth: spaceMetrics.advanceWidth + .2

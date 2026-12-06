@@ -6,11 +6,10 @@ import qs.bar
 Module {
     id: root
 
-    square: true
     clickable: true
     panelOpen: panel.open
 
-    Icon {
+    InkIcon {
         iconStyle: "solid"
         color: Colors.foreground
         text: ""   // power-off
