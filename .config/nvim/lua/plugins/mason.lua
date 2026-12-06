@@ -19,7 +19,7 @@ return {
                         "json-lsp",
                         "lua-language-server",
                         "ocaml-lsp",
-                        { "omnisharp", version = "v1.39.15" },
+                        "omnisharp",
                         "postgres-language-server",
                         "pyright",
                         "rust-analyzer",
@@ -49,6 +49,11 @@ return {
             },
         },
         opts = {
+            -- lua/registry holds local package fixes and wins over the official registry.
+            registries = {
+                "lua:registry.index",
+                "github:mason-org/mason-registry",
+            },
             ui = {
                 border = require("config.settings").ui.border,
                 icons = {
