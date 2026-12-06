@@ -7,14 +7,14 @@ Quickshell (0.3.1) bars, app launcher and notification daemon for sway. `launch.
 
 | file | role |
 | --- | --- |
-| `shell.qml` | one `Bar` per screen, a `TrayBar` on the primary screen (`MONITOR`, else the output `swaymsg` reports focused at startup, else the first screen), the `Launcher`, the `Notifications` daemon |
+| `shell.qml` | one `Bar` per screen, the `Launcher`, the `Notifications` daemon |
 | `Config.qml` | geometry, fonts, spacing |
 | `Colors.qml` | palette; the base16 Dracula scheme as constants, with the bar and launcher colors derived from it |
-| `bar/Bar.qml` | top bar: workspaces and spotify left, date and time centered, system modules right |
-| `bar/TrayBar.qml` | bottom bar holding the system tray |
-| `bar/Module.qml` | one bar module: margins and padding (in spaces of the bar font), prefix icon, background, underline, highlight while its panel is open, click / scroll signals; hidden when `active` is false |
+| `bar/Bar.qml` | top bar: workspaces and spotify left, date and time centered, hardware, outside, network and action modules right, in groups |
+| `bar/Module.qml` | one bar module: padding (or a square cell for icon-only modules), prefix icon, background, underline, highlight while its panel is open, click / scroll signals; hidden when `active` is false |
 | `bar/OtpPanel.qml` | slide-down panel over the password store: generates, shows and copies OTP codes |
 | `bar/ShutdownPanel.qml` | slide-down panel with the session actions: logout, sleep, reboot, shutdown |
+| `bar/TrayPanel.qml` | slide-down panel listing the system tray items |
 | `bar/WeatherPanel.qml` | slide-down info panel: read-only icon / label / value detail rows |
 | `bar/SpotifyPanel.qml` | slide-down player panel: album art, track info, progress bar, prev / play-pause / next |
 | `bar/modules/*.qml` | the modules |
@@ -26,7 +26,8 @@ Quickshell (0.3.1) bars, app launcher and notification daemon for sway. `launch.
 ## Modules
 
 - **Workspaces** – `Quickshell.I3` (which speaks sway's i3-compatible IPC), this output's
-  workspaces sorted by number, click to focus. The binding-mode label comes from
+  workspaces sorted by number, click to focus. The focused one is filled, one that is visible
+  on an unfocused output is underlined. The binding-mode label comes from
   `swaymsg -t subscribe`, resubscribed when sway restarts.
 - **Spotify** – `Quickshell.Services.Mpris`; `title - artist` cut to 30 characters. Left click
   slides `SpotifyPanel` down from the bar: album art spanning
@@ -45,7 +46,7 @@ Quickshell (0.3.1) bars, app launcher and notification daemon for sway. `launch.
   `$XDG_CACHE_HOME/quickshell-weather.json` so a restart starts from it (needs
   `OPENWEATHERMAP_*` in the environment, otherwise the module hides). The label shows the
   condition icon and temp; left click slides `WeatherPanel` down from the bar: city, conditions,
-  temp / high / low over the next 12h, humidity, date, sunrise, sunset.
+  temp / high / low over the next 12h, humidity, time of the reading, sunrise, sunset.
 - **AirQuality** – PM2.5 AQI with the category initial ("42-G") from the AirNow API with `curl`
   every 15 min (needs `AIRNOW_API_*` in the environment, otherwise the module hides).
 - **Volume** – `Quickshell.Services.Pipewire` default sink. Icon only; click toggles mute, scroll
@@ -60,9 +61,11 @@ Quickshell (0.3.1) bars, app launcher and notification daemon for sway. `launch.
   (`tools/github`) without opening the panel and reports through `notify-send`. Needs `pass-otp` and
   `wl-clipboard`.
 - **ShutdownMenu** – left click slides `ShutdownPanel` down from the bar: logout (`swaymsg exit`) /
-  sleep / reboot / poweroff; picking one runs its command.
-- **Tray** – `Quickshell.Services.SystemTray` at 16px with 2px padding; left click activates,
-  right click opens the item menu, middle click is secondary activate. Menu-only items open
+  sleep / reboot / poweroff; picking one runs its command. All but sleep need a second click on
+  the row within 3s.
+- **Tray** – left click slides `TrayPanel` down from the bar: the `Quickshell.Services.SystemTray`
+  items with icon and name; the module hides while there are none. Left click activates an item,
+  right click opens its menu below the bar, middle click is secondary activate. Menu-only items open
   their menu on left click too. Native tray menus require `//@ pragma UseQApplication` in
   `shell.qml`; adding or changing this startup pragma requires a full restart with `launch.sh`,
   not just a QML reload.
@@ -101,15 +104,15 @@ so dunst must not be started alongside it (sway's `start-dunst.sh`).
 
 ## Conventions
 
-- Detected values (`ETHERNET_INT`, `TEMPERATURE_PATH`, `MONITOR`) live in the file that uses them:
+- Detected values (`ETHERNET_INT`, `TEMPERATURE_PATH`) live in the file that uses them:
   the environment variable wins, otherwise a one-shot `Process` detects it, otherwise the
   module hides / falls back.
 
 - Files with delegates set `pragma ComponentBehavior: Bound` and give `modelData` its real type
   (`ShellScreen`, `I3Workspace`, `SystemTrayItem`, `DesktopEntry`).
 - JS-array models go through `ScriptModel`, so delegates are diffed rather than rebuilt.
-- Icons are Font Awesome 5 Free / Brands glyphs written as `\uXXXX` escapes; a prefix ends with
-  a space to separate it from the text.
+- Icons are Font Awesome 5 Free / Brands glyphs written as `\uXXXX` escapes; `Module` puts
+  the gap between a prefix and the text.
 - Components size themselves with `implicitWidth` / `implicitHeight`; parents may override.
 
 ## Things to check on first run

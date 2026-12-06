@@ -6,7 +6,7 @@ import qs.bar
 Module {
     id: root
 
-    padding: 1
+    square: true
     clickable: true
     panelOpen: panel.open
 

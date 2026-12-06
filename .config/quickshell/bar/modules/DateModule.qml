@@ -16,7 +16,7 @@ Module {
         }
     }
 
-    prefix: " "
+    prefix: ""
     text: Qt.formatDate(clock.date, "ddd, MMM d") + daySuffix(clock.date.getDate())
 
     SystemClock {

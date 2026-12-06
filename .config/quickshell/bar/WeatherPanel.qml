@@ -20,13 +20,19 @@ SlidePanel {
     readonly property color cardColor: Qt.rgba(textColor.r, textColor.g, textColor.b, 0.025)
     readonly property color meterColor: Colors.progress
 
+    // every card: an icon column, then the labels on one left edge
+    readonly property real cardPadding: 14 * uiScale
+    readonly property real iconColumn: 24 * uiScale
+    readonly property real iconSpacing: 12 * uiScale
+    readonly property real cardGap: 12 * uiScale
+
     // Resolve by label rather than index so separator rows can move freely.
     function entry(label) {
         return (entries ?? []).find(e => e && e.label === label) ?? {};
     }
 
     readonly property var cityEntry: entry("City")
-    readonly property var dateEntry: entry("Date")
+    readonly property var updatedEntry: entry("Updated")
     readonly property var weatherEntry: entry("Weather")
     readonly property var tempEntry: entry("Temp")
     readonly property var highEntry: entry("High")
@@ -70,7 +76,7 @@ SlidePanel {
         required property var detail
         Layout.fillWidth: true
         Layout.preferredWidth: 1
-        implicitHeight: cardContent.implicitHeight + 28 * root.uiScale
+        implicitHeight: cardContent.implicitHeight + 2 * root.cardPadding
         radius: 10 * root.uiScale
         color: root.cardColor
         border.width: 1
@@ -81,31 +87,32 @@ SlidePanel {
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.top: parent.top
-            anchors.margins: 14 * root.uiScale
-            spacing: 8 * root.uiScale
+            anchors.margins: root.cardPadding
+            spacing: 2 * root.uiScale
 
             RowLayout {
                 Layout.fillWidth: true
-                spacing: 8 * root.uiScale
+                spacing: root.iconSpacing
                 WeatherGlyph {
+                    color: root.mutedColor
                     text: card.detail.icon ?? "\uf2c9"
                     iconStyle: card.detail.iconStyle ?? "solid"
-                    Layout.preferredWidth: 20 * root.uiScale
+                    Layout.preferredWidth: root.iconColumn
                 }
                 WeatherText {
                     Layout.fillWidth: true
                     text: card.detail.label ?? ""
-                    font.weight: Font.Medium
+                    color: root.mutedColor
                 }
             }
 
             WeatherText {
                 Layout.fillWidth: true
+                Layout.leftMargin: root.iconColumn + root.iconSpacing
                 text: card.detail.value ?? "–"
                 color: card.detail.valueColor ?? root.textColor
-                font.pixelSize: Math.round(34 * root.uiScale)
+                font.pixelSize: Math.round(28 * root.uiScale)
                 font.weight: Font.DemiBold
-                horizontalAlignment: Text.AlignHCenter
             }
         }
     }
@@ -114,12 +121,12 @@ SlidePanel {
         id: solar
         required property var detail
         Layout.fillWidth: true
-        spacing: 12 * root.uiScale
+        spacing: root.iconSpacing
 
         WeatherGlyph {
             text: solar.detail.icon ?? ""
             iconStyle: solar.detail.iconStyle ?? "solid"
-            Layout.preferredWidth: 24 * root.uiScale
+            Layout.preferredWidth: root.iconColumn
             color: root.mutedColor
         }
         WeatherText {
@@ -156,7 +163,7 @@ SlidePanel {
             anchors.right: parent.right
             anchors.top: parent.top
             anchors.margins: root.panelPadding
-            spacing: 14 * root.uiScale
+            spacing: root.cardGap
 
             RowLayout {
                 Layout.fillWidth: true
@@ -173,13 +180,8 @@ SlidePanel {
                     font.pixelSize: Math.round(22 * root.uiScale)
                     font.weight: Font.DemiBold
                 }
-                WeatherGlyph {
-                    text: root.dateEntry.icon ?? "\uf073"
-                    color: root.mutedColor
-                    font.pixelSize: Math.round(14 * root.uiScale)
-                }
                 WeatherText {
-                    text: root.dateEntry.value ?? "–"
+                    text: root.updatedEntry.value ?? "–"
                     color: root.mutedColor
                 }
             }
@@ -221,14 +223,14 @@ SlidePanel {
 
             RowLayout {
                 Layout.fillWidth: true
-                spacing: 10 * root.uiScale
+                spacing: root.cardGap
                 TemperatureCard { detail: root.highEntry }
                 TemperatureCard { detail: root.lowEntry }
             }
 
             Rectangle {
                 Layout.fillWidth: true
-                implicitHeight: humidityContent.implicitHeight + 28 * root.uiScale
+                implicitHeight: humidityContent.implicitHeight + 2 * root.cardPadding
                 radius: 10 * root.uiScale
                 color: root.cardColor
                 border.width: 1
@@ -239,13 +241,14 @@ SlidePanel {
                     anchors.left: parent.left
                     anchors.right: parent.right
                     anchors.top: parent.top
-                    anchors.margins: 14 * root.uiScale
-                    spacing: 12 * root.uiScale
+                    anchors.margins: root.cardPadding
+                    spacing: root.iconSpacing
 
                     WeatherGlyph {
                         text: root.humidityEntry.icon ?? "\uf043"
-                        Layout.preferredWidth: 28 * root.uiScale
-                        font.pixelSize: Math.round(28 * root.uiScale)
+                        color: root.mutedColor
+                        Layout.preferredWidth: root.iconColumn
+                        font.pixelSize: Math.round(24 * root.uiScale)
                     }
                     ColumnLayout {
                         Layout.fillWidth: true
@@ -255,7 +258,7 @@ SlidePanel {
                             WeatherText {
                                 Layout.fillWidth: true
                                 text: "Humidity"
-                                font.weight: Font.Medium
+                                color: root.mutedColor
                             }
                             WeatherText {
                                 text: root.humidityEntry.value ?? "–"
@@ -281,7 +284,7 @@ SlidePanel {
 
             Rectangle {
                 Layout.fillWidth: true
-                implicitHeight: solarContent.implicitHeight + 28 * root.uiScale
+                implicitHeight: solarContent.implicitHeight + 2 * root.cardPadding
                 radius: 10 * root.uiScale
                 color: root.cardColor
                 border.width: 1
@@ -292,7 +295,7 @@ SlidePanel {
                     anchors.left: parent.left
                     anchors.right: parent.right
                     anchors.top: parent.top
-                    anchors.margins: 14 * root.uiScale
+                    anchors.margins: root.cardPadding
                     spacing: 13 * root.uiScale
                     SolarRow { detail: root.sunriseEntry }
                     Divider {}

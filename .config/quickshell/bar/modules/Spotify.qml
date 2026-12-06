@@ -16,12 +16,11 @@ Module {
 
     active: player !== null
     text: player ? `${player.trackTitle} - ${player.trackArtist}`.slice(0, 30) : ""
-    prefix: " "
+    prefix: ""
     prefixStyle: "brands"
     prefixColor: Colors.spotify
     foreground: Colors.foreground
     background: Colors.background
-    padding: 1
     clickable: true
     panelOpen: panel.open
     // paused reads at a glance, matching the panel's art dim

@@ -14,6 +14,9 @@ import qs
 // weather tint); it is clipped to the frame and covered by a scrim that keeps the top edge
 // exactly the bar background (no seam while sliding) and fades to `scrim` coverage below,
 // so the content keeps its contrast. Without an ambient, the frame stays flat.
+// A panel whose content changes height while open sets `shownHeight`: the frame follows it
+// while the window keeps the content's full implicit size, because resizing a mapped popup
+// distorts it. The rest of the window is transparent and lets clicks through.
 PopupWindow {
     id: root
 
@@ -23,6 +26,9 @@ PopupWindow {
     property int minWidth: 0
     // how much background covers the ambient below the seam: 1 hides it, 0 is raw
     property real scrim: 0.8
+
+    // height of the content to draw the frame around; -1 for all of it
+    property real shownHeight: -1
 
     property bool open: false
 
@@ -39,6 +45,7 @@ PopupWindow {
 
     visible: false
     color: "transparent"
+    mask: Region { item: frame }
     implicitWidth: frame.implicitWidth
     implicitHeight: frame.implicitHeight
 
@@ -64,7 +71,8 @@ PopupWindow {
     Rectangle {
         id: frame
         width: parent.width
-        height: parent.height
+        height: root.shownHeight < 0 ? parent.height
+            : root.shownHeight + 2 * (root.padding + border.width)
         // slides down out of the bar; while closed it sits above the (clipped) window
         y: root.open ? 0 : -height
         color: Colors.background

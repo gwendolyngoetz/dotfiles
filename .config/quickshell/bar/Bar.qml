@@ -19,12 +19,10 @@ PanelWindow {
 
     Row {
         anchors.left: parent.left
-        anchors.leftMargin: Config.paddingLeft * Config.spaceWidth
         height: parent.height
         spacing: 0
 
-        // first module: no margin, so the workspace boxes start flush with the screen edge
-        Workspaces { screenName: bar.screen.name; marginLeft: 0 }
+        Workspaces { screenName: bar.screen.name }
         Spotify {}
     }
 
@@ -39,20 +37,37 @@ PanelWindow {
 
     Row {
         anchors.right: parent.right
-        anchors.rightMargin: Config.paddingRight * Config.spaceWidth
         height: parent.height
-        spacing: 0
+        spacing: Config.groupGap
 
-        Cpu {}
-        Memory {}
-        Filesystem {}
-        Temperature {}
-        Weather {}
-        AirQuality {}
+        // hardware
+        Row {
+            height: parent.height
+
+            Cpu {}
+            Memory {}
+            Filesystem {}
+            Temperature {}
+        }
+
+        // outside
+        Row {
+            height: parent.height
+
+            Weather {}
+            AirQuality {}
+        }
+
         Eth {}
-        Otp {}
-        Volume {}
-        // last module: no margin, so it ends flush with the screen edge
-        ShutdownMenu { marginRight: 0 }
+
+        // actions: touching square cells, the last one flush with the screen edge
+        Row {
+            height: parent.height
+
+            Tray {}
+            Otp {}
+            Volume {}
+            ShutdownMenu {}
+        }
     }
 }

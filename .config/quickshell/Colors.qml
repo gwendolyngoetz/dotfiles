@@ -23,13 +23,12 @@ Singleton {
     readonly property color progress:      "#7aa2f7"   // elapsed part of progress bars
     readonly property color progressTrack: base03   // remaining part, visible against base00
     readonly property color borderPrimary: base0E
+    readonly property color hover:         backgroundAlt   // rows under the pointer; purple means open or selected
+    readonly property color visibleLine:   "#8f7bd8"   // underline of a visible, unfocused workspace
 
     // weather panel
-    readonly property color temperatureHigh: "#ffb86c"
+    readonly property color temperatureHigh: "#f27272"   // soft red, kept apart from the pink alert
     readonly property color temperatureLow:  progress
-
-    // tray bar background
-    readonly property color trayBarBackground: "#000000"
 
     // launcher
     readonly property color launcherBg:     Qt.rgba(base00.r, base00.g, base00.b, 0.8)

@@ -3,7 +3,7 @@ import Quickshell.Io
 import qs
 import qs.bar
 
-// CPU usage from /proc/stat every 2s, left-padded to two digits
+// CPU usage from /proc/stat every 2s
 Module {
     id: root
 
@@ -13,7 +13,7 @@ Module {
 
     prefix: ""
     prefixStyle: "solid"
-    text: String(percentage).padStart(2, " ") + "%"
+    text: percentage + "%"
 
     function sample(contents) {
         const f = contents.split("\n")[0].trim().split(/\s+/).slice(1).map(Number);

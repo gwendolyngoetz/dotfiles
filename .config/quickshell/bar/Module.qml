@@ -1,21 +1,20 @@
 import QtQuick
 import qs
 
-// One bar module: margins, padding, prefix icon, background, underline and click/scroll handling.
-// Hidden (zero width, no margins) when `active` is false.
+// One bar module: padding, prefix icon, background, underline and click/scroll handling.
+// Hidden (zero width) when `active` is false.
 Item {
     id: root
 
     property string text: ""
     property string prefix: ""
     property string prefixStyle: "regular"
-    property color prefixColor: Colors.foregroundMuted
+    property color prefixColor: Colors.foregroundAlt
     property color foreground: Colors.foreground
     property color background: "transparent"
     property color underline: "transparent"
-    property int padding: 0            // in spaces
-    property real marginLeft: Config.moduleMarginLeft   // in spaces
-    property real marginRight: Config.moduleMarginRight // in spaces
+    property int padding: Config.modulePadding
+    property bool square: false        // as wide as the bar is high, for icon-only modules
     property bool active: true
     property bool clickable: false     // pointer cursor on hover
     property bool panelOpen: false     // filled like the focused workspace while its panel is open
@@ -29,19 +28,18 @@ Item {
 
     visible: active
     implicitHeight: parent?.height ?? Config.barHeight
-    implicitWidth: active ? box.x + box.width + root.marginRight * Config.spaceWidth : 0
+    implicitWidth: active ? box.width : 0
 
     Rectangle {
         id: box
-        x: root.marginLeft * Config.spaceWidth
         height: parent.height
-        width: row.width + 2 * root.padding * Config.spaceWidth
+        width: root.square ? height : row.width + 2 * root.padding
         color: root.panelOpen ? Colors.primary : root.background
 
         Row {
             id: row
             anchors.centerIn: parent
-            spacing: 0
+            spacing: Config.iconGap
 
             Icon {
                 anchors.verticalCenter: parent.verticalCenter

@@ -9,7 +9,7 @@ Module {
 
     property int percentage: 0
 
-    prefix: " "
+    prefix: ""
     prefixStyle: "solid"
     text: percentage + "%"
 

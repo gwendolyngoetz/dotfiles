@@ -7,7 +7,7 @@ import qs.bar
 Module {
     id: root
 
-    prefix: " "
+    prefix: ""
     text: Qt.formatTime(clock.date, "h:mm AP")
 
     SystemClock {

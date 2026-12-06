@@ -15,7 +15,7 @@ Module {
     property int celsius: -1   // -1: sensor missing or unreadable
 
     active: celsius >= 0
-    prefix: "\uf2c9 "
+    prefix: "\uf2c9"
     prefixStyle: "solid"
     text: celsius + "°C"
 

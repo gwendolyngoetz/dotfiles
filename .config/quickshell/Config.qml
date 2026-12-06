@@ -7,7 +7,6 @@ Singleton {
     id: root
 
     readonly property int barHeight: 30
-    readonly property int trayBarHeight: 20
     readonly property int lineSize: 2
     // extra strut reserved beyond the bar
     readonly property int wmMargin: 0
@@ -21,14 +20,14 @@ Singleton {
     property string brandsFontFamily: "Font Awesome 5 Brands"
     property int brandsPixelSize: 17
 
-    // padding and margin units are spaces of the bar font
+    // module spacing in px: neighbours sit 2 * modulePadding apart, groups groupGap further
+    readonly property int modulePadding: 8
+    readonly property int groupGap: 12
+    readonly property int iconGap: 6   // between a module's icon and its text
+
+    // a space of the bar font, the unit of workspacePadding and of the gaps inside panels
     readonly property real spaceWidth: spaceMetrics.advanceWidth + .2
-    readonly property int paddingLeft: 0
-    readonly property int paddingRight: 2
-    readonly property int moduleMarginLeft: 1
-    readonly property int moduleMarginRight: 2
     readonly property int workspacePadding: 3
-    readonly property int trayPadding: 2
     readonly property int trayIconSize: 16
 
     TextMetrics {

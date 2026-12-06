@@ -30,13 +30,9 @@ Module {
         && current.dt >= current.sunrise && current.dt <= current.sunset
 
     active: current !== null
-    prefix: current ? conditionIcon(current.weather?.[0]?.id ?? -1, day) + " " : ""
+    prefix: current ? conditionIcon(current.weather?.[0]?.id ?? -1, day) : ""
     prefixStyle: "solid"
     text: current ? formatTemp(current.temp) : ""
-    // padding for the open highlight, taken out of the margins so the spacing matches its neighbours
-    padding: 1
-    marginLeft: Config.moduleMarginLeft - 1
-    marginRight: Config.moduleMarginRight - 1
     clickable: true
     panelOpen: panel.open
 
@@ -61,6 +57,19 @@ Module {
         return "";                                               // cloud
     }
 
+    // the time of the reading, with its day once that is no longer today
+    function formatUpdated(unix) {
+        const when = new Date(unix * 1000);
+        const today = when.toDateString() === clock.date.toDateString();
+
+        return "Updated " + (today ? "" : Qt.formatDate(when, "MMM d") + ", ") + formatTime(unix);
+    }
+
+    SystemClock {
+        id: clock
+        precision: SystemClock.Hours
+    }
+
     readonly property var entries: {
         if (!current) return [{ icon: "", label: "No weather data" }];   // exclamation-triangle
 
@@ -80,7 +89,7 @@ Module {
             { separator: true },
             { icon: "", label: "Humidity", value: `${current.humidity}%` },                                     // tint
             { separator: true },
-            { icon: "", label: "Date",     value: Qt.formatDate(new Date(current.dt * 1000), "MMM-dd") },      // calendar
+            { label: "Updated", value: formatUpdated(current.dt) },
             { icon: "", label: "Sunrise",  value: formatTime(current.sunrise) },                              // arrow-up
             { icon: "", label: "Sunset",   value: formatTime(current.sunset) }                                // arrow-down
         ];

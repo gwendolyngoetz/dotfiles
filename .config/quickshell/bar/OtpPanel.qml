@@ -37,9 +37,10 @@ SlidePanel {
     readonly property var groups: [...new Set(accounts.map(a => a.group))].sort()
     readonly property var rows: accounts.filter(a => a.group === group)
 
-    // the name column is sized to the longest label of any group and the row area to the tallest
-    // group, so switching tabs does not resize the panel; resizing the mapped popup makes the
-    // compositor re-constrain it against the screen edge and the frame draws distorted meanwhile
+    // the name column is sized to the longest label of any group and the window to the tallest
+    // group, so switching tabs does not resize the popup; resizing it while mapped makes the
+    // compositor re-constrain it against the screen edge and the frame draws distorted meanwhile.
+    // Only the frame follows the selected tab, through `shownHeight`
     readonly property string longestLabel: accounts.reduce((l, a) => a.label.length > l.length ? a.label : l, "")
     readonly property int maxRows: groups.reduce((m, g) =>
         Math.max(m, accounts.filter(a => a.group === g).length), 0)
@@ -52,19 +53,25 @@ SlidePanel {
     // The window is sized from these, not from the layout: a layout only measures itself when
     // its window renders, and the rows arrive from `find` while the window has never been
     // shown, so on the first open the popup would map at a stale size and then resize.
-    // A row is icon, gap, the widest name of any group, a gap, then the code column.
-    readonly property real rowWidth: iconMetrics.advanceWidth + 4 * Config.spaceWidth
+    // A row is the widest name of any group, a gap, then the code column.
+    readonly property real rowWidth: 4 * Config.spaceWidth
         + nameMetrics.advanceWidth + detailWidth + 2 * rowPadding
     readonly property real tabsWidth: groups.length > 1
         ? tabMetrics.advanceWidth + groups.length * 2 * rowPadding : 0
-    readonly property real contentHeight: (groups.length > 1 ? rowHeight + 1 : 0)
-        + Math.max(1, maxRows) * rowHeight
+    readonly property int bottomPadding: 8
+    readonly property real contentHeight: heightFor(maxRows)
 
     readonly property int nowSeconds: Math.floor(clock.date.getTime() / 1000)
     readonly property int remaining: period - nowSeconds % period
     readonly property int step: Math.floor(nowSeconds / period)
 
     minWidth: 200
+    shownHeight: heightFor(rows.length)
+
+    // content height with `count` rows under the tabs
+    function heightFor(count) {
+        return (groups.length > 1 ? rowHeight + 1 : 0) + Math.max(1, count) * rowHeight + bottomPadding;
+    }
 
     // refresh the store listing and land on the default tab on every open
     onAboutToShow: {
@@ -226,14 +233,6 @@ SlidePanel {
         text: root.longestLabel
     }
 
-    TextMetrics {
-        id: iconMetrics
-        font.family: Config.iconFontFamily
-        font.styleName: "Solid"
-        font.pixelSize: Config.iconPixelSize
-        text: "\uf084"   // key, as in the rows
-    }
-
     // the tab labels run together: the advance of the concatenation is the sum of the advances
     TextMetrics {
         id: tabMetrics
@@ -244,6 +243,9 @@ SlidePanel {
 
     // the content; its implicit size is what SlidePanel sizes the window from
     Item {
+        anchors.left: parent.left
+        anchors.right: parent.right
+        height: implicitHeight
         implicitWidth: Math.max(root.rowWidth, root.tabsWidth)
         implicitHeight: root.contentHeight
 
@@ -271,7 +273,7 @@ SlidePanel {
                         height: root.rowHeight
                         width: tabLabel.width + 2 * root.rowPadding
                         color: current ? Colors.primary
-                             : tabArea.containsMouse ? Colors.backgroundAlt
+                             : tabArea.containsMouse ? Colors.hover
                              : "transparent"
 
                         Label {
@@ -299,7 +301,7 @@ SlidePanel {
                 color: Colors.foregroundAlt
             }
 
-            // the row area keeps the height of the tallest group; see maxRows
+            // the row area keeps the height of the tallest group, past the frame on the others; see maxRows
             ColumnLayout {
                 Layout.fillWidth: true
                 Layout.preferredHeight: Math.max(1, root.maxRows) * root.rowHeight
@@ -331,26 +333,12 @@ SlidePanel {
                         Layout.fillWidth: true
                         Layout.preferredHeight: root.rowHeight
                         implicitWidth: root.rowWidth
-                        color: rowArea.containsMouse ? Colors.borderPrimary : "transparent"
+                        color: rowArea.containsMouse ? Colors.hover : "transparent"
 
-                        Row {
-                            id: content
+                        Label {
                             anchors.verticalCenter: parent.verticalCenter
                             x: root.rowPadding
-                            spacing: Config.spaceWidth
-
-                            Icon {
-                                id: icon
-                                anchors.verticalCenter: parent.verticalCenter
-                                iconStyle: "solid"
-                                color: Colors.foreground
-                                text: ""   // key
-                            }
-
-                            Label {
-                                anchors.verticalCenter: parent.verticalCenter
-                                text: row.modelData.label
-                            }
+                            text: row.modelData.label
                         }
 
                         Label {
@@ -372,7 +360,7 @@ SlidePanel {
                             anchors.bottom: parent.bottom
                             height: Config.lineSize
                             width: parent.width * root.remaining / root.period
-                            color: Colors.progress   // the hovered row is filled with primary
+                            color: Colors.progress
 
                             Behavior on width {
                                 enabled: root.remaining < root.period
@@ -393,6 +381,8 @@ SlidePanel {
                 // soaks up the space of the missing rows so the ones present stay at the top
                 Item { Layout.fillHeight: true }
             }
+
+            Item { Layout.preferredHeight: root.bottomPadding }
         }
     }
 }

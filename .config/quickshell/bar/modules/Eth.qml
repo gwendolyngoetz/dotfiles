@@ -12,7 +12,7 @@ Module {
     property string localIp: ""
 
     active: localIp !== ""
-    prefix: "\uf6ff "
+    prefix: "\uf6ff"
     prefixStyle: "solid"
     text: localIp
 

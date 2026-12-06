@@ -11,7 +11,7 @@ Module {
     property int percentage: 0
     property bool mounted: true
 
-    prefix: " "
+    prefix: ""
     text: mounted ? percentage + "%" : mount + " not mounted"
     foreground: mounted ? Colors.foreground : Colors.foregroundAlt
 

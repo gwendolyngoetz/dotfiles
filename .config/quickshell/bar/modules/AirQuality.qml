@@ -18,7 +18,7 @@ Module {
 
     text: reading
     active: reading !== ""
-    prefix: " "   // lungs
+    prefix: ""   // lungs
     prefixStyle: "solid"
 
     Process {

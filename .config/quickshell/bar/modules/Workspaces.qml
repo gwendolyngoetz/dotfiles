@@ -13,6 +13,8 @@ Module {
     required property string screenName
     property string mode: "default"
 
+    padding: 0   // the boxes start flush with the screen edge
+
     // "1:1" -> "1", "10:<icon>" -> "<icon>"
     function stripNumber(name) {
         const idx = name.indexOf(":");
@@ -47,6 +49,15 @@ Module {
                     anchors.centerIn: parent
                     // Workspace names mix digits and FA glyphs; rely on fontconfig fallback
                     text: root.stripNumber(item.modelData.name)
+                }
+
+                // on screen, but another output has the focus
+                Rectangle {
+                    visible: item.modelData.active && !item.modelData.focused && !item.modelData.urgent
+                    anchors.bottom: parent.bottom
+                    width: parent.width
+                    height: Config.lineSize
+                    color: Colors.visibleLine
                 }
 
                 MouseArea {
