@@ -28,10 +28,11 @@ vim.keymap.set("n", "<A-k>", "<cmd>m .-2<CR>==", { desc = "Move line up" })
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear highlights" })
 
 -- Close buffers
-vim.keymap.set("n", "<leader>bD", function()
+vim.keymap.set("n", "<S-q>", function()
     Snacks.bufdelete({ force = true })
 end, { desc = "Force close buffer" })
-vim.keymap.set("n", "<leader>bd", function()
+
+vim.keymap.set("n", "<S-w>", function()
     Snacks.bufdelete()
 end, { desc = "Close buffer" })
 
