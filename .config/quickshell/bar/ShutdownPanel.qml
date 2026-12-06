@@ -19,7 +19,6 @@ SlidePanel {
         { icon: "", label: "Sleep",    command: ["systemctl", "suspend"] },  // bed
         { separator: true },
         { icon: "", label: "Reboot",   command: ["reboot"] },                // sync-alt
-        { separator: true },
         { icon: "", label: "Shutdown", command: ["poweroff"] }               // power-off
     ]
 

@@ -372,7 +372,7 @@ SlidePanel {
                             anchors.bottom: parent.bottom
                             height: Config.lineSize
                             width: parent.width * root.remaining / root.period
-                            color: Colors.primary
+                            color: Colors.progress   // the hovered row is filled with primary
 
                             Behavior on width {
                                 enabled: root.remaining < root.period

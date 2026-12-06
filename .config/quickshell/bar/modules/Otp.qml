@@ -11,6 +11,7 @@ Module {
 
     padding: 1
     clickable: true
+    panelOpen: panel.open
 
     Icon {
         iconStyle: "solid"

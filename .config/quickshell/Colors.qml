@@ -24,6 +24,10 @@ Singleton {
     readonly property color progressTrack: base03   // remaining part, visible against base00
     readonly property color borderPrimary: base0E
 
+    // weather panel
+    readonly property color temperatureHigh: "#ffb86c"
+    readonly property color temperatureLow:  progress
+
     // tray bar background
     readonly property color trayBarBackground: "#000000"
 

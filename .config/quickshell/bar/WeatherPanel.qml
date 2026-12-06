@@ -18,7 +18,7 @@ SlidePanel {
     readonly property color mutedColor: Qt.rgba(textColor.r, textColor.g, textColor.b, 0.7)
     readonly property color lineColor: Qt.rgba(textColor.r, textColor.g, textColor.b, 0.16)
     readonly property color cardColor: Qt.rgba(textColor.r, textColor.g, textColor.b, 0.025)
-    readonly property color meterColor: Colors.foregroundAlt
+    readonly property color meterColor: Colors.progress
 
     // Resolve by label rather than index so separator rows can move freely.
     function entry(label) {
@@ -226,8 +226,6 @@ SlidePanel {
                 TemperatureCard { detail: root.lowEntry }
             }
 
-            Divider {}
-
             Rectangle {
                 Layout.fillWidth: true
                 implicitHeight: humidityContent.implicitHeight + 28 * root.uiScale
@@ -269,7 +267,7 @@ SlidePanel {
                             Layout.fillWidth: true
                             implicitHeight: 7 * root.uiScale
                             radius: height / 2
-                            color: root.lineColor
+                            color: Colors.backgroundAlt
                             Rectangle {
                                 width: humidityTrack.width * root.humidityFraction
                                 height: humidityTrack.height
@@ -280,8 +278,6 @@ SlidePanel {
                     }
                 }
             }
-
-            Divider {}
 
             Rectangle {
                 Layout.fillWidth: true

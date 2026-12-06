@@ -33,8 +33,12 @@ Module {
     prefix: current ? conditionIcon(current.weather?.[0]?.id ?? -1, day) + " " : ""
     prefixStyle: "solid"
     text: current ? formatTemp(current.temp) : ""
-    padding: 0
+    // padding for the open highlight, taken out of the margins so the spacing matches its neighbours
+    padding: 1
+    marginLeft: Config.moduleMarginLeft - 1
+    marginRight: Config.moduleMarginRight - 1
     clickable: true
+    panelOpen: panel.open
 
     function formatTemp(v) {
         return `${Math.round(v)}°F`;
@@ -71,8 +75,8 @@ Module {
             { icon: conditionIcon(weather.id ?? -1, day), label: "Weather", value: weather.main ?? "?" },
             { separator: true },
             { icon: "", label: "Temp",     value: formatTemp(current.temp) },                                  // thermometer-half
-            { icon: "", label: "High",     value: high, valueColor: "#d30000" },                              // temperature-high
-            { icon: "", label: "Low",      value: low, valueColor: "#0080ff" },                               // temperature-low
+            { icon: "", label: "High",     value: high, valueColor: Colors.temperatureHigh },                 // temperature-high
+            { icon: "", label: "Low",      value: low, valueColor: Colors.temperatureLow },                   // temperature-low
             { separator: true },
             { icon: "", label: "Humidity", value: `${current.humidity}%` },                                     // tint
             { separator: true },

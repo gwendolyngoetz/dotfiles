@@ -9,7 +9,7 @@ Item {
     property string text: ""
     property string prefix: ""
     property string prefixStyle: "regular"
-    property color prefixColor: Colors.foregroundAlt
+    property color prefixColor: Colors.foregroundMuted
     property color foreground: Colors.foreground
     property color background: "transparent"
     property color underline: "transparent"
@@ -18,6 +18,7 @@ Item {
     property real marginRight: Config.moduleMarginRight // in spaces
     property bool active: true
     property bool clickable: false     // pointer cursor on hover
+    property bool panelOpen: false     // filled like the focused workspace while its panel is open
     readonly property alias hovered: mouseArea.containsMouse
     default property alias content: slot.data
 
@@ -35,7 +36,7 @@ Item {
         x: root.marginLeft * Config.spaceWidth
         height: parent.height
         width: row.width + 2 * root.padding * Config.spaceWidth
-        color: root.background
+        color: root.panelOpen ? Colors.primary : root.background
 
         Row {
             id: row
@@ -47,7 +48,7 @@ Item {
                 visible: text !== ""
                 text: root.prefix
                 iconStyle: root.prefixStyle
-                color: root.prefixColor
+                color: root.panelOpen ? Colors.foreground : root.prefixColor
             }
 
             Label {

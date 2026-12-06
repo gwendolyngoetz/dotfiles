@@ -23,8 +23,9 @@ Module {
     background: Colors.background
     padding: 1
     clickable: true
+    panelOpen: panel.open
     // paused reads at a glance, matching the panel's art dim
-    opacity: playing ? 1 : 0.5
+    opacity: playing || panelOpen ? 1 : 0.5
 
     Behavior on opacity { NumberAnimation { duration: 150 } }
 
