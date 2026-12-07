@@ -1,13 +1,18 @@
 import QtQuick
+import Quickshell
+import Quickshell.Widgets
 import qs
 
-// Two letters of the app's name on a colored tile; unless overridden, the color is picked by the name,
-// so it never changes
+// The app's icon, or two letters of its name on a colored tile when there is none. Unless overridden,
+// the color is picked by the name, so it never changes.
 Rectangle {
     id: root
 
     required property string name
+    property string icon: ""   // a name from the icon theme or an absolute path, as in desktop entries
     property int size: 28
+
+    readonly property bool hasIcon: image.status === Image.Ready
 
     // "DB Browser" is DB, "Delta" is De
     property string letters: {
@@ -24,9 +29,21 @@ Rectangle {
     implicitWidth: size
     implicitHeight: size
     radius: size >= 48 ? 12 : size >= 36 ? 10 : 8
-    color: Theme.appTiles[hash % Theme.appTiles.length]
+    color: hasIcon ? "transparent" : Theme.appTiles[hash % Theme.appTiles.length]
+
+    // hasThemeIcon only takes the exact name; Qt otherwise cuts unknown ones at the dashes, so that
+    // "no-such-app" gets the theme's "no" icon
+    IconImage {
+        id: image
+        anchors.fill: parent
+        visible: root.hasIcon
+        source: root.icon.startsWith("/") ? "file://" + root.icon
+            : root.icon !== "" && Quickshell.hasThemeIcon(root.icon) ? Quickshell.iconPath(root.icon)
+            : ""
+    }
 
     BodyText {
+        visible: !root.hasIcon
         anchors.centerIn: parent
         color: "white"
         font.pixelSize: root.size >= 48 ? 17 : root.size >= 36 ? 13 : 11

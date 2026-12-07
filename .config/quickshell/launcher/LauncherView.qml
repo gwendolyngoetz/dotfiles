@@ -272,6 +272,7 @@ Rectangle {
 
                 width: cards.cardWidth
                 name: modelData.name
+                icon: modelData.icon
                 current: root.currentIndex === index
                 onHovered: position => root.hover(index, mapToItem(root, position))
                 onClicked: root.activate(index)
@@ -338,6 +339,7 @@ Rectangle {
                 x: 10
                 anchors.verticalCenter: parent.verticalCenter
                 name: row.modelData.name
+                icon: row.modelData.icon
             }
 
             BodyText {

@@ -8,6 +8,7 @@ Rectangle {
     id: root
 
     required property string name
+    property string icon: ""
     property bool current: false
 
     signal hovered(point position)
@@ -21,7 +22,7 @@ Rectangle {
 
     RectangularShadow {
         anchors.fill: tile
-        visible: root.current
+        visible: root.current && !tile.hasIcon   // it would show through an icon
         radius: tile.radius
         blur: 24
         color: Qt.alpha(Theme.accent, 0.6)
@@ -32,6 +33,7 @@ Rectangle {
         x: 17
         anchors.verticalCenter: parent.verticalCenter
         name: root.name
+        icon: root.icon
         size: 48
     }
 

@@ -11,7 +11,7 @@ Quickshell (0.3.1) rail, sidecar, app launcher and notification daemon for sway.
 | `Config.qml` | output names, workspaces per output, the `oldBar` switch; then the old bar's geometry, fonts, spacing |
 | `Theme.qml` | design tokens of the rail, popovers, sidecar, launcher and notifications |
 | `services/` | singletons behind them: time, workspaces, system stats, weather, air quality, vault, audio, Spotify, the open popover |
-| `widgets/` | shared pieces: text styles, stroke icons, buttons, panels, app letters, stat tiles, the Spotify player |
+| `widgets/` | shared pieces: text styles, stroke icons, buttons, panels, app icons or letters, stat tiles, the Spotify player |
 | `rail/` | the rail on `Config.leftOutput` and its Vault, Volume, Controls, Tray and Spotify popovers |
 | `sidecar/` | the sidecar on `Config.rightOutput`: cards over a drawn landscape (`*.svg`) |
 | `Colors.qml` | the old bar's palette; the base16 Dracula scheme as constants, with the bar colors derived from it |
@@ -124,6 +124,8 @@ every side, for the shadow.
 - **Matching** – every whitespace-separated token of the query must match the name, generic name,
   comment, categories or keywords of an entry. Exact names come first, then names starting with the
   query, names containing it and the rest, each sorted by name. The first three are the cards.
+- **Icons** – from the desktop entry: the icon theme or a file. Without one, two letters of the name on a
+  colored tile.
 - **Keys** – the arrows move between the cards and the list; Tab / Ctrl-n / Ctrl-p / PgUp / PgDn /
   Ctrl-Home / Ctrl-End go through both in order. Enter opens, Escape closes, and so does losing focus.
 
