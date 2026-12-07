@@ -1,12 +1,13 @@
 import QtQuick
 import qs
 
-// A 44px button with a stroke icon
+// A button with a stroke icon, 44px unless overridden
 Rectangle {
     id: root
 
     property alias icon: icon.name
     property alias iconColor: icon.color
+    property alias iconSize: icon.size
     property color background: Theme.inset
     property color hoverBackground: Theme.selected
 

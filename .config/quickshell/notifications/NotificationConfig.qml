@@ -1,78 +1,45 @@
 pragma Singleton
 import QtQuick
 import Quickshell
-import Quickshell.Services.Notifications
 import qs
 
-// How notifications look: the values from the old dunstrc under their dunst names.
+// Where notifications appear, how long they stay, and the per-app rules. Colors and fonts are in Theme.
 Singleton {
     id: root
 
     readonly property string monitor: Config.leftOutput   // output they appear on; first screen when absent
 
-    // geometry: top-right corner, offset 10x50 from the screen edge
-    readonly property int width: 300           // frame included
-    readonly property int maxHeight: 300       // of one notification, frame excluded
-    readonly property int offsetX: 10
-    readonly property int offsetY: 50
+    // geometry: top-right corner
+    readonly property int width: 420
+    readonly property int offsetX: 16
+    readonly property int offsetY: 16 + (Config.oldBar ? Config.barHeight : 0)
+    readonly property int spacing: 10
+    readonly property int shadowMargin: 48   // room for the shadow left of and below the cards
 
-    // frame and spacing
-    readonly property int frameWidth: 3
-    readonly property color frameColor: "#aaaaaa"
-    readonly property int separatorHeight: 2   // frame color showing between two notifications
-    readonly property int padding: 8           // above and below the text
-    readonly property int horizontalPadding: 8 // beside the text, and between icon and text
+    // longer text is cut off
+    readonly property int maxTitleLines: 2
+    readonly property int maxBodyLines: 8
 
-    // text
-    readonly property string fontFamily: "Monospace"
-    readonly property int fontPointSize: 11
-    readonly property string format: "%a\n<b>%s</b>\n%b"
-    readonly property int verticalAlignment: Qt.AlignVCenter   // icon against text
+    // seconds on screen, indexed by NotificationUrgency (low, normal, critical); 0 never expires
+    readonly property list<int> timeouts: [10, 10, 0]
 
-    // icons: scaled down to this, never up
-    readonly property int maxIconSize: 48
+    readonly property int snoozeMinutes: 10
 
-    // progress bar, shown for the `value` hint
-    readonly property int progressBarHeight: 10          // frame included
-    readonly property int progressBarFrameWidth: 1
-    readonly property int progressBarMinWidth: 150
-    readonly property int progressBarMaxWidth: 300
-    readonly property color highlight: "#7f7fff"         // the done part; dunst's default
-
-    // [urgency_low] / [urgency_normal] / [urgency_critical], indexed by NotificationUrgency;
-    // timeout in seconds, 0 never
-    readonly property var urgencies: [
-        { background: "#222222", foreground: "#888888", frameColor: root.frameColor, timeout: 10 },
-        { background: "#285577", foreground: "#ffffff", frameColor: root.frameColor, timeout: 10 },
-        { background: "#900000", foreground: "#ffffff", frameColor: "#ff0000", timeout: 0 },
-    ]
-
-    // per-app overrides, applied in order on top of the urgency section; `urgency` narrows a
-    // rule to one level. Any field of the style can be overridden, plus `newIcon` (replaces
-    // the icon) and `skipDisplay` (never shown).
+    // per-app overrides, matched against the app name: `tile` is the color behind its letters,
+    // `skipDisplay` never shows it
     readonly property var rules: [
-        { appName: "Solaar", skipDisplay: true },
-        { appName: "Slack", background: "#4a154b" },
+        { app: /^solaar$/i, skipDisplay: true },
+        { app: /^slack$/i, tile: "#7A3F6C" },
+        { app: /^(microsoft teams|teams-for-linux)/i, tile: "#4A5FB0" },
     ]
 
-    // the style for one notification: defaults, its urgency section, then the matching rules
-    function style(appName, urgency) {
-        const level = Math.max(0, Math.min(root.urgencies.length - 1, urgency));
-        const s = Object.assign({
-            format: root.format,
-            maxIconSize: root.maxIconSize,
-            verticalAlignment: root.verticalAlignment,
-            newIcon: "",
-            skipDisplay: false,
-        }, root.urgencies[level]);
+    function rule(appName) {
+        return root.rules.find(r => r.app.test(appName)) ?? {};
+    }
 
-        for (const rule of root.rules) {
-            if (rule.appName !== appName) continue;
-            if (rule.urgency !== undefined && rule.urgency !== level) continue;
-
-            Object.assign(s, rule);
-        }
-
-        return s;
+    // the initials of the first two words, without the vendor: "Microsoft Teams - Preview" is Tp
+    function letters(appName) {
+        const words = appName.replace(/^microsoft\s+/i, "").split(/[\s\-_.]+/).filter(w => w !== "");
+        return (words[0]?.[0] ?? "?").toUpperCase() + (words[1]?.[0] ?? "").toLowerCase();
     }
 }

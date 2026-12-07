@@ -3,32 +3,47 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Services.Notifications
+import qs
 import qs.notifications
 
-// Notification daemon: a layer-shell overlay in the top-right corner of NotificationConfig.monitor,
-// offset from the screen corner itself (not the bar's exclusive zone), showing the server's open
-// notifications as one framed stack, critical ones first. Only one daemon can own
+// Notification daemon: a layer-shell overlay in the top-right corner of NotificationConfig.monitor with
+// a card per app, critical ones first, then the newest. Only one daemon can own
 // org.freedesktop.Notifications, so dunst must not be running.
 PanelWindow {
     id: root
 
-    readonly property var notifications: server.trackedNotifications.values.slice()
-        .sort((a, b) => b.urgency - a.urgency)
+    // everything that is not snoozed, in display order; ids only go up
+    readonly property var open: entries.instances
+        .filter(e => e.notification && !e.snoozed)
+        .sort((a, b) => b.notification.urgency - a.notification.urgency || b.notification.id - a.notification.id)
+
+    // the newest of each group
+    readonly property var cards: open.filter((e, i) => open.findIndex(o => o.group === e.group) === i)
+
+    function closeAll() {
+        for (const n of root.open.map(e => e.notification)) n.dismiss();
+    }
 
     screen: Quickshell.screens.find(s => s.name === NotificationConfig.monitor) ?? Quickshell.screens[0] ?? null
 
     anchors.top: true
     anchors.right: true
-    margins.top: NotificationConfig.offsetY
-    margins.right: NotificationConfig.offsetX
     exclusionMode: ExclusionMode.Ignore
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.namespace: "quickshell:notifications"
 
-    visible: root.notifications.length > 0
+    visible: root.cards.length > 0
     color: "transparent"
-    implicitWidth: NotificationConfig.width
-    implicitHeight: Math.max(1, stack.implicitHeight)
+    implicitWidth: NotificationConfig.width + NotificationConfig.offsetX + NotificationConfig.shadowMargin
+    implicitHeight: NotificationConfig.offsetY + stack.height + NotificationConfig.shadowMargin
+        + (clearAll.visible ? NotificationConfig.spacing + clearAll.height : 0)
+
+    // clicks on the shadow go to the window below
+    mask: Region {
+        item: stack
+
+        Region { item: clearAll.visible ? clearAll : null }
+    }
 
     NotificationServer {
         id: server
@@ -39,31 +54,51 @@ PanelWindow {
         bodyHyperlinksSupported: true
         imageSupported: true
 
-        // untracked notifications are discarded, which is all skip_display needs
-        onNotification: n => n.tracked = !NotificationConfig.style(n.appName, n.urgency).skipDisplay
+        // untracked notifications are discarded
+        onNotification: n => n.tracked = !NotificationConfig.rule(n.appName).skipDisplay
+    }
+
+    Variants {
+        id: entries
+        model: server.trackedNotifications.values
+
+        delegate: NotificationEntry {
+            id: entry
+            shown: root.cards.includes(entry)
+        }
     }
 
     Column {
         id: stack
-        width: parent.width
-        spacing: 0
+        x: NotificationConfig.shadowMargin
+        y: NotificationConfig.offsetY
+        width: NotificationConfig.width
+        spacing: NotificationConfig.spacing
 
         Repeater {
             // ScriptModel diffs by object identity, so cards survive a re-sort or a close
-            model: ScriptModel { values: root.notifications }
+            model: ScriptModel { values: root.cards }
 
             delegate: NotificationCard {
-                required property Notification modelData
-                required property int index
+                required property NotificationEntry modelData
 
-                notification: modelData
-                first: index === 0
-                last: index === root.notifications.length - 1
-
-                onCloseAll: {
-                    for (const n of server.trackedNotifications.values) n.dismiss();
-                }
+                entry: modelData
+                earlier: root.open.filter(e => e.group === modelData?.group).length - 1
+                onCloseAll: root.closeAll()
             }
         }
+    }
+
+    TextButton {
+        id: clearAll
+        visible: root.open.length > 1
+        anchors.right: stack.right
+        anchors.top: stack.bottom
+        anchors.topMargin: NotificationConfig.spacing
+        background: Theme.rail
+        border.width: 1
+        border.color: Theme.railBorder
+        text: "Clear all"
+        onClicked: root.closeAll()
     }
 }

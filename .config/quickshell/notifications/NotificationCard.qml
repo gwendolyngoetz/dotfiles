@@ -1,166 +1,247 @@
 import QtQuick
-import Quickshell
+import QtQuick.Effects
 import Quickshell.Services.Notifications
+import Quickshell.Widgets
+import qs
 import qs.notifications
+import qs.widgets
 
-// One notification, drawn the way dunst draws a stack with gap_size 0: the frame runs down both
-// sides, closes the stack at the top and bottom, and shows through between two notifications as
-// the separator. Icon on the left, the formatted text beside it, the progress bar underneath
-// when the notification carries a `value` hint. Expires itself after the urgency's timeout.
-// Left click dismisses, middle click fires the default action and dismisses, right click
-// dismisses everything.
-Rectangle {
+// One notification: the app's letters, its name, the title and the body. The line along the bottom is
+// the `value` hint when there is one, else the time left. Critical ones are red and have buttons.
+// Left click dismisses, middle click opens, right click dismisses everything.
+Item {
     id: root
 
-    required property Notification notification
-    required property bool first
-    required property bool last
+    required property NotificationEntry entry
+    required property int earlier   // older notifications of the same app waiting behind this one
 
     signal closeAll()
 
-    readonly property var style: NotificationConfig.style(notification.appName, notification.urgency)
-    // the `value` hint, or -1
-    readonly property int progress: notification.hints?.value ?? -1
-    // seconds; the client's when it set one, else the urgency's; 0 never
-    readonly property real timeout: notification.expireTimeout >= 0 ? notification.expireTimeout : style.timeout
+    readonly property Notification notification: entry?.notification ?? null
+    readonly property bool critical: entry?.critical ?? false
+    readonly property string appName: notification?.appName ?? ""
 
-    // a rule's icon beats the notification's image, which beats its app icon
-    readonly property string iconSource: {
-        if (root.style.newIcon !== "") return root.style.newIcon;
-        if (root.notification.image !== "") return root.notification.image;
-        if (root.notification.appIcon !== "") return Quickshell.iconPath(root.notification.appIcon, true);
-        return "";
+    // what "open" does: the default action, or the only one
+    readonly property NotificationAction openAction: {
+        const actions = root.notification?.actions ?? [];
+        return actions.find(a => a.identifier === "default") ?? (actions.length === 1 ? actions[0] : null);
     }
 
-    // the format with %a (escaped), %s and %b (markup kept) filled in; a trailing newline from
-    // an empty body is dropped
-    readonly property string text: {
-        const n = root.notification;
-        const appName = n.appName.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    // the `value` hint in percent, or -1
+    readonly property int progress: notification?.hints?.value ?? -1
+    readonly property real line: progress >= 0 ? Math.min(100, progress) / 100 : entry?.timeLeft ?? 0
 
-        return root.style.format
-            .replace(/%([asb%])/g, (m, c) => c === "a" ? appName : c === "s" ? n.summary : c === "b" ? n.body : "%")
-            .replace(/\s+$/, "")
-            .replace(/\n/g, "<br>");
+    function open() {
+        const n = root.notification;
+        const closes = root.openAction !== null && !n.resident;   // invoke() dismisses all but resident ones
+
+        root.openAction?.invoke();
+        if (!closes) n.dismiss();
     }
 
     implicitWidth: NotificationConfig.width
-    implicitHeight: body.implicitHeight + body.anchors.topMargin + body.anchors.bottomMargin
-    color: root.style.frameColor
+    implicitHeight: column.y + column.height + 15
 
-    Rectangle {
-        id: body
+    RectangularShadow {
+        anchors.fill: surface
+        radius: surface.radius
+        offset.y: 10
+        blur: 30
+        color: Qt.rgba(0, 0, 0, 0.5)
+    }
 
+    ClippingRectangle {
+        id: surface
         anchors.fill: parent
-        anchors.leftMargin: NotificationConfig.frameWidth
-        anchors.rightMargin: NotificationConfig.frameWidth
-        anchors.topMargin: root.first ? NotificationConfig.frameWidth : 0
-        anchors.bottomMargin: root.last ? NotificationConfig.frameWidth : NotificationConfig.separatorHeight
-        color: root.style.background
-        implicitHeight: Math.min(NotificationConfig.maxHeight, column.implicitHeight + 2 * NotificationConfig.padding)
-        clip: true
+        radius: Theme.panelRadius
+        color: root.critical ? Theme.alertSurface : Theme.rail
+        border.width: 1
+        border.color: root.critical ? Theme.alert : Theme.railBorder
 
-        Column {
-            id: column
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.top: parent.top
-            anchors.leftMargin: NotificationConfig.horizontalPadding
-            anchors.rightMargin: NotificationConfig.horizontalPadding
-            anchors.topMargin: NotificationConfig.padding
-            spacing: NotificationConfig.padding
+        Rectangle {
+            visible: root.progress >= 0 || (root.entry?.timeout ?? 0) > 0
+            anchors.bottom: parent.bottom
+            width: parent.width
+            height: 2
+            color: Theme.railBorder
 
-            // icon and text, aligned against each other per vertical_alignment
-            Item {
-                width: parent.width
-                implicitHeight: Math.max(icon.visible ? icon.height : 0, label.implicitHeight)
+            Rectangle {
+                width: parent.width * root.line
+                height: parent.height
+                color: root.critical ? Theme.alert : Theme.accentText
+            }
+        }
+    }
 
-                Image {
-                    id: icon
-                    anchors.left: parent.left
-                    anchors.top: root.style.verticalAlignment === Qt.AlignTop ? parent.top : undefined
-                    anchors.verticalCenter: root.style.verticalAlignment === Qt.AlignVCenter ? parent.verticalCenter : undefined
-                    visible: status === Image.Ready
-                    source: root.iconSource
-                    // raster icons are scaled down to fit and never up; vectors render at this size
-                    sourceSize: Qt.size(root.style.maxIconSize, root.style.maxIconSize)
-                    fillMode: Image.PreserveAspectFit
-                }
+    MouseArea {
+        anchors.fill: parent
+        acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
 
-                Text {
-                    id: label
-                    anchors.left: icon.visible ? icon.right : parent.left
-                    anchors.leftMargin: icon.visible ? NotificationConfig.horizontalPadding : 0
-                    anchors.right: parent.right
-                    anchors.top: root.style.verticalAlignment === Qt.AlignTop ? parent.top : undefined
-                    anchors.verticalCenter: root.style.verticalAlignment === Qt.AlignVCenter ? parent.verticalCenter : undefined
-                    text: root.text
-                    textFormat: Text.StyledText
-                    font.family: NotificationConfig.fontFamily
-                    font.pointSize: NotificationConfig.fontPointSize
-                    color: root.style.foreground
-                    linkColor: root.style.foreground
-                    wrapMode: Text.Wrap
-                    elide: Text.ElideRight
-                    maximumLineCount: Math.max(1, Math.floor(
-                        (NotificationConfig.maxHeight - 2 * NotificationConfig.padding) / metrics.lineSpacing))
-                }
+        onClicked: mouse => {
+            if (mouse.button === Qt.RightButton) root.closeAll();
+            else if (mouse.button === Qt.MiddleButton) root.open();
+            else root.notification.dismiss();
+        }
+    }
+
+    AppTile {
+        id: tile
+
+        readonly property var override: NotificationConfig.rule(root.appName).tile
+
+        x: 17
+        y: 15
+        size: 36
+        name: root.appName
+        letters: NotificationConfig.letters(root.appName)
+        color: override ?? Theme.appTiles[hash % Theme.appTiles.length]
+    }
+
+    Column {
+        id: column
+        anchors.left: tile.right
+        anchors.leftMargin: 14
+        anchors.right: parent.right
+        anchors.rightMargin: 17
+        y: 15
+        spacing: 4
+
+        Item {
+            id: header
+            width: parent.width
+            height: app.height
+
+            SmallLabel {
+                id: app
+                anchors.left: parent.left
+                anchors.right: badges.left
+                anchors.rightMargin: 12
+                color: root.critical ? Theme.dangerText : Theme.label
+                lineHeight: 14
+                lineHeightMode: Text.FixedHeight
+                wrapMode: Text.Wrap
+                maximumLineCount: 2
+                elide: Text.ElideRight
+                text: root.appName
             }
 
-            // progress bar: frame in the frame color, the done part highlighted, the rest background
-            Rectangle {
-                visible: root.progress >= 0
-                anchors.horizontalCenter: parent.horizontalCenter
-                width: Math.min(NotificationConfig.progressBarMaxWidth,
-                    Math.max(NotificationConfig.progressBarMinWidth, parent.width))
-                height: NotificationConfig.progressBarHeight
-                color: root.style.frameColor
+            Row {
+                id: badges
+                anchors.right: parent.right
+                anchors.rightMargin: 40   // the close button
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: 16
 
                 Rectangle {
-                    anchors.fill: parent
-                    anchors.margins: NotificationConfig.progressBarFrameWidth
-                    color: root.style.background
+                    visible: root.critical
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: urgent.implicitWidth + 16
+                    height: 18
+                    radius: 5
+                    color: Theme.alert
 
-                    Rectangle {
-                        anchors.left: parent.left
-                        anchors.top: parent.top
-                        anchors.bottom: parent.bottom
-                        width: parent.width * Math.min(100, Math.max(0, root.progress)) / 100
-                        color: NotificationConfig.highlight
+                    SmallLabel {
+                        id: urgent
+                        anchors.centerIn: parent
+                        color: Theme.alertSurface
+                        font.weight: Font.Bold
+                        font.letterSpacing: 0.04 * 11
+                        text: "Urgent"
                     }
                 }
+
+                Rectangle {
+                    visible: root.earlier > 0
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: more.implicitWidth + 18
+                    height: 20
+                    radius: height / 2
+                    color: Theme.inset
+
+                    BodyText {
+                        id: more
+                        anchors.centerIn: parent
+                        font.pixelSize: 11
+                        text: `+${root.earlier} earlier`
+                    }
+                }
+
+                BodyText {
+                    anchors.verticalCenter: parent.verticalCenter
+                    color: Theme.label
+                    font.pixelSize: 12
+                    text: root.entry?.age ?? ""
+                }
             }
         }
 
-        MouseArea {
-            anchors.fill: parent
-            acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
+        BodyText {
+            visible: text !== ""
+            width: parent.width
+            font.pixelSize: 15
+            font.weight: Font.DemiBold
+            lineHeight: 20
+            lineHeightMode: Text.FixedHeight
+            wrapMode: Text.Wrap
+            maximumLineCount: NotificationConfig.maxTitleLines
+            elide: Text.ElideRight
+            text: root.notification?.summary ?? ""
+        }
 
-            onClicked: mouse => {
-                if (mouse.button === Qt.RightButton) {
-                    root.closeAll();
-                    return;
+        BodyText {
+            visible: text !== ""
+            width: parent.width
+            color: Qt.lighter(Theme.muted, 1.15)
+            linkColor: Theme.accentLight
+            lineHeight: 18
+            lineHeightMode: Text.FixedHeight
+            wrapMode: Text.Wrap
+            maximumLineCount: NotificationConfig.maxBodyLines
+            elide: Text.ElideRight
+            textFormat: Text.StyledText
+            text: (root.notification?.body ?? "").trim().replace(/\n/g, "<br>")
+        }
+
+        Item {
+            visible: root.critical
+            width: parent.width
+            height: buttons.y + buttons.height
+
+            Row {
+                id: buttons
+                y: 4
+                spacing: 6
+
+                TextButton {
+                    visible: root.openAction !== null
+                    background: Theme.danger
+                    hoverBackground: Qt.lighter(Theme.danger, 1.2)
+                    textColor: Theme.dangerText
+                    textWeight: Font.DemiBold
+                    text: "Open"
+                    onClicked: root.open()
                 }
 
-                if (mouse.button === Qt.MiddleButton) {
-                    const actions = root.notification.actions;
-                    (actions.find(a => a.identifier === "default") ?? (actions.length === 1 ? actions[0] : null))?.invoke();
+                TextButton {
+                    text: `Snooze ${NotificationConfig.snoozeMinutes}m`
+                    onClicked: root.entry.snooze()
                 }
-
-                root.notification.dismiss();
             }
         }
     }
 
-    Timer {
-        interval: root.timeout * 1000
-        running: root.timeout > 0
-        onTriggered: root.notification.expire()
-    }
-
-    FontMetrics {
-        id: metrics
-        font.family: NotificationConfig.fontFamily
-        font.pointSize: NotificationConfig.fontPointSize
+    IconButton {
+        anchors.right: parent.right
+        anchors.rightMargin: 13
+        y: 13
+        width: 32
+        height: 32
+        radius: 8
+        icon: "close"
+        iconSize: 16
+        iconColor: Theme.muted
+        background: "transparent"
+        hoverBackground: root.critical ? Theme.danger : Theme.selected
+        onClicked: root.notification.dismiss()
     }
 }

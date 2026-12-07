@@ -9,9 +9,9 @@ Quickshell (0.3.1) rail, sidecar, app launcher and notification daemon for sway.
 | --- | --- |
 | `shell.qml` | the `Rail` and `Sidecar` (or the old bars), the `Launcher`, the `Notifications` daemon |
 | `Config.qml` | output names, workspaces per output, the `oldBar` switch; then the old bar's geometry, fonts, spacing |
-| `Theme.qml` | design tokens of the rail, popovers, sidecar and launcher |
+| `Theme.qml` | design tokens of the rail, popovers, sidecar, launcher and notifications |
 | `services/` | singletons behind them: time, workspaces, system stats, weather, air quality, vault, Spotify, the open popover |
-| `widgets/` | shared pieces: text styles, stroke icons, buttons, panels, stat tiles, the Spotify player |
+| `widgets/` | shared pieces: text styles, stroke icons, buttons, panels, app letters, stat tiles, the Spotify player |
 | `rail/` | the rail on `Config.leftOutput` and its Vault, Controls, Tray and Spotify popovers |
 | `sidecar/` | the sidecar on `Config.rightOutput`: cards over a drawn landscape (`*.svg`) |
 | `Colors.qml` | the old bar's palette; the base16 Dracula scheme as constants, with the bar colors derived from it |
@@ -25,9 +25,10 @@ Quickshell (0.3.1) rail, sidecar, app launcher and notification daemon for sway.
 | `bar/SpotifyPanel.qml` | slide-down player panel: album art, track info, progress bar, prev / play-pause / next |
 | `bar/modules/*.qml` | the modules |
 | `launcher/` | the app launcher: search field, three cards, list |
-| `notifications/Notifications.qml` | the notification daemon: `NotificationServer` and the open stack |
-| `notifications/NotificationConfig.qml` | the dunst look: geometry, frame, font, format, icon size, progress bar, urgency colors and timeouts, per-app rules |
-| `notifications/NotificationCard.qml` | one notification: frame / separator, icon, formatted text, progress bar, timeout, clicks |
+| `notifications/Notifications.qml` | the notification daemon: `NotificationServer`, the stack of cards, "Clear all" |
+| `notifications/NotificationConfig.qml` | placement, timeouts, snooze time, per-app rules |
+| `notifications/NotificationEntry.qml` | state of one notification: age, time left, snooze |
+| `notifications/NotificationCard.qml` | one card: app letters, text, buttons, line along the bottom, clicks |
 
 ## Rail and sidecar
 
@@ -124,25 +125,22 @@ every side, for the shadow.
 
 ## Notifications
 
-A dunst replacement that keeps dunst's look; `NotificationConfig.qml` carries the values from the
-old `dunstrc` under their dunst names, including the `[urgency_*]` sections and the per-app rules
-(`Solaar` hidden, `Chromium` styled as Teams with its own icon and format, `CiviForm Staging
-Deploy` by urgency, `Slack` purple). Only one process can own `org.freedesktop.Notifications`,
-so dunst must not be started alongside it (sway's `start-dunst.sh`).
+Only one process can own `org.freedesktop.Notifications`, so dunst must not be started alongside it
+(sway's `start-dunst.sh`).
 
-- **Placement** – a layer-shell overlay on `Config.leftOutput` (first screen when absent), top-right at offset
-  `10x50` from the screen corner, ignoring the bar's exclusive zone like dunst does. Constant
-  width 300, one notification at most 300 high, frame 3 with a 2px separator in the frame color
-  between notifications, critical ones on top.
-- **Content** – `Monospace 11`, format `%a
-<b>%s</b>
-%b` rendered as StyledText; icon from a
-  rule's `new_icon`, else the notification image, else the icon theme, scaled down to 64 (48 for
-  Teams) and never up; the `value` hint draws dunst's progress bar (10 high, 1px frame, 150–300
-  wide, highlight `#7f7fff`). Qt elides wrapped text at the end, not in the middle.
-- **Behaviour** – low / normal time out after 10s, critical never, a client's own timeout wins.
-  Left click dismisses, middle click fires the `default` action (or the only one) and dismisses,
-  right click dismisses all. No history, duplicate stacking or age display.
+- **Placement** – a layer-shell overlay on `Config.leftOutput` (first screen when absent), 16px from the
+  top-right corner. Critical ones are on top, then the newest.
+- **Grouping** – notifications of one app and urgency share a card, which shows the newest and
+  "+N earlier". Closing it brings up the one before. Critical ones always get their own card.
+- **Timeouts** – low / normal expire after 10s, critical never, a client's own timeout wins. The line along
+  the bottom is the time left, or the `value` hint when there is one. Time only runs while a
+  notification is on screen, not while it waits behind a newer one.
+- **Clicks** – left click or × dismisses, middle click fires the `default` action (or the only one) and
+  dismisses, right click or "Clear all" dismisses all but the snoozed ones.
+- **Critical** – "Open" fires the same action as a middle click and is missing when there is none.
+  "Snooze 10m" hides the card for that long; a reload brings it back early.
+- **App letters** – no icons or images; the initials of the app name, on a color from the rules in
+  `NotificationConfig.qml` or picked by the name. The rules also hide `Solaar`.
 
 ## Conventions
 

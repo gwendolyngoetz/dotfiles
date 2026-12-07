@@ -33,6 +33,9 @@ Image {
         "pause": '<path d="M8 5v14M16 5v14"/>',
         "next": '<path d="M5 5v14l10-7zM19 5v14"/>',
 
+        // notifications
+        "close": '<path d="M18 6 6 18M6 6l12 12"/>',
+
         // weather
         "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>',
         "cloud": '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"/>',
