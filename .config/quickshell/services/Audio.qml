@@ -24,6 +24,10 @@ Singleton {
         root.audio.volume = volume;
     }
 
+    function changeVolume(step) {
+        root.setVolume(Math.max(0, Math.min(1, root.volume + step)));
+    }
+
     // bind the sink so its volume and mute properties are populated
     PwObjectTracker { objects: [Pipewire.defaultAudioSink] }
 }

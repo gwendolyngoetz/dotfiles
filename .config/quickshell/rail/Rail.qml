@@ -149,6 +149,21 @@ PanelWindow {
         RailButton {
             popover: "volume"
             icon: Audio.muted ? "volume-off" : "volume"
+
+            // left clicks fall through to the button
+            MouseArea {
+                anchors.fill: parent
+                acceptedButtons: Qt.RightButton
+
+                onClicked: {
+                    Popovers.close();
+                    Quickshell.execDetached(["pavucontrol", "-t", "4"]);
+                }
+
+                onWheel: wheel => {
+                    if (wheel.angleDelta.y !== 0) Audio.changeVolume(wheel.angleDelta.y > 0 ? 0.05 : -0.05);
+                }
+            }
         }
 
         RailButton {

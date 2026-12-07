@@ -49,7 +49,8 @@ Quickshell (0.3.1) rail, sidecar, app launcher and notification daemon for sway.
   The popover shows the result and closes 2s after a copy, unless it is used again before that. It
   lets go of the keyboard while `pass` runs, so pinentry can ask for the passphrase.
 - **Volume** – mute button and slider for the default Pipewire sink; click, drag or scroll the slider.
-  The rail icon is crossed out while muted.
+  The rail icon is crossed out while muted; scrolling on it changes the volume by 5%, which also unmutes,
+  and right click opens `pavucontrol -t 4`.
 - **Controls** – wired IPv4 address, stats, power actions.
   Lock runs `swaylock`.
 - **Spotify** – right click on its workspace icon opens the player: cover, track, previous / play /
