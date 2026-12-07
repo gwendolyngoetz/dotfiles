@@ -2,10 +2,22 @@ pragma Singleton
 import QtQuick
 import Quickshell
 
-// Bar geometry, fonts and spacing.
+// Outputs, workspaces and the old-bar switch; below them, the old bar's geometry, fonts and spacing.
 Singleton {
     id: root
 
+    // sway output names, from `swaymsg -t get_outputs`
+    readonly property string leftOutput: "DP-1"    // primary: rail, popovers, notifications
+    readonly property string rightOutput: "DP-2"   // secondary: sidecar
+
+    // true brings back the old top bar on every monitor instead of the rail and the sidecar
+    readonly property bool oldBar: false
+
+    // which workspaces sway puts on which output (`workspace N output <name>` in its config)
+    readonly property var leftWorkspaces: [1, 2, 3, 4, 5]
+    readonly property var rightWorkspaces: [6, 7, 8, 9]
+
+    // old bar
     readonly property int barHeight: 30
     readonly property int lineSize: 2
     // extra strut reserved beyond the bar

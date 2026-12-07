@@ -1,0 +1,87 @@
+pragma ComponentBehavior: Bound
+import QtQuick
+import qs
+import qs.services
+import qs.widgets
+
+// One workspace: a preview of its tiling, or just its number when it has no windows. A workspace
+// that is on screen keeps its outlined tile even without windows, so the focus is always visible.
+Item {
+    id: root
+
+    required property var workspace   // an entry of Workspaces.all
+
+    readonly property bool focused: workspace.state === "focused"
+    readonly property bool tiled: workspace.state !== "empty"
+    readonly property int inset: box.border.width + 3   // from the tile's edge to its panes
+
+    // where the windows go, as [{ x, y, width, height }]
+    readonly property var panes: workspace.layout === null ? []
+        : place(workspace.layout, 0, 0, box.width - 2 * inset, box.height - 2 * inset)
+
+    implicitWidth: 52
+    implicitHeight: tiled ? 38 : 22
+
+    function place(node, x, y, width, height) {
+        if (!node.parts) return [{ x, y, width, height }];
+
+        const gap = 2;
+        const room = (node.vertical ? height : width) - gap * (node.parts.length - 1);
+        const panes = [];
+        let offset = 0;
+
+        for (const part of node.parts) {
+            const size = Math.max(1, room * part.share);
+
+            panes.push(...(node.vertical
+                ? root.place(part.node, x, y + offset, width, size)
+                : root.place(part.node, x + offset, y, size, height)));
+            offset += size + gap;
+        }
+
+        return panes;
+    }
+
+    Rectangle {
+        id: box
+        visible: root.tiled
+        anchors.fill: parent
+        radius: 7
+        color: root.focused ? Theme.tileFocused : Theme.tile
+        border.width: root.focused ? 2 : 1
+        border.color: root.workspace.state === "occupied" ? Theme.tileBorder : Theme.accent
+
+        Repeater {
+            model: root.panes
+
+            delegate: Rectangle {
+                required property var modelData
+                required property int index
+
+                x: root.inset + modelData.x
+                y: root.inset + modelData.y
+                width: modelData.width
+                height: modelData.height
+                radius: Math.min(2, width / 2, height / 2)
+                color: !root.focused ? Theme.tilePane
+                    : index === 0 ? Theme.accent
+                    : Theme.tileFocusedPane
+            }
+        }
+    }
+
+    BodyText {
+        visible: root.panes.length === 0
+        anchors.centerIn: parent
+        color: root.focused ? Theme.text : Theme.label
+        font.pixelSize: 11
+        font.weight: Font.DemiBold
+        text: root.workspace.number
+    }
+
+    MouseArea {
+        anchors.fill: parent
+        cursorShape: Qt.PointingHandCursor
+        onClicked: Workspaces.focus(root.workspace.number)
+    }
+}

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="490" viewBox="0 590 480 490">
+  <defs>
+    <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C9C6DA" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#C9C6DA" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#C9C6DA" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1B1B29"/>
+      <stop offset="1" stop-color="#13131D"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C9C6DA" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#C9C6DA" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#C9C6DA" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- mountain and snow cap -->
+  <path fill="#2A2936" d="M0 820 70 808 140 790 200 760 240 731 276 705 290 695 300 691 312 697 330 711 368 742 410 772 456 792 480 798V880H0z"/>
+  <path fill="#7F7B8C" d="M276 705 290 695 300 691 312 697 330 712 319 708 308 717 298 707 287 716z"/>
+  <rect y="735" width="480" height="60" fill="url(#fog)"/>
+
+  <!-- foothills -->
+  <path fill="#17151E" d="M0 842 60 826 130 836 200 818 270 832 340 816 410 828 480 820V880H0z"/>
+  <rect y="808" width="480" height="60" fill="url(#fog)"/>
+
+  <!-- shore, then the lake -->
+  <rect y="870" width="480" height="73" fill="#0F0F16"/>
+  <rect y="943" width="480" height="137" fill="url(#lake)"/>
+  <rect y="962" width="480" height="38" fill="url(#mist)"/>
+  <rect y="942" width="480" height="1.5" fill="#363347"/>
+</svg>

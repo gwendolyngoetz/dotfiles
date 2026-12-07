@@ -1,0 +1,55 @@
+pragma Singleton
+import QtQuick
+import Quickshell
+
+// Design tokens of the rail, its popovers and the sidecar. The old bar keeps using Colors and Config.
+Singleton {
+    // text
+    readonly property color text: "#ECEBF5"
+    readonly property color muted: "#A9A7BF"
+    readonly property color label: "#8F8DA6"
+    readonly property color placeholder: "#757575"
+
+    // accent: fills, outlines and the active state; accentText for small text and icons
+    readonly property color accent: "#5A4799"
+    readonly property color accentText: "#8F7FD0"
+
+    // surfaces
+    readonly property color rail: "#121219"
+    readonly property color railBorder: "#22222F"
+    readonly property color divider: "#24242F"
+    readonly property color panel: Qt.rgba(20 / 255, 20 / 255, 28 / 255, 0.86)
+    readonly property color panelBorder: "#2A2A3A"
+    readonly property color inset: "#1B1B25"
+    readonly property color well: "#0B0B11"       // search field and tab strip
+    readonly property color selected: "#23232F"   // selected row or tab, and hovered buttons
+
+    // workspace tiles
+    readonly property color tile: "#17171F"
+    readonly property color tileBorder: "#2C2C3C"
+    readonly property color tilePane: "#3A3A4E"
+    readonly property color tileFocused: "#1D1A2E"
+    readonly property color tileFocusedPane: "#3F3470"
+
+    // semantic
+    readonly property color danger: "#3A1820"
+    readonly property color dangerText: "#FFB3C0"
+    readonly property color high: "#F2A66A"
+    readonly property color low: "#7FB0FF"
+    readonly property color good: "#6FD39B"
+
+    // geometry
+    readonly property int railWidth: 72
+    readonly property int sidecarWidth: 480
+    readonly property int buttonSize: 44
+    readonly property int railButtonMargin: 12    // below the last rail button
+    readonly property int railButtonSpacing: 8
+    readonly property int panelRadius: 14
+    readonly property int insetRadius: 10
+    readonly property int panelPadding: 16
+
+    // fonts
+    readonly property string bodyFont: "Inter"
+    readonly property string numberFont: "Space Grotesk"
+    readonly property string monoFont: "JetBrainsMono Nerd Font"
+}

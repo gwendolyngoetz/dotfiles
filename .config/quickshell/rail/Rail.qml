@@ -1,0 +1,158 @@
+pragma ComponentBehavior: Bound
+import QtQuick
+import Quickshell
+import Quickshell.Wayland
+import qs
+import qs.services
+import qs.widgets
+
+// The panel down the left edge: clock, the workspaces of both monitors, and the popover buttons
+PanelWindow {
+    id: rail
+
+    anchors {
+        top: true
+        bottom: true
+        left: true
+    }
+
+    implicitWidth: Theme.railWidth
+    exclusiveZone: Theme.railWidth
+    color: Theme.rail
+    WlrLayershell.namespace: "quickshell:rail"
+
+    component Divider: Rectangle {
+        anchors.horizontalCenter: parent.horizontalCenter
+        width: 36
+        height: 1
+        color: Theme.divider
+    }
+
+    component RailButton: IconButton {
+        required property string popover
+
+        readonly property bool open: Popovers.current === popover
+
+        anchors.horizontalCenter: parent.horizontalCenter
+        background: open ? Theme.accent : "transparent"
+        hoverBackground: open ? Theme.accent : Theme.inset
+        onClicked: Popovers.toggle(popover)
+    }
+
+    // workspace tiles under the name of their monitor
+    component WorkspaceGroup: Column {
+        id: group
+
+        required property string title
+        required property var numbers
+
+        anchors.horizontalCenter: parent.horizontalCenter
+        spacing: 7
+
+        SmallLabel {
+            anchors.horizontalCenter: parent.horizontalCenter
+            height: 14
+            text: group.title
+        }
+
+        Repeater {
+            model: group.numbers
+
+            delegate: WorkspaceTile {
+                required property int modelData
+
+                anchors.horizontalCenter: parent.horizontalCenter
+                workspace: Workspaces.all[modelData]
+            }
+        }
+    }
+
+    Rectangle {
+        anchors.right: parent.right
+        width: 1
+        height: parent.height
+        color: Theme.railBorder
+    }
+
+    // the border is part of the 72px; everything else is centered on all of it
+    Item {
+        id: clock
+        width: parent.width
+        height: 117
+
+        NumberText {
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.verticalCenter: parent.top
+            anchors.verticalCenterOffset: 30
+            font.pixelSize: 22
+            text: Time.hourMinute
+        }
+
+        SmallLabel {
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.verticalCenter: parent.top
+            anchors.verticalCenterOffset: 49
+            text: Time.amPm
+        }
+
+        BodyText {
+            anchors.horizontalCenter: parent.horizontalCenter
+            y: 64
+            color: Theme.muted
+            font.pixelSize: 12
+            font.weight: Font.Medium
+            horizontalAlignment: Text.AlignHCenter
+            lineHeight: 16
+            lineHeightMode: Text.FixedHeight
+            text: Qt.formatDate(Time.now, "ddd\nMMM d")
+        }
+    }
+
+    Divider {
+        id: clockDivider
+        anchors.top: clock.bottom
+    }
+
+    WorkspaceGroup {
+        id: left
+        anchors.top: clockDivider.bottom
+        anchors.topMargin: 13
+        title: "Left"
+        numbers: Config.leftWorkspaces
+    }
+
+    Divider {
+        id: groupDivider
+        anchors.top: left.bottom
+        anchors.topMargin: 11
+    }
+
+    WorkspaceGroup {
+        anchors.top: groupDivider.bottom
+        anchors.topMargin: 11
+        title: "Right"
+        numbers: Config.rightWorkspaces
+    }
+
+    Column {
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: Theme.railButtonMargin
+        spacing: Theme.railButtonSpacing
+
+        RailButton {
+            popover: "vault"
+            icon: "key"
+        }
+
+        RailButton {
+            popover: "controls"
+            icon: "sliders"
+        }
+
+        RailButton {
+            popover: "tray"
+            icon: "inbox"
+        }
+    }
+}

@@ -11,8 +11,9 @@ floating_modifier $mod normal
 set $out1 DP-1
 set $out2 DP-2
 
-output $out1 pos 0 0    mode 3840x2160@143.999Hz
-output $out2 pos 3840 0 mode 3840x2160@143.999Hz
+# positions are in logical pixels: at scale 2 each output is 1920x1080
+output $out1 pos 0 0    mode 3840x2160@143.999Hz scale 2
+output $out2 pos 1920 0 mode 3840x2160@143.999Hz scale 2
 
 # start a terminal
 bindsym $mod+Return exec alacritty
@@ -25,6 +26,10 @@ bindsym button2 kill
 # quickshell launcher; swap back to rofi by uncommenting the next line and removing the qs one
 #bindsym $mod+d exec "rofi -modi drun -show drun -sidebar-mode -show-icons"
 bindsym $mod+d exec "qs ipc call launcher toggle"
+
+# quickshell rail popovers
+bindsym $mod+v exec qs ipc call vault toggle
+bindsym $mod+c exec qs ipc call controls toggle
 
 # play/pause spotify
 bindsym $mod+slash exec "~/.config/sway/scripts/playpause.sh"
@@ -43,8 +48,8 @@ bindsym $mod+Shift+j move down
 bindsym $mod+Shift+k move up
 bindsym $mod+Shift+l move right
 
-# split orientation
-bindsym $mod+v split toggle
+# split orientation ($mod+v is the vault)
+bindsym $mod+Shift+v split toggle
 
 # enter fullscreen mode for the focused container
 bindsym $mod+f fullscreen toggle
@@ -158,21 +163,20 @@ client.background          $black
 bindsym $mod+minus exec alacritty
 bindsym $mod+backslash exec firefox
 bindsym $mod+s exec chough
-bindsym $mod+c exec calendarwidget
+# $mod+c is the controls popover
+bindsym $mod+Shift+d exec calendarwidget
 bindsym $mod+e exec thunar
 
-# quickshell bar; swap back to polybar by uncommenting the next line and removing the quickshell one
+# quickshell rail and sidecar (Config.oldBar has the old top bar); swap back to polybar by uncommenting the next line and removing the quickshell one
 exec_always ~/.config/quickshell/launch.sh
 
 # gaps (built into sway)
 # sway: default_border covers both Xwayland and native windows; a class= rule would only hit Xwayland
 default_border pixel 3
 default_floating_border normal
+# 8px between windows and the same beside the rail, the sidecar and the screen edges
 gaps inner 8
 gaps outer 0
-gaps left -8
-gaps right -8
-gaps bottom -6
 smart_gaps on
 smart_borders on
 
@@ -239,7 +243,14 @@ for_window [app_id="(?i)quickshell" title="^launcher$"] floating enable, border 
 for_window [class="Spotify"] move to workspace $ws10
 for_window [app_id="(?i)spotify"] move to workspace $ws10
 workspace $ws1 output $out1
+workspace $ws2 output $out1
+workspace $ws3 output $out1
+workspace $ws4 output $out1
+workspace $ws5 output $out1
 workspace $ws6 output $out2
+workspace $ws7 output $out2
+workspace $ws8 output $out2
+workspace $ws9 output $out2
 workspace $ws10 output $out2
 
 # wallpaper

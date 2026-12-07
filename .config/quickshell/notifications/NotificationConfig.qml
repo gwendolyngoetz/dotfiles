@@ -2,12 +2,13 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Services.Notifications
+import qs
 
 // How notifications look: the values from the old dunstrc under their dunst names.
 Singleton {
     id: root
 
-    readonly property string monitor: "DP-1"   // output they appear on; first screen when absent
+    readonly property string monitor: Config.leftOutput   // output they appear on; first screen when absent
 
     // geometry: top-right corner, offset 10x50 from the screen edge
     readonly property int width: 300           // frame included

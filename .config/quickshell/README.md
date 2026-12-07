@@ -1,15 +1,20 @@
 # quickshell
 
-Quickshell (0.3.1) bars, app launcher and notification daemon for sway. `launch.sh` restarts it (`qs kill`, then
+Quickshell (0.3.1) rail, sidecar, app launcher and notification daemon for sway. `launch.sh` restarts it (`qs kill`, then
 `qs --daemonize`); `qs log` reads the daemon's log.
 
 ## Layout
 
 | file | role |
 | --- | --- |
-| `shell.qml` | one `Bar` per screen, the `Launcher`, the `Notifications` daemon |
-| `Config.qml` | geometry, fonts, spacing |
-| `Colors.qml` | palette; the base16 Dracula scheme as constants, with the bar and launcher colors derived from it |
+| `shell.qml` | the `Rail` and `Sidecar` (or the old bars), the `Launcher`, the `Notifications` daemon |
+| `Config.qml` | output names, workspaces per output, the `oldBar` switch; then the old bar's geometry, fonts, spacing |
+| `Theme.qml` | design tokens of the rail, popovers and sidecar |
+| `services/` | singletons behind them: time, workspaces, system stats, weather, air quality, vault, the open popover |
+| `widgets/` | shared pieces: text styles, stroke icons, buttons, panels, stat tiles |
+| `rail/` | the rail on `Config.leftOutput` and its Vault, Controls and Tray popovers |
+| `sidecar/` | the sidecar on `Config.rightOutput`: cards over a drawn landscape (`*.svg`) |
+| `Colors.qml` | the old bar's and the launcher's palette; the base16 Dracula scheme as constants, with the bar and launcher colors derived from it |
 | `bar/Bar.qml` | top bar: workspaces and spotify left, date and time centered, system modules right |
 | `bar/Module.qml` | one bar module: padding, prefix icon, background, underline, highlight while its panel is open, click / scroll signals; hidden when `active` is false |
 | `bar/InkIcon.qml` | an icon as wide as its visible glyph, so the gaps between modules look equal |
@@ -24,7 +29,29 @@ Quickshell (0.3.1) bars, app launcher and notification daemon for sway. `launch.
 | `notifications/NotificationConfig.qml` | the dunst look: geometry, frame, font, format, icon size, progress bar, urgency colors and timeouts, per-app rules |
 | `notifications/NotificationCard.qml` | one notification: frame / separator, icon, formatted text, progress bar, timeout, clicks |
 
-## Modules
+## Rail and sidecar
+
+- **Workspaces** – focus comes from `Quickshell.I3`, the tiling from `swaymsg -t get_tree`, re-read on
+  `window` and `workspace` events. Sway sends no event for a resize or a layout change, so those
+  show up with the next event (a focus change is enough). Clicks run `workspace number "N:N"`,
+  matching the names in the sway config. Workspace 10 is not shown.
+- **Popovers** – `qs ipc call vault toggle` and `qs ipc call controls toggle` (`$mod+v`, `$mod+c`).
+  Escape, a click outside and switching workspace close them.
+- **Vault** – the password store, one tab per folder; typing searches all of them. Enter copies the
+  first line of the entry, or the current `pass otp` code when that line is an `otpauth://` URI.
+  Shift+Enter copies the `user:` / `username:` / `login:` / `email:` line, else the account in the
+  URI. The clipboard is cleared after 45s if it still holds the value.
+- **Controls** – volume of the default Pipewire sink, wired IPv4 address, stats, power actions.
+  Lock runs `swaylock`.
+- **Stats** – CPU, memory and temperature every 5s, disk every minute.
+- **Fonts** – Inter, Space Grotesk and JetBrains Mono Nerd Font, all in `~/.local/share/fonts`.
+
+## Old bar
+
+Set `oldBar` to `true` in `Config.qml` for the top bar on every monitor instead. It lives in `bar/` and
+shares nothing with the rail but the weather cache file. The vault and controls shortcuts do nothing then.
+
+### Modules
 
 - **Workspaces** – `Quickshell.I3` (which speaks sway's i3-compatible IPC), this output's
   workspaces sorted by number, click to focus. The focused one is filled, one that is visible
@@ -89,7 +116,7 @@ old `dunstrc` under their dunst names, including the `[urgency_*]` sections and 
 Deploy` by urgency, `Slack` purple). Only one process can own `org.freedesktop.Notifications`,
 so dunst must not be started alongside it (sway's `start-dunst.sh`).
 
-- **Placement** – a layer-shell overlay on `DP-1` (first screen when absent), top-right at offset
+- **Placement** – a layer-shell overlay on `Config.leftOutput` (first screen when absent), top-right at offset
   `10x50` from the screen corner, ignoring the bar's exclusive zone like dunst does. Constant
   width 300, one notification at most 300 high, frame 3 with a 2px separator in the frame color
   between notifications, critical ones on top.
@@ -119,7 +146,7 @@ so dunst must not be started alongside it (sway's `start-dunst.sh`).
 ## Things to check on first run
 
 - Quickshell logs: `qs log` (or run `qs` in a terminal).
-- Fonts: `Config.fontFamily` is `Noto Sans`; icons need Font Awesome 5 Free and Brands.
+- Old bar fonts: `Config.fontFamily` is `Noto Sans`; icons need Font Awesome 5 Free and Brands.
 - Weather needs `OPENWEATHERMAP_*` and AirQuality `AIRNOW_API_*` in the environment (both
   come from `~/.private-env` via `.profile`).
 - Otp needs `pass-otp` and `wl-clipboard`; its `notify-send` calls land in the notification daemon here.
