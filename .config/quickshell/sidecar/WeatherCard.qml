@@ -53,6 +53,7 @@ Card {
                 anchors.verticalCenter: parent.verticalCenter
                 name: Weather.icon
                 size: 30
+                renderScale: Theme.sidecarScale
                 strokeWidth: 1.5
                 color: Theme.text
             }

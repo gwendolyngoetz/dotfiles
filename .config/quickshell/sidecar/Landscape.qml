@@ -3,16 +3,25 @@ import QtQuick
 import qs
 import qs.services
 
-// The sidecar's background: a sky, the sun on its arc, and the mountain and lake along the bottom.
-// The drawings are static; the sun moves with the minute and the shore lights with the workspaces.
+// The sidecar's background: a sky, the sun or the moon on its arc, and the mountain and lake along
+// the bottom. The drawings are static; sun and moon move with the minute and the shore lights with
+// the workspaces.
 Item {
     id: root
 
     // Sky coordinates count from the bottom: the drawings cover the lowest 490px
-    readonly property real sunAngle: Math.PI * (1 - Weather.sunProgress)
     readonly property real arcRadius: 220
     readonly property real horizon: height - 260   // the arc's center, level with the mountain's foot
     readonly property real shore: height - 143     // where the lights are
+
+    // where something is on the arc, from 0 at the left end to 1 at the right
+    function arcX(progress) {
+        return 240 - arcRadius * Math.cos(Math.PI * progress);
+    }
+
+    function arcY(progress) {
+        return horizon - arcRadius * Math.sin(Math.PI * progress);
+    }
 
     Rectangle {
         anchors.fill: parent
@@ -29,19 +38,25 @@ Item {
         anchors.bottom: parent.bottom
         width: 480
         height: 490
-        sourceSize: Qt.size(width, height)
+        sourceSize: Qt.size(width * Theme.sidecarScale, height * Theme.sidecarScale)
     }
 
     Drawing { source: "arc.svg" }
 
     Image {
         visible: Weather.day
-        x: 240 + root.arcRadius * Math.cos(root.sunAngle) - width / 2
-        y: root.horizon - root.arcRadius * Math.sin(root.sunAngle) - height / 2
+        x: root.arcX(Weather.sunProgress) - width / 2
+        y: root.arcY(Weather.sunProgress) - height / 2
         width: 260
         height: 260
-        sourceSize: Qt.size(width, height)
+        sourceSize: Qt.size(width * Theme.sidecarScale, height * Theme.sidecarScale)
         source: "glow.svg"
+    }
+
+    Moon {
+        visible: Weather.night
+        x: root.arcX(Weather.nightProgress) - width / 2
+        y: root.arcY(Weather.nightProgress) - height / 2
     }
 
     Drawing { source: "landscape.svg" }

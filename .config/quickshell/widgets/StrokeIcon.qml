@@ -10,6 +10,7 @@ Image {
     property color color: Theme.text
     property real size: 18
     property real strokeWidth: 2
+    property real renderScale: 1   // for icons inside an enlarged item, to stay sharp
 
     readonly property var shapes: ({
         // rail
@@ -41,7 +42,7 @@ Image {
 
     width: size
     height: size
-    sourceSize: Qt.size(size, size)
+    sourceSize: Qt.size(size * renderScale, size * renderScale)
     source: "data:image/svg+xml;utf8," + encodeURIComponent(
         `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${color}"`
         + ` stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round">${shapes[name] ?? ""}</svg>`)

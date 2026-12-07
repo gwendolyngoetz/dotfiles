@@ -40,7 +40,8 @@ Singleton {
 
     // geometry
     readonly property int railWidth: 72
-    readonly property int sidecarWidth: 480
+    readonly property int sidecarWidth: 720
+    readonly property real sidecarScale: sidecarWidth / 480   // its contents are laid out 480 wide, then enlarged
     readonly property int windowGap: 8   // kept free beside the rail and the sidecar; sway's `gaps inner`
     readonly property int buttonSize: 44
     readonly property int railButtonMargin: 12    // below the last rail button

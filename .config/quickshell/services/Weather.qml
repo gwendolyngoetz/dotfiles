@@ -34,6 +34,19 @@ Singleton {
         ? (Time.now.getTime() / 1000 - current.sunrise) / (current.sunset - current.sunrise) : -1
     readonly property bool day: sunProgress >= 0 && sunProgress <= 1
 
+    // the same between sunset (0) and the next sunrise (1), reusing today's times for the day before
+    // and after; outside of that by day, or when the response is more than a day old
+    readonly property real nightProgress: {
+        if (!available) return -1;
+
+        const now = Time.now.getTime() / 1000;
+        const sunset = now < current.sunrise ? current.sunset - 86400 : current.sunset;
+        const night = 86400 - (current.sunset - current.sunrise);
+
+        return (now - sunset) / night;
+    }
+    readonly property bool night: nightProgress > 0 && nightProgress < 1
+
     // a StrokeIcon name; https://openweathermap.org/weather-conditions#Weather-Condition-Codes-2
     readonly property string icon: {
         const code = current?.weather?.[0]?.id ?? -1;

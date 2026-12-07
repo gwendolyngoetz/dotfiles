@@ -43,6 +43,8 @@ Quickshell (0.3.1) rail, sidecar, app launcher and notification daemon for sway.
   URI. The clipboard is cleared after 45s if it still holds the value.
 - **Controls** – volume of the default Pipewire sink, wired IPv4 address, stats, power actions.
   Lock runs `swaylock`.
+- **Sun and moon** – the sun crosses the arc from sunrise to sunset, the moon from sunset to sunrise
+  (not its real rise and set, so its phase shows every night). The phase is calculated from the date.
 - **Stats** – CPU, memory and temperature every 5s, disk every minute.
 - **Fonts** – Inter, Space Grotesk and JetBrains Mono Nerd Font, all in `~/.local/share/fonts`.
 
