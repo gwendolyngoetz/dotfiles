@@ -6,8 +6,8 @@ import qs
 import qs.services
 import qs.widgets
 
-// The panel down the right edge of the secondary monitor: date, weather and system cards in the
-// sky of a drawn landscape
+// The panel down the right edge of the secondary monitor: date, weather, system and Spotify cards
+// in the sky of a drawn landscape
 PanelWindow {
     id: sidecar
 
@@ -89,5 +89,6 @@ PanelWindow {
         WeekCard { width: parent.width }
         WeatherCard { width: parent.width }
         SystemCard { width: parent.width }
+        SpotifyCard { width: parent.width }
     }
 }

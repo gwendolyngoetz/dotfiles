@@ -1,6 +1,5 @@
 import QtQuick
 import qs
-import qs.widgets
 
 // Progress through a track, with the elapsed and total time below. If it is seekable, hovering
 // turns the line into a scrubber that shows the time under the pointer; click or drag to seek.

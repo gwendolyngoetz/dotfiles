@@ -13,4 +13,5 @@ Singleton {
 
     readonly property bool open: player !== null
     readonly property bool playing: player?.playbackState === MprisPlaybackState.Playing
+    readonly property bool hasTrack: playing || player?.playbackState === MprisPlaybackState.Paused
 }
