@@ -174,9 +174,13 @@ exec_always ~/.config/quickshell/launch.sh
 # sway: default_border covers both Xwayland and native windows; a class= rule would only hit Xwayland
 default_border pixel 3
 default_floating_border normal
-# 8px between windows and the same beside the rail, the sidecar and the screen edges
+# 8px between windows; the negative gaps take it away again at the screen edges, the rail and the sidecar
 gaps inner 8
 gaps outer 0
+gaps top -8
+gaps left -8
+gaps right -8
+gaps bottom -6
 smart_gaps on
 smart_borders on
 
