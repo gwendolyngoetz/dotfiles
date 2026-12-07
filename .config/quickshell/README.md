@@ -34,8 +34,10 @@ Quickshell (0.3.1) rail, sidecar, app launcher and notification daemon for sway.
 - **Workspaces** – focus comes from `Quickshell.I3`, the tiling from `swaymsg -t get_tree`, re-read on
   `window` and `workspace` events. Sway sends no event for a resize or a layout change, so those
   show up with the next event (a focus change is enough). Clicks run `workspace number "N:N"`,
-  matching the names in the sway config. Workspace 10 is Spotify's: the rail shows it only while
-  Spotify is open, playing or paused (from Mpris), as an icon; the sidecar always has its light.
+  matching the names in the sway config. A window that wants attention turns its workspace pink on
+  the rail and the sidecar until that workspace gets the focus. Workspace 10 is Spotify's: the rail
+  shows it only while Spotify is open, playing or paused (from Mpris), as an icon; the sidecar always
+  has its light.
 - **Popovers** – `qs ipc call vault toggle` and `qs ipc call controls toggle` (`$mod+v`, `$mod+c`).
   Escape, a click outside and switching workspace close them.
 - **Vault** – the password store, one tab per folder; typing searches all of them. Enter copies the

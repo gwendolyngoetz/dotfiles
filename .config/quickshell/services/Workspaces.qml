@@ -16,8 +16,9 @@ Singleton {
     // the right monitor's workspaces as the rail lists them
     readonly property var railRight: Config.rightWorkspaces.filter(n => n !== Config.spotifyWorkspace || Spotify.open)
 
-    // workspace number -> { number, state, layout }; state is focused | visible | occupied | empty,
-    // where visible means shown on the monitor that does not have the focus
+    // workspace number -> { number, state, layout }; state is focused | urgent | visible | occupied
+    // | empty, where urgent means a window wants attention, and visible that it is shown on the
+    // monitor that does not have the focus
     readonly property var all: {
         const result = {};
 
@@ -29,6 +30,7 @@ Singleton {
                 number,
                 layout,
                 state: workspace?.focused ? "focused"
+                    : workspace?.urgent ? "urgent"
                     : workspace?.active ? "visible"
                     : layout !== null ? "occupied"
                     : "empty",

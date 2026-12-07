@@ -35,6 +35,9 @@ Singleton {
     readonly property color tilePane: "#3A3A4E"
     readonly property color tileFocused: "#1D1A2E"
     readonly property color tileFocusedPane: "#3F3470"
+    readonly property color urgent: "#EA51B2"
+    readonly property color tileUrgent: "#33162A"
+    readonly property color tileUrgentPane: "#8A3A6E"
 
     // launcher: backgrounds of the app letters
     readonly property list<color> appTiles: ["#4A3A82", "#5A4799", "#7A3F5C", "#3A5C7A", "#8A4A3A"]

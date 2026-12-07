@@ -6,13 +6,14 @@ import qs.widgets
 
 // One workspace: a preview of its tiling, or just its number when it has no windows. A workspace
 // that is on screen keeps its outlined tile even without windows, so the focus is always visible.
-// Spotify's has its icon instead of the preview, and the outline only while on screen; right click opens the player.
+// Spotify's has its icon instead of the preview, and the outline only while on screen or urgent; right click opens the player.
 Item {
     id: root
 
     required property var workspace   // an entry of Workspaces.all
 
     readonly property bool focused: workspace.state === "focused"
+    readonly property bool urgent: workspace.state === "urgent"
     readonly property bool spotify: workspace.number === Config.spotifyWorkspace
     readonly property bool playerOpen: spotify && Popovers.current === "spotify"
     readonly property bool tiled: workspace.state !== "empty" && !(spotify && workspace.state === "occupied")
@@ -57,9 +58,14 @@ Item {
         visible: root.tiled
         anchors.fill: parent
         radius: 7
-        color: root.playerOpen ? "transparent" : root.focused ? Theme.tileFocused : Theme.tile
-        border.width: root.focused ? 2 : 1
-        border.color: root.workspace.state === "occupied" ? Theme.tileBorder : Theme.accent
+        color: root.playerOpen ? "transparent"
+            : root.focused ? Theme.tileFocused
+            : root.urgent ? Theme.tileUrgent
+            : Theme.tile
+        border.width: root.focused || root.urgent ? 2 : 1
+        border.color: root.urgent ? Theme.urgent
+            : root.workspace.state === "occupied" ? Theme.tileBorder
+            : Theme.accent
 
         Repeater {
             model: root.panes
@@ -73,7 +79,8 @@ Item {
                 width: modelData.width
                 height: modelData.height
                 radius: Math.min(2, width / 2, height / 2)
-                color: !root.focused ? Theme.tilePane
+                color: root.urgent ? Theme.tileUrgentPane
+                    : !root.focused ? Theme.tilePane
                     : index === 0 ? Theme.accent
                     : Theme.tileFocusedPane
             }
@@ -85,13 +92,15 @@ Item {
         anchors.centerIn: parent
         name: "spotify"
         size: 22
-        color: root.focused || root.playerOpen ? Theme.accentLight : Theme.muted
+        color: root.urgent ? Theme.urgent
+            : root.focused || root.playerOpen ? Theme.accentLight
+            : Theme.muted
     }
 
     BodyText {
         visible: root.panes.length === 0 && !root.spotify
         anchors.centerIn: parent
-        color: root.focused ? Theme.text : Theme.label
+        color: root.focused || root.urgent ? Theme.text : Theme.label
         font.pixelSize: 11
         font.weight: Font.DemiBold
         text: root.workspace.number
