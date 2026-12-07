@@ -41,6 +41,8 @@ Quickshell (0.3.1) rail, sidecar, app launcher and notification daemon for sway.
   first line of the entry, or the current `pass otp` code when that line is an `otpauth://` URI.
   Shift+Enter copies the `user:` / `username:` / `login:` / `email:` line, else the account in the
   URI. The clipboard is cleared after 45s if it still holds the value.
+  The popover shows the result and closes 2s after a copy, unless it is used again before that. It
+  lets go of the keyboard while `pass` runs, so pinentry can ask for the passphrase.
 - **Controls** – volume of the default Pipewire sink, wired IPv4 address, stats, power actions.
   Lock runs `swaylock`.
 - **Sun and moon** – the sun crosses the arc from sunrise to sunset, the moon from sunset to sunrise

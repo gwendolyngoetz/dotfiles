@@ -7,7 +7,7 @@ import Quickshell.Wayland
 import qs
 import qs.services
 
-// Shows the open popover beside the rail. While one is open, every screen is covered by a
+// Shows the open popover attached to the rail. While one is open, every screen is covered by a
 // transparent layer that closes it on an outside click; the one beside the rail also takes the
 // keyboard, so the Vault can be typed into and Escape closes any of them.
 Scope {
@@ -76,11 +76,14 @@ Scope {
                 right: true
             }
 
-            // beside the rail, not over it: its buttons have to stay clickable
-            exclusionMode: besideRail ? ExclusionMode.Normal : ExclusionMode.Ignore
+            // beside the rail its buttons have to stay clickable, so only its border is covered
+            exclusionMode: ExclusionMode.Ignore
+            margins.left: besideRail ? Theme.railWidth - 1 : 0
             WlrLayershell.layer: WlrLayer.Overlay
             WlrLayershell.namespace: "quickshell:popover"
-            WlrLayershell.keyboardFocus: besideRail ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+
+            // not while the Vault runs pass: gpg may ask for the passphrase, and pinentry needs the keyboard
+            WlrLayershell.keyboardFocus: besideRail && !Vault.busy ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
             MouseArea {
                 anchors.fill: parent
@@ -99,16 +102,11 @@ Scope {
                     // rail buttons below the popover's own
                     readonly property int buttonsBelow: ["tray", "controls", "vault"].indexOf(Popovers.current)
 
-                    // the bottom edge lines up with the button's; the tray strip is centered on its button
-                    readonly property real buttonBottom: Theme.railButtonMargin
-                        + Math.max(0, buttonsBelow) * (Theme.buttonSize + Theme.railButtonSpacing)
-
                     active: layer.besideRail
                     focus: true
-                    x: 10 - Theme.windowGap   // 10px from the rail; the layer starts after the gap
                     anchors.bottom: parent.bottom
-                    anchors.bottomMargin: buttonBottom
-                        - (Popovers.current === "tray" ? (height - Theme.buttonSize) / 2 : 0)
+                    anchors.bottomMargin: Theme.railButtonMargin   // level with the bottom of its button
+                        + Math.max(0, buttonsBelow) * (Theme.buttonSize + Theme.railButtonSpacing)
                     sourceComponent: ({ vault, controls, tray })[Popovers.current] ?? null
                 }
             }

@@ -34,8 +34,9 @@ PanelWindow {
         readonly property bool open: Popovers.current === popover
 
         anchors.horizontalCenter: parent.horizontalCenter
-        background: open ? Theme.accent : "transparent"
-        hoverBackground: open ? Theme.accent : Theme.inset
+        iconColor: open ? Theme.accentLight : Theme.text
+        background: open ? Theme.accentDim : "transparent"
+        hoverBackground: open ? Theme.accentDim : Theme.inset
         onClicked: Popovers.toggle(popover)
     }
 

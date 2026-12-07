@@ -2,10 +2,11 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.services
 
 // The password store: lists its entries and copies a password or username to the clipboard, which
-// is cleared again after `clipboardTtl` if it still holds what we put there. Results are reported
-// through notify-send, because the popover is closed by then (pinentry needs the keyboard).
+// is cleared again after `clipboardTtl` if it still holds what we put there. The result is shown in
+// the popover, or through notify-send when that was closed in the meantime.
 Singleton {
     id: root
 
@@ -22,6 +23,28 @@ Singleton {
     property var entry: null
     property string field: ""   // password | username | code
     property string copied: ""
+
+    readonly property bool busy: pass.running
+
+    // the outcome of the last copy, until the clipboard is cleared
+    property string message: ""
+    property bool failed: false
+    property real clearsAt: 0    // ms since the epoch
+    property int clearsIn: 0     // seconds left, counted down while the popover is open
+
+    signal finished()   // a value was copied
+
+    // a failure is only interesting to the popover it happened in
+    function dismissFailure() {
+        if (!root.failed) return;
+
+        root.message = "";
+        root.failed = false;
+    }
+
+    function countDown() {
+        root.clearsIn = Math.max(0, Math.ceil((root.clearsAt - Date.now()) / 1000));
+    }
 
     function refresh() {
         lister.running = true;
@@ -65,7 +88,11 @@ Singleton {
         clip.stdinEnabled = true;
         clip.running = true;
         clearTimer.restart();
-        root.notify("normal", `${root.entry.label} ${root.field} copied, clears in ${root.clipboardTtl / 1000}s`);
+
+        root.clearsAt = Date.now() + root.clipboardTtl;
+        root.countDown();
+        root.report(`Copied ${root.entry.label} ${root.field}`, false);
+        root.finished();
     }
 
     // a `user:` / `username:` / `login:` / `email:` line below the password, else the account in an
@@ -82,11 +109,15 @@ Singleton {
     }
 
     function fail(message) {
-        root.notify("critical", message);
+        root.report(message, true);
     }
 
-    function notify(urgency, message) {
-        Quickshell.execDetached(["notify-send", "-u", urgency, "-t", "3000", "Vault", message]);
+    function report(message, failed) {
+        root.message = message;
+        root.failed = failed;
+
+        if (Popovers.current !== "vault")
+            Quickshell.execDetached(["notify-send", "-u", failed ? "critical" : "normal", "-t", "3000", "Vault", message]);
     }
 
     // "work/github" is `github` in the `work` group; "personal/aws/prod" is `aws/prod` in `personal`
@@ -149,7 +180,19 @@ Singleton {
     Timer {
         id: clearTimer
         interval: root.clipboardTtl
-        onTriggered: clipCheck.running = true
+
+        onTriggered: {
+            clipCheck.running = true;
+            if (!root.failed) root.message = "";
+        }
+    }
+
+    Timer {
+        interval: 1000
+        running: clearTimer.running && Popovers.current === "vault"
+        repeat: true
+        triggeredOnStart: true
+        onTriggered: root.countDown()
     }
 
     Process {

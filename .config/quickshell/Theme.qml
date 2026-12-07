@@ -13,13 +13,16 @@ Singleton {
     // accent: fills, outlines and the active state; accentText for small text and icons
     readonly property color accent: "#5A4799"
     readonly property color accentText: "#8F7FD0"
+    readonly property color accentLight: "#B8ACEF"    // on the two dark purples below
+    readonly property color accentDim: "#221E36"      // rail button of the open popover
+    readonly property color notice: "#1A1730"
+    readonly property color noticeBorder: "#3A3360"
 
     // surfaces
     readonly property color rail: "#121219"
     readonly property color railBorder: "#22222F"
     readonly property color divider: "#24242F"
     readonly property color panel: Qt.rgba(20 / 255, 20 / 255, 28 / 255, 0.86)
-    readonly property color popover: "#14141C"    // the panel color without its transparency
     readonly property color panelBorder: "#2A2A3A"
     readonly property color inset: "#1B1B25"
     readonly property color track: "#2A2A38"      // unfilled part of the stat bars

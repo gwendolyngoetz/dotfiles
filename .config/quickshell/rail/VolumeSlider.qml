@@ -8,7 +8,7 @@ Item {
     property real value: 0
 
     readonly property real position: Math.max(0, Math.min(1, value))   // a sink can go past 100%
-    readonly property int handleSize: 15
+    readonly property int handleSize: 20
 
     signal moved(real value)
 
@@ -16,8 +16,8 @@ Item {
         id: track
         anchors.verticalCenter: parent.verticalCenter
         width: parent.width
-        height: 8
-        radius: 4
+        height: 6
+        radius: 3
         color: Theme.text
 
         Rectangle {
@@ -35,7 +35,9 @@ Item {
         width: root.handleSize
         height: root.handleSize
         radius: width / 2
-        color: Theme.accent
+        color: "#676774"
+        border.width: 2
+        border.color: "#FFFFFF"
     }
 
     MouseArea {

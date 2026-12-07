@@ -2,31 +2,24 @@ import QtQuick
 import qs
 import qs.widgets
 
-// Chrome of the Vault and Controls popovers: the panel, and a title with its shortcut on top.
-// Content goes below the title, `contentSpacing` apart.
-Panel {
+// The Vault and Controls popovers: a title with its shortcut on top, and the content below it,
+// `contentSpacing` apart
+RailPanel {
     id: root
 
     required property string title
     required property string shortcut
     property int contentSpacing: 12
 
-    default property alias content: column.data
+    default property alias body: column.data
 
-    color: Theme.popover
-    implicitHeight: column.height + 2 * (Theme.panelPadding + border.width)
-
-    // clicks on the panel must not reach the layer behind it, which closes the popover
-    MouseArea {
-        anchors.fill: parent
-        acceptedButtons: Qt.AllButtons
-    }
+    implicitHeight: column.height + 2 * column.y
 
     Column {
         id: column
-        x: Theme.panelPadding + root.border.width
-        y: x
-        width: root.width - 2 * x
+        x: Theme.panelPadding
+        y: Theme.panelPadding + 1
+        width: root.width - 2 * Theme.panelPadding - 1
         spacing: root.contentSpacing
 
         Item {

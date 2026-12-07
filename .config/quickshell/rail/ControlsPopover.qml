@@ -61,9 +61,9 @@ Popover {
 
             VolumeSlider {
                 anchors.left: mute.right
-                anchors.leftMargin: 13
+                anchors.leftMargin: 12
                 anchors.right: parent.right
-                anchors.rightMargin: 3
+                anchors.rightMargin: 2
                 height: parent.height
                 opacity: root.muted ? 0.4 : 1
                 value: root.audio?.volume ?? 0

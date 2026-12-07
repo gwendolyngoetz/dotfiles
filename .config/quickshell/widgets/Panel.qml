@@ -1,7 +1,7 @@
 import QtQuick
 import qs
 
-// The surface of popovers and sidecar cards
+// The surface of the sidecar cards
 Rectangle {
     color: Theme.panel
     radius: Theme.panelRadius

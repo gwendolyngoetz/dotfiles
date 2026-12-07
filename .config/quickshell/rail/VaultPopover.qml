@@ -7,6 +7,7 @@ import qs.widgets
 
 // The password store: one tab per folder, and a search across all of them. Enter copies the
 // selected entry's password, Shift+Enter its username; Up / Down select, Tab switches tabs.
+// After a copy it says so and closes by itself, unless it is used again before that.
 Popover {
     id: root
 
@@ -47,18 +48,16 @@ Popover {
         if (groups.length > 0) root.selectGroup(groups[(groups.indexOf(root.group) + step + groups.length) % groups.length]);
     }
 
-    // the popover closes first: gpg may ask for the passphrase, and pinentry needs the keyboard
     function copy(index, username) {
         const entry = root.rows[index];
         if (!entry) return;
-
-        Popovers.close();
 
         if (username) Vault.copyUsername(entry);
         else Vault.copyPassword(entry);
     }
 
     Component.onCompleted: {
+        Vault.dismissFailure();
         Vault.refresh();
         root.selectDefault();
         search.forceActiveFocus();
@@ -71,6 +70,17 @@ Popover {
         function onEntriesChanged() {
             root.selectDefault();
         }
+
+        function onFinished() {
+            closeTimer.restart();
+        }
+    }
+
+    // long enough to read the notice
+    Timer {
+        id: closeTimer
+        interval: 2000
+        onTriggered: Popovers.close()
     }
 
     Rectangle {
@@ -102,7 +112,10 @@ Popover {
             font.pixelSize: 13
             verticalAlignment: TextInput.AlignVCenter
 
-            onTextChanged: list.currentIndex = 0
+            onTextChanged: {
+                list.currentIndex = 0;
+                closeTimer.stop();
+            }
 
             Keys.onUpPressed: list.decrementCurrentIndex()
             Keys.onDownPressed: list.incrementCurrentIndex()
@@ -198,6 +211,7 @@ Popover {
         highlightMoveDuration: 0
         spacing: root.rowSpacing
         model: ScriptModel { values: root.rows }
+        onCurrentIndexChanged: closeTimer.stop()
 
         delegate: Rectangle {
             id: row
@@ -263,6 +277,37 @@ Popover {
             elide: Text.ElideRight
             color: Theme.muted
             text: root.searching ? "No matching keys" : "No entries in " + Vault.store
+        }
+    }
+
+    Rectangle {
+        visible: Vault.message !== ""
+        width: parent.width
+        height: 37
+        radius: Theme.insetRadius
+        color: Vault.failed ? Theme.danger : Theme.notice
+        border.width: 1
+        border.color: Vault.failed ? Qt.lighter(Theme.danger, 1.4) : Theme.noticeBorder
+
+        BodyText {
+            x: 12
+            anchors.verticalCenter: parent.verticalCenter
+            width: parent.width - 2 * x - (clears.visible ? clears.width + 8 : 0)
+            elide: Text.ElideRight
+            color: Vault.failed ? Theme.dangerText : Theme.text
+            font.pixelSize: 12
+            text: Vault.message
+        }
+
+        BodyText {
+            id: clears
+            visible: !Vault.failed
+            anchors.right: parent.right
+            anchors.rightMargin: 12
+            anchors.verticalCenter: parent.verticalCenter
+            color: Theme.accentLight
+            font.pixelSize: 12
+            text: `clears in ${Vault.clearsIn}s`
         }
     }
 }
