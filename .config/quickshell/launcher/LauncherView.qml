@@ -185,14 +185,6 @@ Rectangle {
                 case Qt.Key_Return:
                 case Qt.Key_Enter:
                     root.activate(root.currentIndex); break;
-                case Qt.Key_1:
-                case Qt.Key_2:
-                case Qt.Key_3: {
-                    // typed as text when there is no such card, or on the keypad
-                    const index = event.key - Qt.Key_1;
-                    if (event.modifiers !== Qt.NoModifier || index >= root.hits.length) return;
-                    root.activate(index); break;
-                }
                 case Qt.Key_Down:
                     root.moveDown(); break;
                 case Qt.Key_Up:
@@ -280,7 +272,6 @@ Rectangle {
 
                 width: cards.cardWidth
                 name: modelData.name
-                number: index + 1
                 current: root.currentIndex === index
                 onHovered: position => root.hover(index, mapToItem(root, position))
                 onClicked: root.activate(index)
@@ -391,7 +382,6 @@ Rectangle {
 
             Repeater {
                 model: [
-                    { keys: "1 2 3", action: "open a hit" },
                     { keys: "↑ ↓ ← →", action: "move" },
                     { keys: "↵", action: "open" },
                     { keys: "Esc", action: "close" },

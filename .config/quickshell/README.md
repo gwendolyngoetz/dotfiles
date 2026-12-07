@@ -113,8 +113,7 @@ every side, for the shadow.
 - **Matching** – every whitespace-separated token of the query must match the name, generic name,
   comment, categories or keywords of an entry. Exact names come first, then names starting with the
   query, names containing it and the rest, each sorted by name. The first three are the cards.
-- **Keys** – 1 / 2 / 3 open a card, so those digits can only be typed on the keypad or when there is no
-  such card. The arrows move between the cards and the list; Tab / Ctrl-n / Ctrl-p / PgUp / PgDn /
+- **Keys** – the arrows move between the cards and the list; Tab / Ctrl-n / Ctrl-p / PgUp / PgDn /
   Ctrl-Home / Ctrl-End go through both in order. Enter opens, Escape closes, and so does losing focus.
 
 ## Notifications

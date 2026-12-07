@@ -3,12 +3,11 @@ import QtQuick.Effects
 import qs
 import qs.widgets
 
-// One of the top hits, with the number key that opens it
+// One of the top hits
 Rectangle {
     id: root
 
     required property string name
-    required property int number
     property bool current: false
 
     signal hovered(point position)
@@ -39,22 +38,13 @@ Rectangle {
     BodyText {
         anchors.left: tile.right
         anchors.leftMargin: 14
-        anchors.right: chip.left
-        anchors.rightMargin: 14
+        anchors.right: parent.right
+        anchors.rightMargin: 17
         anchors.verticalCenter: parent.verticalCenter
         elide: Text.ElideRight
         font.pixelSize: 15
         font.weight: Font.DemiBold
         text: root.name
-    }
-
-    KeyChip {
-        id: chip
-        anchors.right: parent.right
-        anchors.rightMargin: 17
-        anchors.verticalCenter: parent.verticalCenter
-        textColor: Theme.text
-        text: root.number
     }
 
     MouseArea {

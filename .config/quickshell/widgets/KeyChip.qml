@@ -6,7 +6,6 @@ Rectangle {
     id: root
 
     property alias text: label.text
-    property alias textColor: label.color
 
     implicitWidth: label.implicitWidth + 14
     implicitHeight: 20
