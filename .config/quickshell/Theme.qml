@@ -21,6 +21,7 @@ Singleton {
     readonly property color panel: Qt.rgba(20 / 255, 20 / 255, 28 / 255, 0.86)
     readonly property color panelBorder: "#2A2A3A"
     readonly property color inset: "#1B1B25"
+    readonly property color track: "#2A2A38"      // unfilled part of the stat bars
     readonly property color well: "#0B0B11"       // search field and tab strip
     readonly property color selected: "#23232F"   // selected row or tab, and hovered buttons
 
@@ -41,7 +42,7 @@ Singleton {
     // geometry
     readonly property int railWidth: 72
     readonly property int sidecarWidth: 720
-    readonly property real sidecarScale: sidecarWidth / 480   // its contents are laid out 480 wide, then enlarged
+    readonly property real landscapeScale: sidecarWidth / 480   // the landscape is drawn 480 wide, then enlarged
     readonly property int windowGap: 8   // kept free beside the rail and the sidecar; sway's `gaps inner`
     readonly property int buttonSize: 44
     readonly property int railButtonMargin: 12    // below the last rail button

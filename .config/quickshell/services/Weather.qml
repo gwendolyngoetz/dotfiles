@@ -26,8 +26,8 @@ Singleton {
     readonly property string high: hourly.length ? degrees(Math.max(...hourly)) : "–"
     readonly property string low: hourly.length ? degrees(Math.min(...hourly)) : "–"
     readonly property string humidity: available ? current.humidity + "%" : "–"
-    readonly property string condition: current?.weather?.[0]?.main ?? "–"
-    readonly property string sunHours: available ? `${clockTime(current.sunrise)}–${clockTime(current.sunset)}` : "–"
+    readonly property string sunrise: available ? clockTime(current.sunrise) : "–"
+    readonly property string sunset: available ? clockTime(current.sunset) : "–"
 
     // how far the sun is between sunrise (0) and sunset (1); outside of that at night, -1 when unknown
     readonly property real sunProgress: available
@@ -65,9 +65,9 @@ Singleton {
         return Math.round(value) + "°";
     }
 
-    // "7:41"
+    // "7:41 AM"
     function clockTime(unix) {
-        return Qt.formatTime(new Date(unix * 1000), "h:mm AP").split(" ")[0];
+        return Qt.formatTime(new Date(unix * 1000), "h:mm AP");
     }
 
     // -f keeps HTTP errors out of stdout

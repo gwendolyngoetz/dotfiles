@@ -12,7 +12,16 @@ Singleton {
     readonly property string apiKey: Quickshell.env("AIRNOW_API_KEY") ?? ""
 
     property int aqi: -1
-    readonly property bool good: aqi >= 0 && aqi <= 50   // the EPA's "Good" category
+    readonly property bool good: aqi >= 0 && aqi <= 50
+
+    // the EPA's categories; "Sensitive" is short for "Unhealthy for Sensitive Groups"
+    readonly property string category: aqi < 0 ? ""
+        : good ? "Good"
+        : aqi <= 100 ? "Moderate"
+        : aqi <= 150 ? "Sensitive"
+        : aqi <= 200 ? "Unhealthy"
+        : aqi <= 300 ? "Very unhealthy"
+        : "Hazardous"
 
     Process {
         id: fetcher

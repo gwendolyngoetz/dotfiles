@@ -1,7 +1,7 @@
 import QtQuick
 import qs
 
-// A value over its label, used by the Controls popover and the sidecar's System card
+// A value over its label, for the Controls popover
 Rectangle {
     id: root
 

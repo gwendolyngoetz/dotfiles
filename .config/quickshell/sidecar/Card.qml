@@ -6,25 +6,22 @@ Panel {
     id: root
 
     required property string title
-    property int titleSpacing: 12
-    property int bottomPadding: 15
 
     default property alias content: slot.data
 
-    implicitHeight: slot.y + slot.height + bottomPadding
+    implicitHeight: slot.y + slot.height + 19
 
     SmallLabel {
-        id: heading
-        x: 17
-        y: 15
+        x: 19
+        y: 17
         height: 14
         text: root.title
     }
 
     Item {
         id: slot
-        x: heading.x
-        y: heading.y + heading.height + root.titleSpacing
+        x: 19
+        y: 45
         width: root.width - 2 * x
         height: childrenRect.height
     }

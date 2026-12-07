@@ -13,11 +13,12 @@ Card {
     Row {
         id: days
         width: parent.width
+        spacing: 6
 
         Repeater {
             model: 7
 
-            delegate: Item {
+            delegate: Rectangle {
                 id: day
 
                 required property int index
@@ -26,28 +27,27 @@ Card {
                 readonly property date date: new Date(Time.now.getFullYear(), Time.now.getMonth(),
                     Time.now.getDate() - Time.now.getDay() + index)
 
-                width: days.width / 7
-                height: 52
+                width: (days.width - 6 * days.spacing) / 7
+                height: 70
+                radius: Theme.insetRadius
+                color: today ? Theme.accent : Theme.inset
 
                 SmallLabel {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    height: 14
-                    text: "SMTWTFS"[day.index]
+                    anchors.verticalCenter: parent.top
+                    anchors.verticalCenterOffset: 17
+                    color: day.today ? "#E1DEFC" : Theme.label
+                    text: Qt.formatDate(day.date, "ddd")
                 }
 
-                Rectangle {
-                    y: 20
-                    width: parent.width
-                    height: 32
-                    radius: 8
-                    color: day.today ? Theme.accent : "transparent"
-
-                    NumberText {
-                        anchors.centerIn: parent
-                        color: day.today ? "#FFFFFF" : Theme.text
-                        weight: day.today ? Font.DemiBold : Font.Medium
-                        text: day.date.getDate()
-                    }
+                NumberText {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.verticalCenter: parent.top
+                    anchors.verticalCenterOffset: 44
+                    color: day.today ? "#FFFFFF" : Theme.text
+                    font.pixelSize: 22
+                    weight: day.today ? Font.DemiBold : Font.Medium
+                    text: day.date.getDate()
                 }
             }
         }

@@ -37,7 +37,7 @@ Image {
 
     width: 180
     height: 180
-    sourceSize: Qt.size(width * Theme.sidecarScale, height * Theme.sidecarScale)
+    sourceSize: Qt.size(width * Theme.landscapeScale, height * Theme.landscapeScale)
 
     // a glow as strong as the moon is full, the dark disc, and the lit part on top
     source: "data:image/svg+xml;utf8," + encodeURIComponent(

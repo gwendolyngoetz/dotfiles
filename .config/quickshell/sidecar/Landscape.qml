@@ -38,7 +38,7 @@ Item {
         anchors.bottom: parent.bottom
         width: 480
         height: 490
-        sourceSize: Qt.size(width * Theme.sidecarScale, height * Theme.sidecarScale)
+        sourceSize: Qt.size(width * Theme.landscapeScale, height * Theme.landscapeScale)
     }
 
     Drawing { source: "arc.svg" }
@@ -49,7 +49,7 @@ Item {
         y: root.arcY(Weather.sunProgress) - height / 2
         width: 260
         height: 260
-        sourceSize: Qt.size(width * Theme.sidecarScale, height * Theme.sidecarScale)
+        sourceSize: Qt.size(width * Theme.landscapeScale, height * Theme.landscapeScale)
         source: "glow.svg"
     }
 

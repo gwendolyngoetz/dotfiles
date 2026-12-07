@@ -3,22 +3,35 @@ import qs
 import qs.services
 import qs.widgets
 
-// Current conditions, the high / low of the next 12 hours, humidity and daylight hours
+// Current conditions and the high / low of the next 12 hours; humidity, sunrise and sunset beside them
 Card {
     id: root
 
     title: "Weather · " + Weather.city
-    titleSpacing: 8
-    bottomPadding: 12
+
+    component Extreme: Column {
+        property alias label: label.text
+        property alias value: value.text
+        property alias valueColor: value.color
+
+        SmallLabel {
+            id: label
+            height: 22
+        }
+
+        NumberText {
+            id: value
+            height: 28
+            font.pixelSize: 22
+        }
+    }
 
     component Detail: Item {
-        id: detail
-
         property alias label: label.text
         property alias value: value.text
 
-        width: 116
-        height: 21
+        width: parent.width
+        height: 30
 
         SmallLabel {
             id: label
@@ -29,13 +42,13 @@ Card {
             id: value
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
-            font.pixelSize: 13
+            font.pixelSize: 17
         }
     }
 
     Item {
         width: parent.width
-        height: 47
+        height: 82
 
         BodyText {
             visible: !Weather.available
@@ -50,65 +63,72 @@ Card {
 
             StrokeIcon {
                 id: icon
+                x: 5
                 anchors.verticalCenter: parent.verticalCenter
                 name: Weather.icon
-                size: 30
-                renderScale: Theme.sidecarScale
+                size: 44
                 strokeWidth: 1.5
-                color: Theme.text
+                color: "#CFCDE0"
             }
 
             NumberText {
                 id: temperature
                 anchors.left: icon.right
-                anchors.leftMargin: 14
+                anchors.leftMargin: 24
                 anchors.verticalCenter: parent.verticalCenter
-                font.pixelSize: 40
+                font.pixelSize: 64
+                font.letterSpacing: -0.03 * 64
                 weight: Font.Medium
                 text: Weather.temperature
             }
 
-            Column {
+            Row {
                 anchors.left: temperature.right
-                anchors.leftMargin: 14
+                anchors.leftMargin: 29
                 anchors.verticalCenter: parent.verticalCenter
+                anchors.verticalCenterOffset: -2
+                spacing: 20
 
-                BodyText {
-                    height: 18
-                    text: Weather.condition
+                Extreme {
+                    label: "High"
+                    value: Weather.high
+                    valueColor: Theme.high
                 }
 
-                Row {
-                    spacing: 4
-
-                    NumberText {
-                        height: 18
-                        color: Theme.high
-                        font.pixelSize: 13
-                        text: "H " + Weather.high
-                    }
-
-                    NumberText {
-                        height: 18
-                        color: Theme.low
-                        font.pixelSize: 13
-                        text: "L " + Weather.low
-                    }
+                Extreme {
+                    label: "Low"
+                    value: Weather.low
+                    valueColor: Theme.low
                 }
             }
 
+            Rectangle {
+                id: divider
+                x: 403
+                width: 1
+                height: parent.height
+                color: Theme.panelBorder
+            }
+
             Column {
+                anchors.left: divider.right
+                anchors.leftMargin: 20
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
 
                 Detail {
-                    label: "Humid"
+                    label: "Humidity"
                     value: Weather.humidity
                 }
 
                 Detail {
-                    label: "Sun"
-                    value: Weather.sunHours
+                    label: "Sunrise"
+                    value: Weather.sunrise
+                }
+
+                Detail {
+                    label: "Sunset"
+                    value: Weather.sunset
                 }
             }
         }
