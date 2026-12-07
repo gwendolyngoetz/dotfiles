@@ -22,7 +22,6 @@ Popover {
     readonly property var rows: searching ? Vault.entries.filter(e => matches(e)) : tabRows
 
     title: "Vault"
-    shortcut: "Super V"
     implicitWidth: 340
 
     function matches(entry) {

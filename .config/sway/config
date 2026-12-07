@@ -28,10 +28,6 @@ bindsym button2 kill
 bindsym $mod+d exec "qs ipc call launcher toggle"
 bindsym Ctrl+e exec "qs ipc call launcher toggle"
 
-# quickshell rail popovers
-bindsym $mod+v exec qs ipc call vault toggle
-bindsym $mod+c exec qs ipc call controls toggle
-
 # play/pause spotify
 bindsym $mod+slash exec "~/.config/sway/scripts/playpause.sh"
 bindsym $mod+comma exec "~/.config/sway/scripts/prev.sh"
@@ -49,8 +45,8 @@ bindsym $mod+Shift+j move down
 bindsym $mod+Shift+k move up
 bindsym $mod+Shift+l move right
 
-# split orientation ($mod+v is the vault)
-bindsym $mod+Shift+v split toggle
+# split orientation
+bindsym $mod+v split toggle
 
 # enter fullscreen mode for the focused container
 bindsym $mod+f fullscreen toggle
@@ -164,8 +160,7 @@ client.background          $black
 bindsym $mod+minus exec alacritty
 bindsym $mod+backslash exec firefox
 bindsym $mod+s exec chough
-# $mod+c is the controls popover
-bindsym $mod+Shift+d exec calendarwidget
+bindsym $mod+c exec calendarwidget
 bindsym $mod+e exec thunar
 
 # quickshell rail and sidecar (Config.oldBar has the old top bar); swap back to polybar by uncommenting the next line and removing the quickshell one

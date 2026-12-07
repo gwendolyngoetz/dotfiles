@@ -15,7 +15,7 @@ Scope {
 
     required property ShellScreen railScreen
 
-    // `qs ipc call vault toggle`, bound to $mod+v and $mod+c in the sway config
+    // `qs ipc call vault toggle`, the same for controls
     IpcHandler {
         target: "vault"
 

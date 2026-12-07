@@ -39,7 +39,7 @@ Quickshell (0.3.1) rail, sidecar, app launcher and notification daemon for sway.
   the rail and the sidecar until that workspace gets the focus. Workspace 10 is Spotify's: the rail
   shows it only while Spotify is open, playing or paused (from Mpris), as an icon; the sidecar always
   has its light.
-- **Popovers** – `qs ipc call vault toggle` and `qs ipc call controls toggle` (`$mod+v`, `$mod+c`).
+- **Popovers** – opened from the rail, or with `qs ipc call vault toggle` and `qs ipc call controls toggle`.
   Escape, a click outside and switching workspace close them.
 - **Vault** – the password store, one tab per folder; typing searches all of them. Enter copies the
   first line of the entry, or the current `pass otp` code when that line is an `otpauth://` URI.
@@ -60,7 +60,7 @@ Quickshell (0.3.1) rail, sidecar, app launcher and notification daemon for sway.
 ## Old bar
 
 Set `oldBar` to `true` in `Config.qml` for the top bar on every monitor instead. It lives in `bar/` and
-shares nothing with the rail but the weather cache file. The vault and controls shortcuts do nothing then.
+shares nothing with the rail but the weather cache file. The vault and controls IPC calls do nothing then.
 
 ### Modules
 

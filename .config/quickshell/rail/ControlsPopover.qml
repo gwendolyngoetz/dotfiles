@@ -15,7 +15,6 @@ Popover {
     readonly property bool muted: audio?.muted ?? false
 
     title: "Controls"
-    shortcut: "Super C"
     contentSpacing: 14
     implicitWidth: 330
 
