@@ -23,7 +23,7 @@ Item {
         : place(workspace.layout, 0, 0, box.width - 2 * inset, box.height - 2 * inset)
 
     implicitWidth: 52
-    implicitHeight: tiled || spotify ? 38 : 22
+    implicitHeight: 38   // also for a bare number, so nothing moves when a workspace fills or gets the focus
 
     function place(node, x, y, width, height) {
         if (!node.parts) return [{ x, y, width, height }];
