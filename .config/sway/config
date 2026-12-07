@@ -26,6 +26,7 @@ bindsym button2 kill
 # quickshell launcher; swap back to rofi by uncommenting the next line and removing the qs one
 #bindsym $mod+d exec "rofi -modi drun -show drun -sidebar-mode -show-icons"
 bindsym $mod+d exec "qs ipc call launcher toggle"
+bindsym Ctrl+e exec "qs ipc call launcher toggle"
 
 # quickshell rail popovers
 bindsym $mod+v exec qs ipc call vault toggle

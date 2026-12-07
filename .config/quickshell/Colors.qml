@@ -6,7 +6,6 @@ Singleton {
     readonly property color base00: "#282936"   // background
     readonly property color base03: "#626483"   // comments, muted
     readonly property color base05: "#e9e9f4"   // foreground
-    readonly property color base07: "#f7f7fb"   // bright foreground
     readonly property color base08: "#ea51b2"   // red / alert
     readonly property color base0A: "#00f769"   // yellow slot, green here
     readonly property color base0E: "#5a4799"   // purple / accent
@@ -29,10 +28,4 @@ Singleton {
     // weather panel
     readonly property color temperatureHigh: "#f27272"   // soft red, kept apart from the pink alert
     readonly property color temperatureLow:  progress
-
-    // launcher
-    readonly property color launcherBg:     Qt.rgba(base00.r, base00.g, base00.b, 0.8)
-    readonly property color launcherFg:     base07
-    readonly property color launcherAlt:    base03
-    readonly property color launcherAccent: base0E
 }

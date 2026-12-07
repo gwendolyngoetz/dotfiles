@@ -2,22 +2,29 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Window
 import Quickshell
-import Quickshell.Widgets
 import qs
+import qs.widgets
 
-// Launcher contents: prompt, search entry and the filtered application list.
-Item {
+// Launcher contents: the search field, the best three matches as cards, the others as a list below
+// them, and the key hints. `currentIndex` counts through the cards and then the list.
+Rectangle {
     id: root
 
-    property string query: ""
-    property alias currentIndex: list.currentIndex
+    readonly property int maxHits: 3
+    readonly property int rowHeight: 48
+    readonly property int margin: 19   // beside the cards, border included
+
+    property alias query: entry.text
+    property int currentIndex: 0
+    property int lastHit: 0   // the card Up returns to from the list
+    property var pointer: null   // where it was last seen since opening
+
+    readonly property bool searching: query.trim() !== ""
+    readonly property var hits: entries.slice(0, maxHits)
+    readonly property var others: entries.slice(maxHits)
 
     signal accepted()
     signal dismissed()
-
-    readonly property string fontFamily: "Roboto Mono"
-    readonly property int fontPointSize: 13
-    readonly property int spacing: 0
 
     // every whitespace-separated token must appear (case-insensitive) in one of
     // name, generic name, categories, keywords or comment; name matches rank
@@ -56,13 +63,56 @@ Item {
             });
     }
 
-    function focusEntry() {
+    function reset() {
+        root.pointer = null;
+        entry.text = "";
+        root.selectFirst();
         entry.forceActiveFocus();
     }
 
+    function selectFirst() {
+        root.currentIndex = 0;
+        root.lastHit = 0;
+        // the view keeps reused rows visible across model diffs, so scroll back
+        // to the top once the new model has been applied
+        Qt.callLater(() => list.positionViewAtBeginning());
+    }
+
+    function select(index) {
+        root.currentIndex = Math.max(0, Math.min(root.entries.length - 1, index));
+
+        if (root.currentIndex < root.maxHits) root.lastHit = root.currentIndex;
+        else list.positionViewAtIndex(root.currentIndex - root.maxHits, ListView.Contain);
+    }
+
+    // Only real pointer movement selects. Opening under a resting pointer and rows changing below it
+    // report a position too.
+    function hover(index, position) {
+        const previous = root.pointer;
+        root.pointer = position;
+
+        if (previous !== null && (previous.x !== position.x || previous.y !== position.y))
+            root.select(index);
+    }
+
     function move(delta) {
-        if (list.count === 0) return;
-        list.currentIndex = Math.min(list.count - 1, Math.max(0, list.currentIndex + delta));
+        root.select(root.currentIndex + delta);
+    }
+
+    function moveDown() {
+        if (root.currentIndex >= root.maxHits) root.move(1);
+        else if (root.others.length > 0) root.select(root.maxHits);
+    }
+
+    function moveUp() {
+        if (root.currentIndex > root.maxHits) root.move(-1);
+        else if (root.currentIndex === root.maxHits) root.select(root.lastHit);
+    }
+
+    // Left and Right stay within the cards
+    function moveSideways(delta) {
+        if (root.currentIndex < root.maxHits)
+            root.select(Math.min(root.maxHits - 1, root.currentIndex + delta));
     }
 
     function activate(index) {
@@ -73,12 +123,7 @@ Item {
         root.accepted();
     }
 
-    onQueryChanged: {
-        list.currentIndex = 0;
-        // the view keeps reused rows visible across model diffs, so scroll back
-        // to the top once the new model has been applied
-        Qt.callLater(() => list.positionViewAtBeginning());
-    }
+    onQueryChanged: selectFirst()
 
     // close when the window loses focus
     property bool hadFocus: false
@@ -88,234 +133,286 @@ Item {
         else if (hadFocus) { hadFocus = false; root.dismissed(); }
     }
 
-    Rectangle {
-        id: mainbox
+    color: Theme.rail
+    radius: Theme.panelRadius
+    border.width: 1
+    border.color: Theme.railBorder
+
+    // clicks on the background are not clicks outside
+    MouseArea {
         anchors.fill: parent
-        color: Colors.launcherBg
-        border.width: 1
-        border.color: Colors.launcherAccent
+    }
 
-        Column {
-            anchors.fill: parent
-            anchors.margins: 1
-            topPadding: 20
-            bottomPadding: 20
-            spacing: 20
+    Item {
+        id: header
+        x: 1
+        y: 1
+        width: parent.width - 2
+        height: 72
 
-            // input bar: prompt, colon, entry
-            Row {
-                id: inputbar
-                x: 20
-                width: parent.width - 40
-                spacing: root.spacing
+        StrokeIcon {
+            x: 22
+            anchors.verticalCenter: parent.verticalCenter
+            name: "search"
+            size: 22
+            color: Theme.muted
+        }
 
-                Text {
-                    id: prompt
-                    text: "drun"
-                    color: Colors.launcherAccent
-                    font.family: root.fontFamily
-                    font.pointSize: root.fontPointSize
+        TextInput {
+            id: entry
+            anchors.left: parent.left
+            anchors.leftMargin: 59
+            anchors.right: shortcut.left
+            anchors.rightMargin: 16
+            anchors.verticalCenter: parent.verticalCenter
+            focus: true
+            clip: true
+            color: Theme.text
+            selectionColor: Theme.accent
+            font.family: Theme.bodyFont
+            font.pixelSize: 22
+
+            Keys.onPressed: event => {
+                const ctrl = event.modifiers & Qt.ControlModifier;
+
+                switch (event.key) {
+                case Qt.Key_Escape:
+                    root.dismissed(); break;
+                case Qt.Key_BracketLeft:
+                case Qt.Key_G:
+                    if (!ctrl) return;
+                    root.dismissed(); break;
+                case Qt.Key_Return:
+                case Qt.Key_Enter:
+                    root.activate(root.currentIndex); break;
+                case Qt.Key_1:
+                case Qt.Key_2:
+                case Qt.Key_3: {
+                    // typed as text when there is no such card, or on the keypad
+                    const index = event.key - Qt.Key_1;
+                    if (event.modifiers !== Qt.NoModifier || index >= root.hits.length) return;
+                    root.activate(index); break;
+                }
+                case Qt.Key_Down:
+                    root.moveDown(); break;
+                case Qt.Key_Up:
+                    root.moveUp(); break;
+                case Qt.Key_Left:
+                    root.moveSideways(-1); break;
+                case Qt.Key_Right:
+                    root.moveSideways(1); break;
+                case Qt.Key_Tab:
+                    root.move(1); break;
+                case Qt.Key_Backtab:
+                    root.move(-1); break;
+                case Qt.Key_N:
+                    if (!ctrl) return;
+                    root.move(1); break;
+                case Qt.Key_P:
+                    if (!ctrl) return;
+                    root.move(-1); break;
+                case Qt.Key_PageDown:
+                    root.move(list.visibleRows); break;
+                case Qt.Key_PageUp:
+                    root.move(-list.visibleRows); break;
+                case Qt.Key_Home:
+                    if (!ctrl) return;
+                    root.select(0); break;
+                case Qt.Key_End:
+                    if (!ctrl) return;
+                    root.select(root.entries.length - 1); break;
+                default:
+                    return;
                 }
 
-                Text {
-                    id: colon
-                    text: ":"
-                    color: Colors.launcherAccent
-                    font.family: root.fontFamily
-                    font.pointSize: root.fontPointSize
-                    rightPadding: chMetrics.advanceWidth
-                }
-
-                TextInput {
-                    id: entry
-                    width: inputbar.width - prompt.width - colon.width
-                    color: Colors.launcherFg
-                    selectionColor: Colors.launcherAccent
-                    font.family: root.fontFamily
-                    font.pointSize: root.fontPointSize
-                    focus: true
-                    text: root.query
-                    onTextChanged: root.query = text
-
-                    Keys.onPressed: event => {
-                        const ctrl = event.modifiers & Qt.ControlModifier;
-
-                        switch (event.key) {
-                        case Qt.Key_Escape:
-                            root.dismissed(); break;
-                        case Qt.Key_BracketLeft:
-                            if (!ctrl) return;
-                            root.dismissed(); break;
-                        case Qt.Key_G:
-                            if (!ctrl) return;
-                            root.dismissed(); break;
-                        case Qt.Key_Return:
-                        case Qt.Key_Enter:
-                            root.activate(list.currentIndex); break;
-                        case Qt.Key_Down:
-                            root.move(1); break;
-                        case Qt.Key_Up:
-                            root.move(-1); break;
-                        case Qt.Key_Tab:
-                            root.move(1); break;
-                        case Qt.Key_Backtab:
-                            root.move(-1); break;
-                        case Qt.Key_N:
-                            if (!ctrl) return;
-                            root.move(1); break;
-                        case Qt.Key_P:
-                            if (!ctrl) return;
-                            root.move(-1); break;
-                        case Qt.Key_PageDown:
-                            root.move(list.visibleRows); break;
-                        case Qt.Key_PageUp:
-                            root.move(-list.visibleRows); break;
-                        case Qt.Key_Home:
-                            if (!ctrl) return;
-                            list.currentIndex = 0; break;
-                        case Qt.Key_End:
-                            if (!ctrl) return;
-                            list.currentIndex = list.count - 1; break;
-                        default:
-                            return;
-                        }
-
-                        event.accepted = true;
-                    }
-                }
+                event.accepted = true;
             }
 
-            // application list with scrollbar
-            Item {
-                id: listArea
-                x: 20
-                width: parent.width - 30
-                height: parent.height - parent.topPadding - parent.bottomPadding - inputbar.height - parent.spacing
+            BodyText {
+                anchors.fill: parent
+                visible: entry.text === ""
+                color: Theme.placeholder
+                font.pixelSize: entry.font.pixelSize
+                text: "Search apps"
+            }
+        }
 
-                ListView {
-                    id: list
-                    anchors.left: parent.left
-                    anchors.top: parent.top
-                    anchors.bottom: parent.bottom
-                    width: parent.width - scrollbar.width - 20
-                    clip: true
-                    spacing: 5
-                    // ScriptModel diffs by object identity, so rows that survive a keystroke are reused
-                    model: ScriptModel { values: root.entries }
-                    highlightMoveDuration: 0
-                    highlightResizeDuration: 0
-                    keyNavigationEnabled: false
-                    boundsBehavior: Flickable.StopAtBounds
+        KeyChip {
+            id: shortcut
+            anchors.right: parent.right
+            anchors.rightMargin: 22
+            anchors.verticalCenter: parent.verticalCenter
+            text: "Ctrl E"
+        }
 
-                    readonly property int rowHeight: entryMetrics.height + 10 + spacing
-                    readonly property int visibleRows: Math.max(1, Math.floor(height / rowHeight))
+        Rectangle {
+            anchors.top: parent.bottom
+            width: parent.width
+            height: 1
+            color: Theme.railBorder
+        }
+    }
 
-                    delegate: Rectangle {
-                        id: element
-                        required property DesktopEntry modelData
-                        required property int index
+    SmallLabel {
+        x: root.margin
+        y: 90
+        visible: root.hits.length > 0
+        text: root.searching ? "Top hits" : "Apps"
+    }
 
-                        width: ListView.view.width
-                        height: elementRow.height + 10
-                        color: ListView.isCurrentItem ? Colors.launcherAccent : Colors.launcherBg
+    Row {
+        id: cards
 
-                        Row {
-                            id: elementRow
-                            x: 5
-                            y: 5
-                            width: parent.width - 10
-                            spacing: 5
+        readonly property real cardWidth: (width - (root.maxHits - 1) * spacing) / root.maxHits
 
-                            IconImage {
-                                anchors.verticalCenter: parent.verticalCenter
-                                implicitSize: entryMetrics.height
-                                source: Quickshell.iconPath(element.modelData.icon, "application-x-executable")
-                            }
+        x: root.margin
+        y: 116
+        width: parent.width - 2 * root.margin
+        height: 88
+        spacing: 10
 
-                            Text {
-                                anchors.verticalCenter: parent.verticalCenter
-                                width: parent.width - entryMetrics.height - parent.spacing
-                                text: element.modelData.name
-                                color: Colors.launcherFg
-                                font.family: root.fontFamily
-                                font.pointSize: root.fontPointSize
-                                elide: Text.ElideRight
-                            }
-                        }
+        Repeater {
+            model: ScriptModel { values: root.hits }
 
-                        MouseArea {
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            onEntered: list.currentIndex = element.index
-                            onClicked: root.activate(element.index)
-                        }
-                    }
+            delegate: HitCard {
+                required property DesktopEntry modelData
+                required property int index
 
-                    // keep the highlighted row on screen without animating
-                    onCurrentIndexChanged: positionViewAtIndex(currentIndex, ListView.Contain)
-                }
-
-                Rectangle {
-                    id: scrollbar
-                    anchors.right: parent.right
-                    anchors.top: parent.top
-                    anchors.bottom: parent.bottom
-                    width: 10 + 2
-                    color: Colors.launcherAlt
-                    border.width: 0
-
-                    Rectangle {
-                        anchors.left: parent.left
-                        anchors.top: parent.top
-                        anchors.bottom: parent.bottom
-                        width: 1
-                        color: Colors.launcherAccent
-                    }
-
-                    Rectangle {
-                        anchors.right: parent.right
-                        anchors.top: parent.top
-                        anchors.bottom: parent.bottom
-                        width: 1
-                        color: Colors.launcherAccent
-                    }
-
-                    Rectangle {
-                        x: 1
-                        width: 10
-                        color: Colors.launcherAccent
-                        visible: list.contentHeight > list.height
-                        height: list.contentHeight > 0
-                            ? Math.max(4, scrollbar.height * list.height / list.contentHeight)
-                            : scrollbar.height
-                        y: list.contentHeight > list.height
-                            ? (scrollbar.height - height) * list.contentY / (list.contentHeight - list.height)
-                            : 0
-                    }
-
-                    MouseArea {
-                        anchors.fill: parent
-                        onClicked: mouse => {
-                            if (list.contentHeight <= list.height) return;
-                            list.contentY = (mouse.y / height) * (list.contentHeight - list.height);
-                        }
-                    }
-                }
+                width: cards.cardWidth
+                name: modelData.name
+                number: index + 1
+                current: root.currentIndex === index
+                onHovered: position => root.hover(index, mapToItem(root, position))
+                onClicked: root.activate(index)
             }
         }
     }
 
-    TextMetrics {
-        id: chMetrics
-        font.family: root.fontFamily
-        font.pointSize: root.fontPointSize
-        text: "0"
+    BodyText {
+        x: root.margin + 4
+        y: 90
+        visible: root.entries.length === 0
+        color: Theme.muted
+        font.pixelSize: 14
+        text: "No matching apps"
     }
 
-    TextMetrics {
-        id: entryMetrics
-        font.family: root.fontFamily
-        font.pointSize: root.fontPointSize
-        text: "Ag"
+    SmallLabel {
+        x: root.margin + 4
+        y: 222
+        visible: root.others.length > 0
+        text: root.searching ? "Also matching" : "More apps"
+    }
+
+    ListView {
+        id: list
+
+        readonly property int visibleRows: Math.max(1, Math.floor(height / root.rowHeight))
+
+        anchors.top: parent.top
+        anchors.topMargin: 245
+        anchors.bottom: footer.top
+        x: root.margin - 6
+        width: parent.width - 2 * x
+        clip: true
+        boundsBehavior: Flickable.StopAtBounds
+        keyNavigationEnabled: false
+        // ScriptModel diffs by object identity, so rows that survive a keystroke are reused
+        model: ScriptModel { values: root.others }
+
+        delegate: Item {
+            id: row
+
+            required property DesktopEntry modelData
+            required property int index
+
+            readonly property int entryIndex: index + root.maxHits
+
+            width: ListView.view.width
+            height: root.rowHeight
+
+            Rectangle {
+                anchors.fill: parent
+                anchors.topMargin: 2
+                anchors.bottomMargin: 2
+                visible: root.currentIndex === row.entryIndex
+                radius: Theme.insetRadius
+                color: Theme.accentDim
+                border.width: 1
+                border.color: Theme.accent
+            }
+
+            AppTile {
+                id: tile
+                x: 10
+                anchors.verticalCenter: parent.verticalCenter
+                name: row.modelData.name
+            }
+
+            BodyText {
+                anchors.left: tile.right
+                anchors.leftMargin: 14
+                anchors.right: parent.right
+                anchors.rightMargin: 10
+                anchors.verticalCenter: parent.verticalCenter
+                elide: Text.ElideRight
+                font.pixelSize: 14
+                text: row.modelData.name
+            }
+
+            MouseArea {
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onPositionChanged: mouse => root.hover(row.entryIndex, mapToItem(root, mouse.x, mouse.y))
+                onClicked: root.activate(row.entryIndex)
+            }
+        }
+    }
+
+    Item {
+        id: footer
+        x: 1
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: 1
+        width: parent.width - 2
+        height: 41
+
+        Rectangle {
+            width: parent.width
+            height: 1
+            color: Theme.railBorder
+        }
+
+        Row {
+            anchors.horizontalCenter: parent.horizontalCenter
+            y: 11
+            spacing: 20
+
+            Repeater {
+                model: [
+                    { keys: "1 2 3", action: "open a hit" },
+                    { keys: "↑ ↓ ← →", action: "move" },
+                    { keys: "↵", action: "open" },
+                    { keys: "Esc", action: "close" },
+                ]
+
+                delegate: Row {
+                    id: hint
+
+                    required property var modelData
+
+                    spacing: 4
+
+                    KeyChip { text: hint.modelData.keys }
+
+                    BodyText {
+                        anchors.verticalCenter: parent.verticalCenter
+                        color: Theme.muted
+                        text: hint.modelData.action
+                    }
+                }
+            }
+        }
     }
 }

@@ -1,17 +1,18 @@
 import QtQuick
+import QtQuick.Effects
 import Quickshell
 import Quickshell.Io
-import qs
 
-// Application launcher (desktop entries with icons).
+// Application launcher.
 //
 // Toggle with: qs ipc call launcher toggle
 // sway floats it via: for_window [app_id="quickshell" title="launcher"] floating enable, border none
 FloatingWindow {
     id: win
 
-    readonly property int windowWidth: 700
-    readonly property int windowHeight: 438
+    readonly property int shadowMargin: 48   // transparent, around the launcher
+    readonly property int windowWidth: 900 + 2 * shadowMargin
+    readonly property int windowHeight: 555 + 2 * shadowMargin
 
     title: "launcher"
     visible: false
@@ -22,10 +23,8 @@ FloatingWindow {
     maximumSize: Qt.size(windowWidth, windowHeight)
 
     function show() {
-        view.query = "";
-        view.currentIndex = 0;
         win.visible = true;
-        view.focusEntry();
+        view.reset();
     }
 
     function hide() {
@@ -40,9 +39,24 @@ FloatingWindow {
         function hide(): void { win.hide(); }
     }
 
+    // the shadow looks like outside, so a click on it closes too
+    MouseArea {
+        anchors.fill: parent
+        onPressed: win.hide()
+    }
+
+    RectangularShadow {
+        anchors.fill: view
+        radius: view.radius
+        offset.y: 8
+        blur: 40
+        color: Qt.rgba(0, 0, 0, 0.5)
+    }
+
     LauncherView {
         id: view
         anchors.fill: parent
+        anchors.margins: win.shadowMargin
         onAccepted: win.hide()
         onDismissed: win.hide()
     }

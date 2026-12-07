@@ -9,12 +9,12 @@ Quickshell (0.3.1) rail, sidecar, app launcher and notification daemon for sway.
 | --- | --- |
 | `shell.qml` | the `Rail` and `Sidecar` (or the old bars), the `Launcher`, the `Notifications` daemon |
 | `Config.qml` | output names, workspaces per output, the `oldBar` switch; then the old bar's geometry, fonts, spacing |
-| `Theme.qml` | design tokens of the rail, popovers and sidecar |
+| `Theme.qml` | design tokens of the rail, popovers, sidecar and launcher |
 | `services/` | singletons behind them: time, workspaces, system stats, weather, air quality, vault, the open popover |
 | `widgets/` | shared pieces: text styles, stroke icons, buttons, panels, stat tiles |
 | `rail/` | the rail on `Config.leftOutput` and its Vault, Controls and Tray popovers |
 | `sidecar/` | the sidecar on `Config.rightOutput`: cards over a drawn landscape (`*.svg`) |
-| `Colors.qml` | the old bar's and the launcher's palette; the base16 Dracula scheme as constants, with the bar and launcher colors derived from it |
+| `Colors.qml` | the old bar's palette; the base16 Dracula scheme as constants, with the bar colors derived from it |
 | `bar/Bar.qml` | top bar: workspaces and spotify left, date and time centered, system modules right |
 | `bar/Module.qml` | one bar module: padding, prefix icon, background, underline, highlight while its panel is open, click / scroll signals; hidden when `active` is false |
 | `bar/InkIcon.qml` | an icon as wide as its visible glyph, so the gaps between modules look equal |
@@ -24,7 +24,7 @@ Quickshell (0.3.1) rail, sidecar, app launcher and notification daemon for sway.
 | `bar/WeatherPanel.qml` | slide-down info panel: read-only icon / label / value detail rows |
 | `bar/SpotifyPanel.qml` | slide-down player panel: album art, track info, progress bar, prev / play-pause / next |
 | `bar/modules/*.qml` | the modules |
-| `launcher/` | the app launcher |
+| `launcher/` | the app launcher: search field, three cards, list |
 | `notifications/Notifications.qml` | the notification daemon: `NotificationServer` and the open stack |
 | `notifications/NotificationConfig.qml` | the dunst look: geometry, frame, font, format, icon size, progress bar, urgency colors and timeouts, per-app rules |
 | `notifications/NotificationCard.qml` | one notification: frame / separator, icon, formatted text, progress bar, timeout, clicks |
@@ -104,13 +104,18 @@ shares nothing with the rail but the weather cache file. The vault and controls 
 
 ## Launcher
 
-`qs ipc call launcher toggle` shows/hides it (`show` and `hide` also exist). It is a normal
-window titled `launcher`, which sway floats and strips the border from via a `for_window` rule
+`qs ipc call launcher toggle` (`Ctrl+e` or `$mod+d`) shows/hides it (`show` and `hide` also exist). It is
+a normal window titled `launcher`, which sway floats and strips the border from via a `for_window` rule
 matching `app_id="quickshell"` (native Wayland windows have no `class`; check the actual value
-with `swaymsg -t get_tree` if the rule does not match).
-Every whitespace-separated token of the query must match the name, generic name, exec, comment,
-categories or keywords of an entry; entries are sorted by name. Enter / Escape / Up / Down /
-Tab / Ctrl-n / Ctrl-p / PgUp / PgDn navigate; it also closes when it loses focus.
+with `swaymsg -t get_tree` if the rule does not match). The window is 48px larger than the launcher on
+every side, for the shadow.
+
+- **Matching** – every whitespace-separated token of the query must match the name, generic name,
+  comment, categories or keywords of an entry. Exact names come first, then names starting with the
+  query, names containing it and the rest, each sorted by name. The first three are the cards.
+- **Keys** – 1 / 2 / 3 open a card, so those digits can only be typed on the keypad or when there is no
+  such card. The arrows move between the cards and the list; Tab / Ctrl-n / Ctrl-p / PgUp / PgDn /
+  Ctrl-Home / Ctrl-End go through both in order. Enter opens, Escape closes, and so does losing focus.
 
 ## Notifications
 
