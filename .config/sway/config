@@ -11,9 +11,9 @@ floating_modifier $mod normal
 set $out1 DP-1
 set $out2 DP-2
 
-# positions are in logical pixels: at scale 2 each output is 1920x1080
-output $out1 pos 0 0    mode 3840x2160@143.999Hz scale 2
-output $out2 pos 1920 0 mode 3840x2160@143.999Hz scale 2
+# scale 1 is explicit because sway picks 2 by itself on displays it considers HiDPI
+output $out1 pos 0 0    mode 3840x2160@143.999Hz scale 1
+output $out2 pos 3840 0 mode 3840x2160@143.999Hz scale 1
 
 # start a terminal
 bindsym $mod+Return exec alacritty
