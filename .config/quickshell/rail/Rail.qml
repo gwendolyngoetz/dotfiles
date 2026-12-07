@@ -147,6 +147,11 @@ PanelWindow {
         }
 
         RailButton {
+            popover: "volume"
+            icon: Audio.muted ? "volume-off" : "volume"
+        }
+
+        RailButton {
             popover: "controls"
             icon: "sliders"
         }

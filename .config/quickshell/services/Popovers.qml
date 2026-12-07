@@ -6,7 +6,7 @@ import Quickshell
 Singleton {
     id: root
 
-    property string current: ""   // vault | controls | tray | spotify, or "" for none
+    property string current: ""   // vault | volume | controls | tray | spotify, or "" for none
     property real spotifyY: 0   // top of the Spotify tile, set when it opens the player
 
     function toggle(name) {

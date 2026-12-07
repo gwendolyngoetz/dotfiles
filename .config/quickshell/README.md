@@ -10,9 +10,9 @@ Quickshell (0.3.1) rail, sidecar, app launcher and notification daemon for sway.
 | `shell.qml` | the `Rail` and `Sidecar` (or the old bars), the `Launcher`, the `Notifications` daemon |
 | `Config.qml` | output names, workspaces per output, the `oldBar` switch; then the old bar's geometry, fonts, spacing |
 | `Theme.qml` | design tokens of the rail, popovers, sidecar, launcher and notifications |
-| `services/` | singletons behind them: time, workspaces, system stats, weather, air quality, vault, Spotify, the open popover |
+| `services/` | singletons behind them: time, workspaces, system stats, weather, air quality, vault, audio, Spotify, the open popover |
 | `widgets/` | shared pieces: text styles, stroke icons, buttons, panels, app letters, stat tiles, the Spotify player |
-| `rail/` | the rail on `Config.leftOutput` and its Vault, Controls, Tray and Spotify popovers |
+| `rail/` | the rail on `Config.leftOutput` and its Vault, Volume, Controls, Tray and Spotify popovers |
 | `sidecar/` | the sidecar on `Config.rightOutput`: cards over a drawn landscape (`*.svg`) |
 | `Colors.qml` | the old bar's palette; the base16 Dracula scheme as constants, with the bar colors derived from it |
 | `bar/Bar.qml` | top bar: workspaces and spotify left, date and time centered, system modules right |
@@ -39,7 +39,8 @@ Quickshell (0.3.1) rail, sidecar, app launcher and notification daemon for sway.
   the rail and the sidecar until that workspace gets the focus. Workspace 10 is Spotify's: the rail
   shows it only while Spotify is open, playing or paused (from Mpris), as an icon; the sidecar always
   has its light.
-- **Popovers** – opened from the rail, or with `qs ipc call vault toggle` and `qs ipc call controls toggle`.
+- **Popovers** – opened from the rail; Vault and Controls also with `qs ipc call vault toggle` and
+  `qs ipc call controls toggle`.
   Escape, a click outside and switching workspace close them.
 - **Vault** – the password store, one tab per folder; typing searches all of them. Enter copies the
   first line of the entry, or the current `pass otp` code when that line is an `otpauth://` URI.
@@ -47,7 +48,9 @@ Quickshell (0.3.1) rail, sidecar, app launcher and notification daemon for sway.
   URI. The clipboard is cleared after 45s if it still holds the value.
   The popover shows the result and closes 2s after a copy, unless it is used again before that. It
   lets go of the keyboard while `pass` runs, so pinentry can ask for the passphrase.
-- **Controls** – volume of the default Pipewire sink, wired IPv4 address, stats, power actions.
+- **Volume** – mute button and slider for the default Pipewire sink; click, drag or scroll the slider.
+  The rail icon is crossed out while muted.
+- **Controls** – wired IPv4 address, stats, power actions.
   Lock runs `swaylock`.
 - **Spotify** – right click on its workspace icon opens the player: cover, track, previous / play /
   next, and a progress bar to click or drag. It closes when Spotify does. The sidecar has the same

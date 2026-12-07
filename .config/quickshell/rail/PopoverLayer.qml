@@ -47,6 +47,11 @@ Scope {
     }
 
     Component {
+        id: volume
+        VolumePopover {}
+    }
+
+    Component {
         id: controls
         ControlsPopover {}
     }
@@ -105,7 +110,7 @@ Scope {
                     id: loader
 
                     // rail buttons below the popover's own
-                    readonly property int buttonsBelow: ["tray", "controls", "vault"].indexOf(Popovers.current)
+                    readonly property int buttonsBelow: ["tray", "controls", "volume", "vault"].indexOf(Popovers.current)
 
                     active: layer.besideRail
                     focus: true
@@ -115,7 +120,7 @@ Scope {
                     y: Popovers.current === "spotify" ? Math.min(Popovers.spotifyY, lowestY)
                         : lowestY - Math.max(0, buttonsBelow) * (Theme.buttonSize + Theme.railButtonSpacing)
 
-                    sourceComponent: ({ vault, controls, tray, spotify })[Popovers.current] ?? null
+                    sourceComponent: ({ vault, volume, controls, tray, spotify })[Popovers.current] ?? null
                 }
             }
         }

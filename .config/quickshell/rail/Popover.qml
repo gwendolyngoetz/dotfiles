@@ -2,11 +2,13 @@ import QtQuick
 import qs
 import qs.widgets
 
-// The Vault and Controls popovers: a title on top, and the content below it, `contentSpacing` apart
+// The Vault, Volume and Controls popovers: a title on top, with an optional value at the right, and the
+// content below it, `contentSpacing` apart
 RailPanel {
     id: root
 
     required property string title
+    property string detail: ""
     property int contentSpacing: 12
 
     default property alias body: column.data
@@ -29,6 +31,12 @@ RailPanel {
                 font.pixelSize: 15
                 font.weight: Font.DemiBold
                 text: root.title
+            }
+
+            NumberText {
+                anchors.right: parent.right
+                anchors.verticalCenter: parent.verticalCenter
+                text: root.detail
             }
         }
     }
