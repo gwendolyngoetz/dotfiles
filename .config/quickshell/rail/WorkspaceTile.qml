@@ -6,16 +6,18 @@ import qs.widgets
 
 // One workspace: a preview of its tiling, or just its number when it has no windows. A workspace
 // that is on screen keeps its outlined tile even without windows, so the focus is always visible.
-// Spotify's has its icon instead of the preview, and the outline only while on screen or urgent; right click opens the player.
+// Spotify's has its icon instead of the preview, and the outline only while on screen or urgent; right click
+// opens the player if the rail has it.
 Item {
     id: root
 
     required property var workspace   // an entry of Workspaces.all
+    required property bool hasPlayer
 
     readonly property bool focused: workspace.state === "focused"
     readonly property bool urgent: workspace.state === "urgent"
     readonly property bool spotify: workspace.number === Config.spotifyWorkspace
-    readonly property bool playerOpen: spotify && Popovers.current === "spotify"
+    readonly property bool playerOpen: spotify && hasPlayer && Popovers.current === "spotify"
     readonly property bool tiled: workspace.state !== "empty" && !(spotify && workspace.state === "occupied")
     readonly property int inset: box.border.width + 3   // from the tile's edge to its panes
 
@@ -109,7 +111,7 @@ Item {
     MouseArea {
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
-        acceptedButtons: root.spotify ? Qt.LeftButton | Qt.RightButton : Qt.LeftButton
+        acceptedButtons: root.spotify && root.hasPlayer ? Qt.LeftButton | Qt.RightButton : Qt.LeftButton
 
         onClicked: mouse => {
             if (mouse.button === Qt.LeftButton) {

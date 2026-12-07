@@ -6,9 +6,12 @@ import qs
 import qs.services
 import qs.widgets
 
-// The panel down the left edge: clock, the workspaces of both monitors, and the popover buttons
+// The panel down the left edge: clock, the workspaces of both monitors, and the popover buttons.
+// Without popovers it has no buttons, and the Spotify tile only switches to its workspace.
 PanelWindow {
     id: rail
+
+    property bool hasPopovers: true
 
     anchors {
         top: true
@@ -46,6 +49,7 @@ PanelWindow {
 
         required property string title
         required property var numbers
+        required property bool hasPlayer   // right click on the Spotify tile opens it
 
         anchors.horizontalCenter: parent.horizontalCenter
         spacing: 7
@@ -64,6 +68,7 @@ PanelWindow {
 
                 anchors.horizontalCenter: parent?.horizontalCenter   // no parent while being removed
                 workspace: Workspaces.all[modelData]
+                hasPlayer: group.hasPlayer
             }
         }
     }
@@ -120,6 +125,7 @@ PanelWindow {
         anchors.topMargin: 13
         title: "Left"
         numbers: Config.leftWorkspaces
+        hasPlayer: rail.hasPopovers
     }
 
     Divider {
@@ -133,9 +139,11 @@ PanelWindow {
         anchors.topMargin: 11
         title: "Right"
         numbers: Workspaces.railRight
+        hasPlayer: rail.hasPopovers
     }
 
     Column {
+        visible: rail.hasPopovers
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
         anchors.bottomMargin: Theme.railButtonMargin

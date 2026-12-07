@@ -7,12 +7,12 @@ Quickshell (0.3.1) rail, sidecar, app launcher and notification daemon for sway.
 
 | file | role |
 | --- | --- |
-| `shell.qml` | the `Rail` and `Sidecar`, the `Launcher`, the `Notifications` daemon |
+| `shell.qml` | the `Rail`s and `Sidecar`, the `Launcher`, the `Notifications` daemon |
 | `Config.qml` | output names, workspaces per output |
 | `Theme.qml` | design tokens of the rail, popovers, sidecar, launcher and notifications |
 | `services/` | singletons behind them: time, workspaces, system stats, weather, air quality, vault, audio, Spotify, the open popover |
 | `widgets/` | shared pieces: text styles, stroke icons, buttons, panels, app icons or letters, stat tiles, the Spotify player |
-| `rail/` | the rail on `Config.leftOutput` and its Vault, Volume, Controls, Tray and Spotify popovers |
+| `rail/` | the rail on `Config.leftOutput` and its Vault, Volume, Controls, Tray and Spotify popovers; the one on `Config.rightOutput` has only the clock and workspaces |
 | `sidecar/` | the sidecar on `Config.rightOutput`: cards over a drawn landscape (`*.svg`) |
 | `launcher/` | the app launcher: search field, three cards, list |
 | `notifications/Notifications.qml` | the notification daemon: `NotificationServer`, the stack of cards, "Clear all" |
@@ -29,7 +29,7 @@ Quickshell (0.3.1) rail, sidecar, app launcher and notification daemon for sway.
   the rail and the sidecar until that workspace gets the focus. Workspace 10 is Spotify's: the rail
   shows it only while Spotify is open, playing or paused (from Mpris), as an icon; the sidecar always
   has its light.
-- **Popovers** – opened from the rail; Vault and Controls also with `qs ipc call vault toggle` and
+- **Popovers** – opened from the left monitor's rail; Vault and Controls also with `qs ipc call vault toggle` and
   `qs ipc call controls toggle`.
   Escape, a click outside and switching workspace close them.
 - **Vault** – the password store, one tab per folder; typing searches all of them. Enter copies the
@@ -43,7 +43,7 @@ Quickshell (0.3.1) rail, sidecar, app launcher and notification daemon for sway.
   and right click opens `pavucontrol -t 4`.
 - **Controls** – wired IPv4 address, stats, power actions.
   Lock runs `swaylock`.
-- **Spotify** – right click on its workspace icon opens the player: cover, track, previous / play /
+- **Spotify** – right click on its workspace icon on the left monitor's rail opens the player: cover, track, previous / play /
   next, and a progress bar to click or drag. It closes when Spotify does. The sidecar has the same
   player in a card below the system stats while a song is playing or paused.
 - **Sun and moon** – the sun crosses the arc from sunrise to sunset, the moon from sunset to sunrise

@@ -8,8 +8,8 @@ import qs.notifications
 import qs.rail
 import qs.sidecar
 
-// The rail with its popovers on the left monitor, the sidecar on the right one, the app launcher
-// and the notification daemon
+// The rail with its popovers on the left monitor, a rail without them and the sidecar on the right
+// one, the app launcher and the notification daemon
 ShellRoot {
     id: root
 
@@ -31,6 +31,17 @@ ShellRoot {
             Rail { screen: left.modelData }
 
             PopoverLayer { railScreen: left.modelData }
+        }
+    }
+
+    // not while the rail with the popovers is on that screen
+    Variants {
+        model: root.screensNamed(Config.rightOutput).filter(s => s !== root.railScreen)
+
+        delegate: Rail {
+            required property ShellScreen modelData
+            screen: modelData
+            hasPopovers: false
         }
     }
 
