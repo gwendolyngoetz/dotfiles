@@ -16,6 +16,7 @@ Image {
         "key": '<circle cx="8" cy="16" r="4"/><path d="M10.8 13.2 20 4M17 7l3 3"/>',
         "sliders": '<circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/><path d="M3 7h11M18 7h3M3 17h3M10 17h11"/>',
         "inbox": '<path d="M21 13h-5l-2 3h-4l-2-3H3"/><path d="M6 5 3 13v6h18v-6l-3-8z"/>',
+        "spotify": '<circle cx="12" cy="12" r="10"/><path d="M6.5 9q5.8-1.8 11 1M7.2 12.6q4.8-1.4 9 .9M8 16q3.8-1 7 .7"/>',
 
         // popovers
         "search": '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',

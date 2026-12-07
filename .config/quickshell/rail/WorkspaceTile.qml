@@ -6,21 +6,23 @@ import qs.widgets
 
 // One workspace: a preview of its tiling, or just its number when it has no windows. A workspace
 // that is on screen keeps its outlined tile even without windows, so the focus is always visible.
+// Spotify's has its icon instead of the preview, and the outline only while on screen.
 Item {
     id: root
 
     required property var workspace   // an entry of Workspaces.all
 
     readonly property bool focused: workspace.state === "focused"
-    readonly property bool tiled: workspace.state !== "empty"
+    readonly property bool spotify: workspace.number === Config.spotifyWorkspace
+    readonly property bool tiled: workspace.state !== "empty" && !(spotify && workspace.state === "occupied")
     readonly property int inset: box.border.width + 3   // from the tile's edge to its panes
 
     // where the windows go, as [{ x, y, width, height }]
-    readonly property var panes: workspace.layout === null ? []
+    readonly property var panes: spotify || workspace.layout === null ? []
         : place(workspace.layout, 0, 0, box.width - 2 * inset, box.height - 2 * inset)
 
     implicitWidth: 52
-    implicitHeight: tiled ? 38 : 22
+    implicitHeight: tiled || spotify ? 38 : 22
 
     function place(node, x, y, width, height) {
         if (!node.parts) return [{ x, y, width, height }];
@@ -70,8 +72,16 @@ Item {
         }
     }
 
+    StrokeIcon {
+        visible: root.spotify
+        anchors.centerIn: parent
+        name: "spotify"
+        size: 22
+        color: root.focused ? Theme.accentLight : Theme.muted
+    }
+
     BodyText {
-        visible: root.panes.length === 0
+        visible: root.panes.length === 0 && !root.spotify
         anchors.centerIn: parent
         color: root.focused ? Theme.text : Theme.label
         font.pixelSize: 11
