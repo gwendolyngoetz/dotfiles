@@ -2,7 +2,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 
-// Design tokens of the rail, its popovers, the sidecar, the launcher and the notifications. The old bar keeps using Colors and Config.
+// Design tokens of the rail, its popovers, the sidecar, the launcher and the notifications.
 Singleton {
     // text
     readonly property color text: "#ECEBF5"

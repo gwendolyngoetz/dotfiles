@@ -12,7 +12,7 @@ Singleton {
     // geometry: top-right corner
     readonly property int width: 420
     readonly property int offsetX: 16
-    readonly property int offsetY: 16 + (Config.oldBar ? Config.barHeight : 0)
+    readonly property int offsetY: 16
     readonly property int spacing: 10
     readonly property int shadowMargin: 48   // room for the shadow left of and below the cards
 

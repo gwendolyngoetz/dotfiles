@@ -5,7 +5,7 @@ import Quickshell.Io
 import qs.services
 
 // The OpenWeatherMap one-call response, fetched with curl every 15 min. A failed fetch keeps the
-// last response, which is also cached under XDG_CACHE_HOME (the same file the old bar uses) so a
+// last response, which is also cached under XDG_CACHE_HOME so a
 // restart starts from it. Needs OPENWEATHERMAP_LAT / _LON / _API_KEY in the environment.
 Singleton {
     id: root

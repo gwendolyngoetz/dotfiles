@@ -7,23 +7,13 @@ Quickshell (0.3.1) rail, sidecar, app launcher and notification daemon for sway.
 
 | file | role |
 | --- | --- |
-| `shell.qml` | the `Rail` and `Sidecar` (or the old bars), the `Launcher`, the `Notifications` daemon |
-| `Config.qml` | output names, workspaces per output, the `oldBar` switch; then the old bar's geometry, fonts, spacing |
+| `shell.qml` | the `Rail` and `Sidecar`, the `Launcher`, the `Notifications` daemon |
+| `Config.qml` | output names, workspaces per output |
 | `Theme.qml` | design tokens of the rail, popovers, sidecar, launcher and notifications |
 | `services/` | singletons behind them: time, workspaces, system stats, weather, air quality, vault, audio, Spotify, the open popover |
 | `widgets/` | shared pieces: text styles, stroke icons, buttons, panels, app icons or letters, stat tiles, the Spotify player |
 | `rail/` | the rail on `Config.leftOutput` and its Vault, Volume, Controls, Tray and Spotify popovers |
 | `sidecar/` | the sidecar on `Config.rightOutput`: cards over a drawn landscape (`*.svg`) |
-| `Colors.qml` | the old bar's palette; the base16 Dracula scheme as constants, with the bar colors derived from it |
-| `bar/Bar.qml` | top bar: workspaces and spotify left, date and time centered, system modules right |
-| `bar/Module.qml` | one bar module: padding, prefix icon, background, underline, highlight while its panel is open, click / scroll signals; hidden when `active` is false |
-| `bar/InkIcon.qml` | an icon as wide as its visible glyph, so the gaps between modules look equal |
-| `bar/OtpPanel.qml` | slide-down panel over the password store: generates, shows and copies OTP codes |
-| `bar/ShutdownPanel.qml` | slide-down panel with the session actions: logout, sleep, reboot, shutdown |
-| `bar/TrayPanel.qml` | slide-down panel listing the system tray items |
-| `bar/WeatherPanel.qml` | slide-down info panel: read-only icon / label / value detail rows |
-| `bar/SpotifyPanel.qml` | slide-down player panel: album art, track info, progress bar, prev / play-pause / next |
-| `bar/modules/*.qml` | the modules |
 | `launcher/` | the app launcher: search field, three cards, list |
 | `notifications/Notifications.qml` | the notification daemon: `NotificationServer`, the stack of cards, "Clear all" |
 | `notifications/NotificationConfig.qml` | placement, timeouts, snooze time, per-app rules |
@@ -58,60 +48,13 @@ Quickshell (0.3.1) rail, sidecar, app launcher and notification daemon for sway.
   player in a card below the system stats while a song is playing or paused.
 - **Sun and moon** – the sun crosses the arc from sunrise to sunset, the moon from sunset to sunrise
   (not its real rise and set, so its phase shows every night). The phase is calculated from the date.
+- **Tray** – left click activates an item, middle click is secondary activate, right click opens its menu
+  (left click too for menu-only items). Native menus require `//@ pragma UseQApplication` in `shell.qml`;
+  changing this startup pragma requires a full restart with `launch.sh`, not just a QML reload.
+- **Weather and air quality** – OpenWeatherMap and AirNow with `curl` every 15 min. A failed fetch keeps the
+  last reading; the weather is also cached in `$XDG_CACHE_HOME/quickshell-weather.json` for restarts.
 - **Stats** – CPU, memory and temperature every 5s, disk every minute.
 - **Fonts** – Inter, Space Grotesk and JetBrains Mono Nerd Font, all in `~/.local/share/fonts`.
-
-## Old bar
-
-Set `oldBar` to `true` in `Config.qml` for the top bar on every monitor instead. It lives in `bar/` and
-shares nothing with the rail but the weather cache file. The vault and controls IPC calls do nothing then.
-
-### Modules
-
-- **Workspaces** – `Quickshell.I3` (which speaks sway's i3-compatible IPC), this output's
-  workspaces sorted by number, click to focus. The focused one is filled, one that is visible
-  on an unfocused output is underlined. The binding-mode label comes from
-  `swaymsg -t subscribe`, resubscribed when sway restarts.
-- **Spotify** – `Quickshell.Services.Mpris`; `title - artist` cut to 30 characters. Left click
-  slides `SpotifyPanel` down from the bar: album art spanning
-  the panel height (the spotify glyph until it loads),
-  title / artist / album, elapsed / total around a read-only progress bar, and
-  prev / play-pause / next buttons, disabled when the player refuses the action. Right click jumps to workspace 10.
-- **DateModule / TimeModule** – `SystemClock` ticking on the minute boundary.
-- **Cpu / Memory / Temperature** – `FileView` on `/proc/stat`, `/proc/meminfo` and the hwmon
-  file, reloaded every 2s without forking. Temperature reads `TEMPERATURE_PATH`; when unset it
-  scans `/sys/class/hwmon/*/temp*_label` once for `Tdie` / `Package id` (falling back to `Tctl`)
-  and hides when nothing is found.
-- **Filesystem / Eth** – shell out to `df` and `ip` on their intervals. Eth uses `ETHERNET_INT`,
-  else the first `e*` interface that is up.
-- **Weather** – fetches the OpenWeatherMap one-call response with `curl` every 15 min, straight
-  into memory; a failed fetch keeps the last response, and the last good one is cached in
-  `$XDG_CACHE_HOME/quickshell-weather.json` so a restart starts from it (needs
-  `OPENWEATHERMAP_*` in the environment, otherwise the module hides). The label shows the
-  condition icon and temp; left click slides `WeatherPanel` down from the bar: city, conditions,
-  temp / high / low over the next 12h, humidity, time of the reading, sunrise, sunset.
-- **AirQuality** – PM2.5 AQI with the category initial ("42-G") from the AirNow API with `curl`
-  every 15 min (needs `AIRNOW_API_*` in the environment, otherwise the module hides).
-- **Volume** – `Quickshell.Services.Pipewire` default sink. Icon only; click toggles mute, scroll
-  changes volume by 5%, right click opens `pavucontrol -t 4`.
-- **Otp** – left click slides `OtpPanel` down from the bar: the `*.gpg` entries of
-  `PASSWORD_STORE_DIR` (else `~/.password-store`) via `find`, grouped into tabs by pass's
-  folder layout (`work/github` is `github` on the `work` tab; top-level entries go on the
-  `other` tab). Picking one runs
-  `pass otp <name>`, pipes the code into `wl-copy` and shows it beside the entry with a bar draining
-  over the 30s TOTP period; the code is regenerated when the period rolls over. 45s after a copy
-  the clipboard is cleared if it still holds the code. Right click copies the default account
-  (`tools/github`) without opening the panel and reports through `notify-send`. Needs `pass-otp` and
-  `wl-clipboard`.
-- **ShutdownMenu** – left click slides `ShutdownPanel` down from the bar: logout (`swaymsg exit`) /
-  sleep / reboot / poweroff; picking one runs its command. All but sleep need a second click on
-  the row within 3s.
-- **Tray** – left click slides `TrayPanel` down from the bar: the `Quickshell.Services.SystemTray`
-  items with icon and name; the module hides while there are none. Left click activates an item,
-  right click opens its menu below the bar, middle click is secondary activate. Menu-only items open
-  their menu on left click too. Native tray menus require `//@ pragma UseQApplication` in
-  `shell.qml`; adding or changing this startup pragma requires a full restart with `launch.sh`,
-  not just a QML reload.
 
 ## Launcher
 
@@ -152,21 +95,18 @@ Only one process can own `org.freedesktop.Notifications`, so dunst must not be s
 
 - Detected values (`ETHERNET_INT`, `TEMPERATURE_PATH`) live in the file that uses them:
   the environment variable wins, otherwise a one-shot `Process` detects it, otherwise the
-  module hides / falls back.
-
+  value shows as missing.
 - Files with delegates set `pragma ComponentBehavior: Bound` and give `modelData` its real type
   (`ShellScreen`, `I3Workspace`, `SystemTrayItem`, `DesktopEntry`).
 - JS-array models go through `ScriptModel`, so delegates are diffed rather than rebuilt.
-- Icons are Font Awesome 5 Free / Brands glyphs written as `\uXXXX` escapes; `Module` puts
-  the gap between a prefix and the text.
+- Icons are inline SVG shapes in `widgets/StrokeIcon.qml`.
 - Components size themselves with `implicitWidth` / `implicitHeight`; parents may override.
 
 ## Things to check on first run
 
 - Quickshell logs: `qs log` (or run `qs` in a terminal).
-- Old bar fonts: `Config.fontFamily` is `Noto Sans`; icons need Font Awesome 5 Free and Brands.
 - Weather needs `OPENWEATHERMAP_*` and AirQuality `AIRNOW_API_*` in the environment (both
   come from `~/.private-env` via `.profile`).
-- Otp needs `pass-otp` and `wl-clipboard`; its `notify-send` calls land in the notification daemon here.
+- The vault needs `pass-otp` and `wl-clipboard`; its `notify-send` calls land in the notification daemon here.
 - Notifications: stop dunst first (`start-dunst.sh` in the sway config), or the server cannot
   claim the D-Bus name; `qs log` shows the failure.
