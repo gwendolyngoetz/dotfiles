@@ -6,7 +6,7 @@ import qs.widgets
 
 // One workspace: a preview of its tiling, or just its number when it has no windows. A workspace
 // that is on screen keeps its outlined tile even without windows, so the focus is always visible.
-// Spotify's has its icon instead of the preview, and the outline only while on screen.
+// Spotify's has its icon instead of the preview, and the outline only while on screen; right click opens the player.
 Item {
     id: root
 
@@ -14,6 +14,7 @@ Item {
 
     readonly property bool focused: workspace.state === "focused"
     readonly property bool spotify: workspace.number === Config.spotifyWorkspace
+    readonly property bool playerOpen: spotify && Popovers.current === "spotify"
     readonly property bool tiled: workspace.state !== "empty" && !(spotify && workspace.state === "occupied")
     readonly property int inset: box.border.width + 3   // from the tile's edge to its panes
 
@@ -45,11 +46,18 @@ Item {
     }
 
     Rectangle {
+        visible: root.playerOpen
+        anchors.fill: parent
+        radius: box.radius
+        color: Theme.accentDim
+    }
+
+    Rectangle {
         id: box
         visible: root.tiled
         anchors.fill: parent
         radius: 7
-        color: root.focused ? Theme.tileFocused : Theme.tile
+        color: root.playerOpen ? "transparent" : root.focused ? Theme.tileFocused : Theme.tile
         border.width: root.focused ? 2 : 1
         border.color: root.workspace.state === "occupied" ? Theme.tileBorder : Theme.accent
 
@@ -77,7 +85,7 @@ Item {
         anchors.centerIn: parent
         name: "spotify"
         size: 22
-        color: root.focused ? Theme.accentLight : Theme.muted
+        color: root.focused || root.playerOpen ? Theme.accentLight : Theme.muted
     }
 
     BodyText {
@@ -92,6 +100,16 @@ Item {
     MouseArea {
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
-        onClicked: Workspaces.focus(root.workspace.number)
+        acceptedButtons: root.spotify ? Qt.LeftButton | Qt.RightButton : Qt.LeftButton
+
+        onClicked: mouse => {
+            if (mouse.button === Qt.LeftButton) {
+                Workspaces.focus(root.workspace.number);
+                return;
+            }
+
+            Popovers.spotifyY = root.mapToItem(null, 0, 0).y;
+            Popovers.toggle("spotify");
+        }
     }
 }

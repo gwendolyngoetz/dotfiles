@@ -6,7 +6,8 @@ import Quickshell
 Singleton {
     id: root
 
-    property string current: ""   // vault | controls | tray, or "" for none
+    property string current: ""   // vault | controls | tray | spotify, or "" for none
+    property real spotifyY: 0   // top of the Spotify tile, which moves with the tiles above it
 
     function toggle(name) {
         root.current = root.current === name ? "" : name;

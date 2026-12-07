@@ -28,6 +28,11 @@ Image {
         "reboot": '<path d="M20 12a8 8 0 1 1-2.3-5.7L20 8.5"/><path d="M20 3.5v5h-5"/>',
         "power": '<path d="M12 3v9M18 6.5a8.5 8.5 0 1 1-12 0"/>',
 
+        "previous": '<path d="M19 5v14L9 12zM5 5v14"/>',
+        "play": '<path d="M7 4v16l13-8z"/>',
+        "pause": '<path d="M8 5v14M16 5v14"/>',
+        "next": '<path d="M5 5v14l10-7zM19 5v14"/>',
+
         // weather
         "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>',
         "cloud": '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"/>',

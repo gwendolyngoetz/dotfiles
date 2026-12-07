@@ -10,9 +10,9 @@ Quickshell (0.3.1) rail, sidecar, app launcher and notification daemon for sway.
 | `shell.qml` | the `Rail` and `Sidecar` (or the old bars), the `Launcher`, the `Notifications` daemon |
 | `Config.qml` | output names, workspaces per output, the `oldBar` switch; then the old bar's geometry, fonts, spacing |
 | `Theme.qml` | design tokens of the rail, popovers, sidecar and launcher |
-| `services/` | singletons behind them: time, workspaces, system stats, weather, air quality, vault, the open popover |
+| `services/` | singletons behind them: time, workspaces, system stats, weather, air quality, vault, Spotify, the open popover |
 | `widgets/` | shared pieces: text styles, stroke icons, buttons, panels, stat tiles |
-| `rail/` | the rail on `Config.leftOutput` and its Vault, Controls and Tray popovers |
+| `rail/` | the rail on `Config.leftOutput` and its Vault, Controls, Tray and Spotify popovers |
 | `sidecar/` | the sidecar on `Config.rightOutput`: cards over a drawn landscape (`*.svg`) |
 | `Colors.qml` | the old bar's palette; the base16 Dracula scheme as constants, with the bar colors derived from it |
 | `bar/Bar.qml` | top bar: workspaces and spotify left, date and time centered, system modules right |
@@ -46,6 +46,8 @@ Quickshell (0.3.1) rail, sidecar, app launcher and notification daemon for sway.
   lets go of the keyboard while `pass` runs, so pinentry can ask for the passphrase.
 - **Controls** – volume of the default Pipewire sink, wired IPv4 address, stats, power actions.
   Lock runs `swaylock`.
+- **Spotify** – right click on its workspace icon opens the player: cover, track, previous / play /
+  next, and a progress bar to click or drag. It closes when Spotify does.
 - **Sun and moon** – the sun crosses the arc from sunrise to sunset, the moon from sunset to sunrise
   (not its real rise and set, so its phase shows every night). The phase is calculated from the date.
 - **Stats** – CPU, memory and temperature every 5s, disk every minute.

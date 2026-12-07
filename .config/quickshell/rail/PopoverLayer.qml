@@ -56,6 +56,11 @@ Scope {
         TrayPopover {}
     }
 
+    Component {
+        id: spotify
+        SpotifyPopover {}
+    }
+
     Variants {
         model: Popovers.current === "" ? [] : Quickshell.screens
 
@@ -104,10 +109,13 @@ Scope {
 
                     active: layer.besideRail
                     focus: true
-                    anchors.bottom: parent.bottom
-                    anchors.bottomMargin: Theme.railButtonMargin   // level with the bottom of its button
-                        + Math.max(0, buttonsBelow) * (Theme.buttonSize + Theme.railButtonSpacing)
-                    sourceComponent: ({ vault, controls, tray })[Popovers.current] ?? null
+
+                    // level with the bottom of its button, or the top of the Spotify tile
+                    readonly property real lowestY: parent.height - height - Theme.railButtonMargin
+                    y: Popovers.current === "spotify" ? Math.min(Popovers.spotifyY, lowestY)
+                        : lowestY - Math.max(0, buttonsBelow) * (Theme.buttonSize + Theme.railButtonSpacing)
+
+                    sourceComponent: ({ vault, controls, tray, spotify })[Popovers.current] ?? null
                 }
             }
         }
