@@ -57,12 +57,12 @@ PanelWindow {
         }
 
         Repeater {
-            model: group.numbers
+            model: ScriptModel { values: group.numbers }
 
             delegate: WorkspaceTile {
                 required property int modelData
 
-                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.horizontalCenter: parent?.horizontalCenter   // no parent while being removed
                 workspace: Workspaces.all[modelData]
             }
         }
@@ -132,7 +132,7 @@ PanelWindow {
         anchors.top: groupDivider.bottom
         anchors.topMargin: 11
         title: "Right"
-        numbers: Config.rightWorkspaces
+        numbers: Workspaces.railRight
     }
 
     Column {

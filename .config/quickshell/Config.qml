@@ -15,7 +15,8 @@ Singleton {
 
     // which workspaces sway puts on which output (`workspace N output <name>` in its config)
     readonly property var leftWorkspaces: [1, 2, 3, 4, 5]
-    readonly property var rightWorkspaces: [6, 7, 8, 9]
+    readonly property var rightWorkspaces: [6, 7, 8, 9, 10]
+    readonly property int spotifyWorkspace: 10   // on the rail only while Spotify is open
 
     // old bar
     readonly property int barHeight: 30

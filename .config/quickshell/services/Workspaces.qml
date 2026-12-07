@@ -3,6 +3,7 @@ import QtQuick
 import Quickshell
 import Quickshell.I3
 import Quickshell.Io
+import Quickshell.Services.Mpris
 import qs
 
 // The workspaces of both monitors and how their windows are tiled. Focus and visibility come from
@@ -12,6 +13,13 @@ Singleton {
 
     // workspace number -> its tiling (see `simplify`); workspaces without windows are absent
     property var layouts: ({})
+
+    // playing or paused; the player is gone once Spotify is closed
+    readonly property bool spotifyOpen: Mpris.players.values.some(p =>
+        p.dbusName === "org.mpris.MediaPlayer2.spotify" || p.identity === "Spotify")
+
+    // the right monitor's workspaces as the rail lists them
+    readonly property var railRight: Config.rightWorkspaces.filter(n => n !== Config.spotifyWorkspace || spotifyOpen)
 
     // workspace number -> { number, state, layout }; state is focused | visible | occupied | empty,
     // where visible means shown on the monitor that does not have the focus
@@ -37,9 +45,10 @@ Singleton {
 
     // `workspace number` goes to the workspace with that number whatever its name, and creates it
     // under the given name otherwise. The sway config names them "4:4", so a bare 4 would create a
-    // second workspace 4 that $mod+4 does not reach.
+    // second workspace 4 that $mod+4 does not reach. Spotify's is named after its glyph instead.
     function focus(number) {
-        I3.dispatch(`workspace number "${number}:${number}"`);
+        const label = number === Config.spotifyWorkspace ? "\uf1bc" : number;
+        I3.dispatch(`workspace number "${number}:${label}"`);
     }
 
     // a sway container as { vertical, parts: [{ share, node }] }, a window as {}, nothing as null
