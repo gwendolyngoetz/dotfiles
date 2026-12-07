@@ -105,7 +105,7 @@ Scope {
 
                     active: layer.besideRail
                     focus: true
-                    x: 10
+                    x: 10 - Theme.windowGap   // 10px from the rail; the layer starts after the gap
                     anchors.bottom: parent.bottom
                     anchors.bottomMargin: buttonBottom
                         - (Popovers.current === "tray" ? (height - Theme.buttonSize) / 2 : 0)

@@ -18,7 +18,7 @@ PanelWindow {
     }
 
     implicitWidth: Theme.sidecarWidth
-    exclusiveZone: Theme.sidecarWidth
+    exclusiveZone: Theme.sidecarWidth + Theme.windowGap
     color: "#0C0D15"
     WlrLayershell.namespace: "quickshell:sidecar"
 

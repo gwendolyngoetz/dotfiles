@@ -17,7 +17,7 @@ PanelWindow {
     }
 
     implicitWidth: Theme.railWidth
-    exclusiveZone: Theme.railWidth
+    exclusiveZone: Theme.railWidth + Theme.windowGap
     color: Theme.rail
     WlrLayershell.namespace: "quickshell:rail"
 
