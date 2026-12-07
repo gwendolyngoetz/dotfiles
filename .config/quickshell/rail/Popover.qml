@@ -13,6 +13,7 @@ Panel {
 
     default property alias content: column.data
 
+    color: Theme.popover
     implicitHeight: column.height + 2 * (Theme.panelPadding + border.width)
 
     // clicks on the panel must not reach the layer behind it, which closes the popover

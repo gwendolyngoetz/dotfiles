@@ -14,6 +14,7 @@ Panel {
 
     implicitWidth: row.width + 13 + 5
     implicitHeight: 52
+    color: Theme.popover
 
     // clicks on the strip must not reach the layer behind it, which closes the popover
     MouseArea {
