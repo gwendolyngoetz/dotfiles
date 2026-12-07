@@ -43,9 +43,12 @@ Singleton {
     // `workspace number` goes to the workspace with that number whatever its name, and creates it
     // under the given name otherwise. The sway config names them "4:4", so a bare 4 would create a
     // second workspace 4 that $mod+4 does not reach. Spotify's is named after its glyph instead.
+    //
+    // Sway moves the pointer along to another monitor. That is wanted for the keybindings but not for
+    // a click, so it is off for this one switch; "output" is sway's default, which its config keeps.
     function focus(number) {
         const label = number === Config.spotifyWorkspace ? "\uf1bc" : number;
-        I3.dispatch(`workspace number "${number}:${label}"`);
+        I3.dispatch(`mouse_warping none; workspace number "${number}:${label}"; mouse_warping output`);
     }
 
     // a sway container as { vertical, parts: [{ share, node }] }, a window as {}, nothing as null
