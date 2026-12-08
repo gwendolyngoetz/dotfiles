@@ -42,6 +42,11 @@ Singleton {
     // launcher: backgrounds of the app letters
     readonly property list<color> appTiles: ["#4A3A82", "#5A4799", "#7A3F5C", "#3A5C7A", "#8A4A3A"]
 
+    // notifications: the bright border sets them apart from dark windows, where a shadow is invisible
+    readonly property color toast: "#161520"
+    readonly property color toastBorder: "#6F5DB8"
+    readonly property color toastRaised: "#3A3360"   // badge and hovered buttons
+
     // critical notifications
     readonly property color alert: "#FF6B81"
     readonly property color alertSurface: "#271720"

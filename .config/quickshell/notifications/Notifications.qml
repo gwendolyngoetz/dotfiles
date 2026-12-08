@@ -95,9 +95,11 @@ PanelWindow {
         anchors.right: stack.right
         anchors.top: stack.bottom
         anchors.topMargin: NotificationConfig.spacing
-        background: Theme.rail
+        background: Theme.toast
+        hoverBackground: Theme.toastRaised
         border.width: 1
-        border.color: Theme.railBorder
+        border.color: Theme.toastBorder
+        textColor: Theme.text
         text: "Clear all"
         onClicked: root.closeAll()
     }

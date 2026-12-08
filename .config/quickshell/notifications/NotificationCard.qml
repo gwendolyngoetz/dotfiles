@@ -1,13 +1,14 @@
 import QtQuick
 import QtQuick.Effects
+import QtQuick.Shapes
 import Quickshell.Services.Notifications
 import Quickshell.Widgets
 import qs
 import qs.notifications
 import qs.widgets
 
-// One notification: the app's letters, its name, the title and the body. The line along the bottom is
-// the `value` hint when there is one, else the time left. Critical ones are red and have buttons.
+// One notification: the app's letters, its name, the title and the body. The ring around the close
+// button is the time left, the line along the bottom the `value` hint. Critical ones are red and have buttons.
 // Left click dismisses, middle click opens, right click dismisses everything.
 Item {
     id: root
@@ -29,7 +30,8 @@ Item {
 
     // the `value` hint in percent, or -1
     readonly property int progress: notification?.hints?.value ?? -1
-    readonly property real line: progress >= 0 ? Math.min(100, progress) / 100 : entry?.timeLeft ?? 0
+
+    readonly property color borderColor: critical ? Theme.alert : Theme.toastBorder
 
     function open() {
         const n = root.notification;
@@ -54,21 +56,21 @@ Item {
         id: surface
         anchors.fill: parent
         radius: Theme.panelRadius
-        color: root.critical ? Theme.alertSurface : Theme.rail
+        color: root.critical ? Theme.alertSurface : Theme.toast
         border.width: 1
-        border.color: root.critical ? Theme.alert : Theme.railBorder
+        border.color: root.borderColor
 
         Rectangle {
-            visible: root.progress >= 0 || (root.entry?.timeout ?? 0) > 0
+            visible: root.progress >= 0
             anchors.bottom: parent.bottom
             width: parent.width
             height: 2
-            color: Theme.railBorder
+            color: root.critical ? Theme.danger : Theme.railBorder
 
             Rectangle {
-                width: parent.width * root.line
+                width: parent.width * Math.min(100, root.progress) / 100
                 height: parent.height
-                color: root.critical ? Theme.alert : Theme.accentText
+                color: root.critical ? Theme.dangerText : Theme.accentLight   // brighter than the border below it
             }
         }
     }
@@ -116,11 +118,9 @@ Item {
                 anchors.left: parent.left
                 anchors.right: badges.left
                 anchors.rightMargin: 12
-                color: root.critical ? Theme.dangerText : Theme.label
+                color: root.critical ? Theme.dangerText : Theme.muted
                 lineHeight: 14
                 lineHeightMode: Text.FixedHeight
-                wrapMode: Text.Wrap
-                maximumLineCount: 2
                 elide: Text.ElideRight
                 text: root.appName
             }
@@ -156,7 +156,7 @@ Item {
                     width: more.implicitWidth + 18
                     height: 20
                     radius: height / 2
-                    color: Theme.inset
+                    color: Theme.toastRaised
 
                     BodyText {
                         id: more
@@ -168,7 +168,7 @@ Item {
 
                 BodyText {
                     anchors.verticalCenter: parent.verticalCenter
-                    color: Theme.label
+                    color: Theme.muted
                     font.pixelSize: 12
                     text: root.entry?.age ?? ""
                 }
@@ -191,7 +191,7 @@ Item {
         BodyText {
             visible: text !== ""
             width: parent.width
-            color: Qt.lighter(Theme.muted, 1.15)
+            color: Theme.text
             linkColor: Theme.accentLight
             lineHeight: 18
             lineHeightMode: Text.FixedHeight
@@ -232,16 +232,56 @@ Item {
 
     IconButton {
         anchors.right: parent.right
-        anchors.rightMargin: 13
-        y: 13
+        anchors.rightMargin: 9   // the icon ends where the text does
+        y: column.y + (header.height - height) / 2   // centered on the app name and age
         width: 32
         height: 32
-        radius: 8
+        radius: width / 2
         icon: "close"
         iconSize: 16
         iconColor: Theme.muted
         background: "transparent"
-        hoverBackground: root.critical ? Theme.danger : Theme.selected
+        hoverBackground: root.critical ? Theme.danger : Theme.toastRaised
         onClicked: root.notification.dismiss()
+
+        // the time left, running out counterclockwise
+        Shape {
+            visible: (root.entry?.timeout ?? 0) > 0
+            anchors.centerIn: parent
+            width: 26
+            height: 26
+            preferredRendererType: Shape.CurveRenderer
+
+            ShapePath {
+                fillColor: "transparent"
+                strokeColor: root.critical ? Theme.danger : Theme.track
+                strokeWidth: 2
+
+                PathAngleArc {
+                    centerX: 13
+                    centerY: 13
+                    radiusX: 12
+                    radiusY: 12
+                    startAngle: 0
+                    sweepAngle: 360
+                }
+            }
+
+            ShapePath {
+                fillColor: "transparent"
+                strokeColor: root.borderColor
+                strokeWidth: 2
+                capStyle: ShapePath.FlatCap
+
+                PathAngleArc {
+                    centerX: 13
+                    centerY: 13
+                    radiusX: 12
+                    radiusY: 12
+                    startAngle: -90
+                    sweepAngle: 360 * (root.entry?.timeLeft ?? 0)
+                }
+            }
+        }
     }
 }

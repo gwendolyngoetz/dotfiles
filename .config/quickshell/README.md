@@ -18,7 +18,7 @@ Quickshell (0.3.1) rail, sidecar, app launcher and notification daemon for sway.
 | `notifications/Notifications.qml` | the notification daemon: `NotificationServer`, the stack of cards, "Clear all" |
 | `notifications/NotificationConfig.qml` | placement, timeouts, snooze time, per-app rules |
 | `notifications/NotificationEntry.qml` | state of one notification: age, time left, snooze |
-| `notifications/NotificationCard.qml` | one card: app letters, text, buttons, line along the bottom, clicks |
+| `notifications/NotificationCard.qml` | one card: app letters, text, buttons, countdown ring, progress line, clicks |
 
 ## Rail and sidecar
 
@@ -81,9 +81,10 @@ Only one process can own `org.freedesktop.Notifications`, so dunst must not be s
   top-right corner. Critical ones are on top, then the newest.
 - **Grouping** – notifications of one app and urgency share a card, which shows the newest and
   "+N earlier". Closing it brings up the one before. Critical ones always get their own card.
-- **Timeouts** – low / normal expire after 10s, critical never, a client's own timeout wins. The line along
-  the bottom is the time left, or the `value` hint when there is one. Time only runs while a
-  notification is on screen, not while it waits behind a newer one.
+- **Timeouts** – low / normal expire after 10s, critical never, a client's own timeout wins. The ring
+  around the × is the time left; without a timeout there is none. Time only runs while a notification
+  is on screen, not while it waits behind a newer one.
+- **Progress** – the `value` hint, in percent, is a line along the bottom.
 - **Clicks** – left click or × dismisses, middle click fires the `default` action (or the only one) and
   dismisses, right click or "Clear all" dismisses all but the snoozed ones.
 - **Critical** – "Open" fires the same action as a middle click and is missing when there is none.
