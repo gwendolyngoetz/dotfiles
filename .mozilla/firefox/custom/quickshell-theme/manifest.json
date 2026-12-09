@@ -1,0 +1,60 @@
+{
+  "manifest_version": 2,
+  "name": "Quickshell",
+  "version": "1.0",
+  "description": "The colors of the quickshell rail, popovers and launcher (.config/quickshell/Theme.qml).",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "quickshell-theme@gwendolyngoetz"
+    }
+  },
+  "theme": {
+    "colors": {
+      "frame": "#0B0B11",
+      "frame_inactive": "#0B0B11",
+      "tab_background_text": "#A9A7BF",
+      "tab_selected": "#23232F",
+      "tab_text": "#ECEBF5",
+      "tab_loading": "#8F7FD0",
+      "tab_background_separator": "#24242F",
+
+      "toolbar": "#121219",
+      "toolbar_text": "#ECEBF5",
+      "icons": "#A9A7BF",
+      "icons_attention": "#B8ACEF",
+      "toolbar_top_separator": "#22222F",
+      "toolbar_bottom_separator": "#22222F",
+      "toolbar_vertical_separator": "#24242F",
+      "button_background_hover": "#23232F",
+      "button_background_active": "#221E36",
+
+      "toolbar_field": "#0B0B11",
+      "toolbar_field_text": "#ECEBF5",
+      "toolbar_field_border": "#2A2A3A",
+      "toolbar_field_focus": "#0B0B11",
+      "toolbar_field_text_focus": "#ECEBF5",
+      "toolbar_field_border_focus": "#5A4799",
+      "toolbar_field_highlight": "#5A4799",
+      "toolbar_field_highlight_text": "#ECEBF5",
+
+      "popup": "#14141C",
+      "popup_text": "#ECEBF5",
+      "popup_border": "#2A2A3A",
+      "popup_highlight": "#5A4799",
+      "popup_highlight_text": "#ECEBF5",
+
+      "sidebar": "#121219",
+      "sidebar_text": "#ECEBF5",
+      "sidebar_border": "#22222F",
+      "sidebar_highlight": "#5A4799",
+      "sidebar_highlight_text": "#ECEBF5",
+
+      "ntp_background": "#121219",
+      "ntp_text": "#ECEBF5"
+    },
+    "properties": {
+      "color_scheme": "dark",
+      "content_color_scheme": "dark"
+    }
+  }
+}

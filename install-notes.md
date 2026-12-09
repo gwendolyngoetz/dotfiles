@@ -740,3 +740,17 @@ sudo apt install cups
 ```
 git clone https://github.com/magicmonty/bash-git-prompt.git ~/src/github/system-repos/bash-git-prompt --depth=1
 ```
+
+## Firefox theme
+
+The colors live in a theme extension, `~/.mozilla/firefox/custom/quickshell-theme`. Release Firefox only installs signed extensions, so sign it once as unlisted with AMO API keys from https://addons.mozilla.org/developers/addon/api/key/ (bump `version` in the manifest before each re-sign):
+```
+cd ~/.mozilla/firefox/custom/quickshell-theme
+npx web-ext sign --channel=unlisted --api-key=... --api-secret=...
+```
+Then open the `.xpi` from `web-ext-artifacts/` in Firefox. To try it unsigned, load `manifest.json` from `about:debugging` → This Firefox → Load Temporary Add-on (gone on restart).
+
+Radii, the font, outlines and the hidden buttons and menu items stay in `chrome/userChrome.css`. Link it into the profile and turn on `toolkit.legacyUserProfileCustomizations.stylesheets` in `about:config`:
+```
+ln -s ~/.mozilla/firefox/custom/chrome ~/.config/mozilla/firefox/<profile>/chrome
+```
