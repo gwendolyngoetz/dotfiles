@@ -1,11 +1,126 @@
+/*
+ * Colors, radii and fonts of the quickshell rail, popovers and launcher
+ * (.config/quickshell/Theme.qml). Keep the two in step.
+ */
 :root {
-  --tab-border-radius: 4px !important;
+  /* quickshell tokens */
+  --qs-text: #ECEBF5;
+  --qs-muted: #A9A7BF;
+  --qs-accent: #5A4799;
+  --qs-accent-text: #8F7FD0;
+  --qs-accent-light: #B8ACEF;
+  --qs-accent-dim: #221E36;
+  --qs-rail: #121219;
+  --qs-rail-border: #22222F;
+  --qs-divider: #24242F;
+  --qs-panel: #14141C;
+  --qs-panel-border: #2A2A3A;
+  --qs-inset: #1B1B25;
+  --qs-well: #0B0B11;
+  --qs-selected: #23232F;
+  --qs-urgent: #EA51B2;
+  --qs-panel-radius: 14px;
+  --qs-inset-radius: 10px;
+
+  font-family: "Inter", sans-serif !important;
+
+  /* window frame and tab strip: the well, like the launcher's tab strip */
+  --lwt-accent-color: var(--qs-well) !important;
+  --lwt-accent-color-inactive: var(--qs-well) !important;
+  --lwt-text-color: var(--qs-muted) !important;
+  --tab-selected-bgcolor: var(--qs-selected) !important;
+  --tab-selected-textcolor: var(--qs-text) !important;
+  --tab-hover-background-color: var(--qs-inset) !important;
+  --tab-loading-fill: var(--qs-accent-text) !important;
+  --tab-attention-icon-color: var(--qs-urgent) !important;
+
+  /* toolbars: the rail */
+  --toolbar-bgcolor: var(--qs-rail) !important;
+  --toolbar-color: var(--qs-text) !important;
+  --toolbarbutton-icon-fill: var(--qs-muted) !important;
+  --toolbarbutton-icon-fill-attention: var(--qs-accent-light) !important;
+  --toolbarbutton-hover-background: var(--qs-selected) !important;
+  --toolbarbutton-active-background: var(--qs-accent-dim) !important;
+  --toolbarbutton-border-radius: var(--qs-inset-radius) !important;
+  --button-hover-bgcolor: var(--qs-selected) !important;
+  --button-active-bgcolor: var(--qs-accent-dim) !important;
+  --chrome-content-separator-color: var(--qs-rail-border) !important;
+  --toolbarseparator-color: var(--qs-divider) !important;
+  --focus-outline-color: var(--qs-accent-text) !important;
+
+  /* address bar: the launcher's search field */
+  --toolbar-field-background-color: var(--qs-well) !important;
+  --toolbar-field-color: var(--qs-text) !important;
+  --toolbar-field-border-color: var(--qs-panel-border) !important;
+  --toolbar-field-focus-background-color: var(--qs-well) !important;
+  --toolbar-field-focus-color: var(--qs-text) !important;
+  --toolbar-field-focus-border-color: var(--qs-accent) !important;
+  --urlbar-box-bgcolor: var(--qs-inset) !important;
+  --urlbar-box-hover-bgcolor: var(--qs-selected) !important;
+  --urlbar-box-active-bgcolor: var(--qs-accent-dim) !important;
+  --urlbar-box-text-color: var(--qs-muted) !important;
+  --urlbarView-highlight-background: var(--qs-accent) !important;
+  --urlbarView-highlight-color: var(--qs-text) !important;
+  --urlbarView-hover-background: var(--qs-selected) !important;
+  --urlbarView-separator-color: var(--qs-divider) !important;
+  --urlbarView-action-color: var(--qs-accent-text) !important;
+  --link-color: var(--qs-accent-light) !important;
+
+  /* popups and menus: the rail popovers */
+  --arrowpanel-background: var(--qs-panel) !important;
+  --arrowpanel-color: var(--qs-text) !important;
+  --arrowpanel-border-color: var(--qs-panel-border) !important;
+  --arrowpanel-border-radius: var(--qs-panel-radius) !important;
+  --arrowpanel-dimmed: var(--qs-inset) !important;
+  --arrowpanel-dimmed-further: var(--qs-selected) !important;
+  --panel-separator-color: var(--qs-divider) !important;
+  --menu-background-color: var(--qs-panel) !important;
+  --menu-color: var(--qs-text) !important;
+  --menu-border-color: var(--qs-panel-border) !important;
+  --menu-disabled-color: var(--qs-muted) !important;
+  --menuitem-hover-background-color: var(--qs-selected) !important;
+  --menuitem-disabled-hover-background-color: transparent !important;
+
+  /* sidebar */
+  --sidebar-background-color: var(--qs-rail) !important;
+  --sidebar-text-color: var(--qs-text) !important;
+  --sidebar-border-color: var(--qs-rail-border) !important;
+
+  /* radii: insets and tabs at 10px, panels at 14px */
+  --tab-border-radius: var(--qs-inset-radius) !important;
   --border-radius-xsmall: 4px !important;
-  --border-radius-small: 4px !important;
-  --border-radius-medium: 4px !important;
-  --border-radius-large: 4px !important;
-  --border-radius-xlarge: 4px !important;
-  --border-radius-circle: 4px !important;
+  --border-radius-small: 6px !important;
+  --border-radius-medium: var(--qs-inset-radius) !important;
+  --border-radius-large: var(--qs-panel-radius) !important;
+  --border-radius-xlarge: var(--qs-panel-radius) !important;
+  --border-radius-circle: var(--qs-inset-radius) !important;
+}
+
+/* the selected tab gets the accent outline of the focused workspace tile */
+.tab-background:is([selected], [multiselected]) {
+  outline: 1px solid var(--qs-accent) !important;
+  outline-offset: -1px !important;
+  box-shadow: none !important;
+}
+
+#urlbar[focused] > #urlbar-background {
+  outline: 1px solid var(--qs-accent) !important;
+  outline-offset: -1px !important;
+}
+
+menupopup,
+panel {
+  --panel-border-radius: var(--qs-panel-radius) !important;
+}
+
+menupopup menuitem,
+menupopup menu {
+  border-radius: 6px !important;
+}
+
+::selection {
+  background-color: var(--qs-accent) !important;
+  color: var(--qs-text) !important;
 }
 
 #star-button-box {
