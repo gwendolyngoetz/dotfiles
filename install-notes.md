@@ -754,3 +754,7 @@ Radii, the font, outlines and the hidden buttons and menu items stay in `chrome/
 ```
 ln -s ~/.mozilla/firefox/custom/chrome ~/.config/mozilla/firefox/<profile>/chrome
 ```
+
+## T3 Code theme
+
+`~/.t3/userdata/themes/quickshell.json` matches the quickshell theme. Pick Quickshell in T3 Code's appearance settings.
