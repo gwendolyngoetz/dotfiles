@@ -1,8 +1,5 @@
 -- Insert: disable arrows --
-vim.keymap.set("i", "<Up>", "<Nop>")
-vim.keymap.set("i", "<Down>", "<Nop>")
-vim.keymap.set("i", "<Left>", "<Nop>")
-vim.keymap.set("i", "<Right>", "<Nop>")
+vim.keymap.set("i", { "<Up>", "<Down>", "<Left>", "<Right>" }, "<Nop>")
 
 -- Better window navigation
 vim.keymap.set("n", "<Left>", "<C-w>h")
