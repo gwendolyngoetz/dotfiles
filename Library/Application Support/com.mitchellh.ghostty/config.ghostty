@@ -1,0 +1,7 @@
+# Ghostty loads this after ~/.config/ghostty/config.ghostty on macOS.
+font-size = 16
+background = #14151c
+
+# Send Option combinations as Alt and Ctrl+Space as NUL.
+macos-option-as-alt = true
+keybind = ctrl+space=text:\x00

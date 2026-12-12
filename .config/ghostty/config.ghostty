@@ -1,0 +1,45 @@
+term = xterm-256color
+font-family = Cousine Nerd Font
+font-size = 14
+
+window-padding-x = 4
+window-padding-y = 2
+background-opacity = 1
+
+# Keep the block cursor at the shell prompt.
+shell-integration-features = no-cursor
+cursor-style = block
+cursor-style-blink = false
+cursor-color = cell-foreground
+cursor-text = cell-background
+
+# Selecting text leaves the system clipboard intact.
+copy-on-select = primary
+middle-click-action = clipboard-paste
+
+# Dracula with Alacritty's black background.
+background = #000000
+foreground = #f8f8f2
+selection-background = #44475a
+selection-foreground = cell-foreground
+search-background = #50fa7b
+search-foreground = #44475a
+search-selected-background = #ffb86c
+search-selected-foreground = #44475a
+
+palette = 0=#21222c
+palette = 1=#ff5555
+palette = 2=#50fa7b
+palette = 3=#f1fa8c
+palette = 4=#bd93f9
+palette = 5=#ff79c6
+palette = 6=#8be9fd
+palette = 7=#f8f8f2
+palette = 8=#6272a4
+palette = 9=#ff6e6e
+palette = 10=#69ff94
+palette = 11=#ffffa5
+palette = 12=#d6acff
+palette = 13=#ff92df
+palette = 14=#a4ffff
+palette = 15=#ffffff
