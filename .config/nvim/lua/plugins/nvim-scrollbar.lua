@@ -23,7 +23,7 @@ local config = function()
         exclude = {
             filetypes = {
                 "prompt",
-                "neo-tree",
+                "directory",
                 "mason",
             },
         },

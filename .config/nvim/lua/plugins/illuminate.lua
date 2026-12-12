@@ -8,7 +8,7 @@ return {
             filetypes_denylist = {
                 "harpoon",
                 "mason",
-                "neo-tree",
+                "directory",
                 "toggleterm",
                 "Trouble",
             },

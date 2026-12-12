@@ -46,7 +46,7 @@ local config = function()
     end
 
     local filetype_exclusions = {
-        "neo-tree",
+        "directory",
     }
 
     local filetype = {

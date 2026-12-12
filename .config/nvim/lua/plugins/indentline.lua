@@ -10,7 +10,7 @@ return {
             exclude = {
                 filetypes = {
                     "help",
-                    "neo-tree",
+                    "directory",
                 },
                 buftypes = {
                     "terminal",

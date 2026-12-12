@@ -13,6 +13,19 @@ vim.filetype.add({
     },
 })
 
+-- Filter native directory listings on open and refresh, keeping other dotfiles.
+autocmd("User", {
+    pattern = "DirReadPost",
+    callback = function(ev)
+        local hidden = { [".git"] = true, [".DS_Store"] = true, ["thumbs.db"] = true, node_modules = true }
+        local entries = vim.api.nvim_buf_get_lines(ev.buf, 0, -1, false)
+        local visible = vim.tbl_filter(function(entry)
+            return not hidden[entry:gsub("/$", "")]
+        end, entries)
+        vim.api.nvim_buf_set_lines(ev.buf, 0, -1, false, visible)
+    end,
+})
+
 -- Use 'q' to close helper windows
 autocmd("FileType", {
     pattern = { "qf", "help", "man", "checkhealth" },
