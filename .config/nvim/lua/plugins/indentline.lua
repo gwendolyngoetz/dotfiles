@@ -1,7 +1,7 @@
 return {
     {
         "lukas-reineke/indent-blankline.nvim",
-        tag = "v3.9.0",
+        tag = "v3.11.1",
         main = "ibl",
         opts = {
             indent = {
