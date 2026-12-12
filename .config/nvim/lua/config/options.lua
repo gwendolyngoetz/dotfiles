@@ -72,3 +72,9 @@ vim.opt.listchars = { -- NOTE: using `vim.opt` instead of `vim.o` to pass rich o
 }
 
 vim.o.winborder = settings.ui.border
+
+-- Show notifications in UI2's temporary message window.
+vim.opt.messagesopt:append("timeout:3000")
+require("vim._core.ui2").enable({
+    msg = { targets = "msg" },
+})

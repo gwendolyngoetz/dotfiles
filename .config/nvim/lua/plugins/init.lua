@@ -7,6 +7,9 @@ return {
     },
     {
         "j-hui/fidget.nvim",
-        opts = {},
+        opts = {
+            -- Keep LSP progress clear of UI2's bottom-right messages.
+            notification = { window = { align = "top" } },
+        },
     },
 }
