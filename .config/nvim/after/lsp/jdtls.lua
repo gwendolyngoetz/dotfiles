@@ -22,7 +22,7 @@ return {
         -- One workspace per project, keyed on the full root path so two projects
         -- with the same directory name don't share index data.
         local root = config.root_dir or vim.fn.getcwd()
-        local data_dir = vim.fn.stdpath("cache") .. "/jdtls/workspace/" .. root:gsub("[/\\:]", "%%")
+        local data_dir = vim.fs.joinpath(vim.fn.stdpath("cache"), "jdtls", "workspace", vim.fs.slug(root))
 
         local cmd = { "jdtls", "-data", data_dir }
 
