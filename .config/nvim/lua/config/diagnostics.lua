@@ -3,7 +3,13 @@ local icons = settings.icons
 
 ---@type vim.diagnostic.Opts
 local diagnostic_config = {
-    virtual_text = true,
+    virtual_text = {
+        current_line = false,
+    },
+    virtual_lines = {
+        current_line = true,
+        overflow = "wrap",
+    },
     update_in_insert = true,
     underline = true,
     severity_sort = true,
