@@ -42,6 +42,7 @@ Rectangle {
             return 3;
         }
 
+        const seen = new Set();
         return DesktopEntries.applications.values
             .filter(e => !e.noDisplay)
             .filter(e => {
@@ -59,7 +60,16 @@ Rectangle {
                     if (d !== 0) return d;
                 }
 
-                return a.name.localeCompare(b.name, undefined, { sensitivity: "base" });
+                return a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
+                    || a.id.localeCompare(b.id);
+            })
+            .filter(e => {
+                // Different desktop IDs can launch the same app. Match first so
+                // keywords from either shortcut still find it.
+                const key = JSON.stringify([e.name, e.command, e.workingDirectory, e.runInTerminal]);
+                if (seen.has(key)) return false;
+                seen.add(key);
+                return true;
             });
     }
 

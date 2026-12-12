@@ -67,6 +67,8 @@ every side, for the shadow.
 - **Matching** – every whitespace-separated token of the query must match the name, generic name,
   comment, categories or keywords of an entry. Exact names come first, then names starting with the
   query, names containing it and the rest, each sorted by name. The first three are the cards.
+- **Duplicate shortcuts** – entries with the same name, command, working directory and terminal setting
+  share one result. Keywords from either shortcut still work.
 - **Icons** – from the desktop entry: the icon theme or a file. Without one, two letters of the name on a
   colored tile.
 - **Keys** – the arrows move between the cards and the list; Tab / Ctrl-n / Ctrl-p / PgUp / PgDn /
