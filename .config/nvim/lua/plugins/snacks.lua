@@ -12,7 +12,11 @@ return {
                 explorer = {
                     hidden = true,
                     exclude = { "**/.git", "**/.DS_Store", "**/thumbs.db", "**/node_modules" },
-                    layout = { layout = { width = 32, min_width = 32 } },
+                    layout = {
+                        hidden = { "input" },
+                        auto_hide = { "input" },
+                        layout = { width = 32, min_width = 32 },
+                    },
                     win = { list = { keys = { ["-"] = "explorer_up" } } },
                     icons = {
                         files = icons.files,
