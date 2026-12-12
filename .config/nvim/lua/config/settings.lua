@@ -1,6 +1,18 @@
 local M = {}
 
+M.directory_excludes = {
+    [".git"] = true,
+    [".DS_Store"] = true,
+    ["thumbs.db"] = true,
+    node_modules = true,
+}
+
 M.icons = {
+    files = {
+        dir = "",
+        dir_open = "",
+        file = "󰈙",
+    },
     git = {
         add = "▎",
         change = "▎",
@@ -8,6 +20,11 @@ M.icons = {
         delete = "󰐊",
         topdelete = "󰐊",
         branch = "",
+        staged = "",
+        unmerged = "",
+        renamed = "➜",
+        untracked = "",
+        ignored = "",
     },
     indent = {
         blankline_char = "▏",

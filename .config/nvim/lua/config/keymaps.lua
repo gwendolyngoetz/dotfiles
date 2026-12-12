@@ -50,14 +50,5 @@ vim.keymap.set("v", ">", ">gv", { desc = "Indent" })
 vim.keymap.set("n", "<leader>m", vim.diagnostic.open_float, { desc = "Show diagnostic float" })
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostic location list" })
 
--- Directory browser
-vim.keymap.set("n", "<leader>e", function()
-    if vim.bo.filetype ~= "directory" then
-        vim.cmd.edit(".")
-    elseif vim.fn.bufnr("#") ~= -1 then
-        vim.cmd.buffer("#")
-    else
-        vim.cmd.enew()
-    end
-end, { desc = "Toggle directory browser" })
+-- Native directory browser
 vim.keymap.set("n", "-", "<Plug>(nvim-dir-up)", { desc = "Open parent directory" })

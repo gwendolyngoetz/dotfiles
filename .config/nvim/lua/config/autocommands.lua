@@ -17,7 +17,7 @@ vim.filetype.add({
 autocmd("User", {
     pattern = "DirReadPost",
     callback = function(ev)
-        local hidden = { [".git"] = true, [".DS_Store"] = true, ["thumbs.db"] = true, node_modules = true }
+        local hidden = require("config.settings").directory_excludes
         local entries = vim.api.nvim_buf_get_lines(ev.buf, 0, -1, false)
         local visible = vim.tbl_filter(function(entry)
             return not hidden[entry:gsub("/$", "")]

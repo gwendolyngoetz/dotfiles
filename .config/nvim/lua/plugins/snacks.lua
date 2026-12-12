@@ -1,12 +1,46 @@
+local settings = require("config.settings")
+local icons = settings.icons
+
 return {
     "folke/snacks.nvim",
     lazy = false,
     priority = 1000,
     ---@type snacks.Config
     opts = {
-        picker = {},
+        picker = {
+            sources = {
+                explorer = {
+                    hidden = true,
+                    exclude = vim.tbl_map(function(name)
+                        return "**/" .. name
+                    end, vim.tbl_keys(settings.directory_excludes)),
+                    layout = { layout = { width = 32, min_width = 32 } },
+                    icons = {
+                        files = icons.files,
+                        git = {
+                            added = vim.trim(icons.diff.added),
+                            deleted = vim.trim(icons.diff.removed),
+                            modified = vim.trim(icons.diff.modified),
+                            staged = icons.git.staged,
+                            unmerged = icons.git.unmerged,
+                            renamed = icons.git.renamed,
+                            untracked = icons.git.untracked,
+                            ignored = icons.git.ignored,
+                        },
+                    },
+                },
+            },
+        },
     },
     keys = {
+        {
+            "<leader>e",
+            function()
+                Snacks.picker.explorer()
+            end,
+            desc = "Toggle file explorer",
+        },
+
         -- find
         {
             "<leader>ff",
