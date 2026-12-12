@@ -7,8 +7,7 @@ import qs
 import qs.notifications
 
 // Notification daemon: a layer-shell overlay in the top-right corner of NotificationConfig.monitor with
-// a card per app, critical ones first, then the newest. Only one daemon can own
-// org.freedesktop.Notifications, so dunst must not be running.
+// a card per app, critical ones first, then the newest.
 PanelWindow {
     id: root
 

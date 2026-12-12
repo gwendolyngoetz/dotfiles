@@ -74,8 +74,7 @@ every side, for the shadow.
 
 ## Notifications
 
-Only one process can own `org.freedesktop.Notifications`, so dunst must not be started alongside it
-(sway's `start-dunst.sh`).
+Quickshell needs exclusive access to the D-Bus name `org.freedesktop.Notifications`.
 
 - **Placement** – a layer-shell overlay on `Config.leftOutput` (first screen when absent), 16px from the
   top-right corner. Critical ones are on top, then the newest.
@@ -109,5 +108,5 @@ Only one process can own `org.freedesktop.Notifications`, so dunst must not be s
 - Weather needs `OPENWEATHERMAP_*` and AirQuality `AIRNOW_API_*` in the environment (both
   come from `~/.private-env` via `.profile`).
 - The vault needs `pass-otp` and `wl-clipboard`; its `notify-send` calls land in the notification daemon here.
-- Notifications: stop dunst first (`start-dunst.sh` in the sway config), or the server cannot
-  claim the D-Bus name; `qs log` shows the failure.
+- If `qs log` reports that Quickshell cannot claim the notification D-Bus name, stop any other
+  notification daemon and restart Quickshell.

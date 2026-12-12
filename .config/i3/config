@@ -13,9 +13,7 @@ bindsym $mod+Return exec --no-startup-id alacritty
 bindsym $mod+Shift+q kill
 bindsym button2 kill
 
-# start rofi (a program launcher)
-# quickshell launcher; swap back to rofi by uncommenting the next line and removing the qs one
-#bindsym $mod+d exec --no-startup-id "rofi -modi drun -show drun -sidebar-mode -show-icons"
+# quickshell launcher
 bindsym $mod+d exec --no-startup-id "qs ipc call launcher toggle"
 
 # play/pause spotify
@@ -142,12 +140,10 @@ client.background          $black
 # apps
 bindsym $mod+minus exec --no-startup-id alacritty
 bindsym $mod+backslash exec --no-startup-id firefox
-bindsym $mod+s exec --no-startup-id flameshot gui
 bindsym $mod+e exec --no-startup-id thunar
 bindsym $mod+c exec --no-startup-id calendarwidget
 
-# quickshell bar; swap back to polybar by uncommenting the next line and removing the quickshell one
-#exec_always --no-startup-id ~/.config/polybar/launch.sh &
+# quickshell bar
 exec_always --no-startup-id ~/.config/quickshell/launch.sh
 
 # i3-gaps
@@ -201,7 +197,7 @@ for_window [class="calendarwidget"] floating enable sticky enable border disable
 for_window [class="calculatorwidget"] floating enable sticky enable border disable
 for_window [class="(?i)thunderbird" window_type="dialog"] floating enable border normal 
 
-# quickshell launcher (rofi replacement) is a plain window; float it without decoration
+# Float the quickshell launcher without decoration
 for_window [class="(?i)quickshell" title="^launcher$"] floating enable, border none, sticky enable
 
 # default workspace assignments
@@ -220,7 +216,6 @@ no_focus [title="^Microsoft Teams - * | Microsoft Teams"]
 exec_always --no-startup-id xset s off
 exec_always --no-startup-id xset dpms 0 0 3600
 exec_always --no-startup-id feh --no-fehbg --bg-scale ~/.config/i3/wallpaper/black.jpg
-exec_always --no-startup-id "~/.config/i3/scripts/start-dunst.sh"
 exec --no-startup-id ~/src/github/system-repos/streamdeck-ui/start.sh
 exec --no-startup-id solaar --window hide
 exec --no-startup-id "~/.config/i3/scripts/load-workspaces.sh"

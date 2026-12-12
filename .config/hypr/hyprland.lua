@@ -103,8 +103,6 @@ hl.bind(mod .. " + SHIFT + Q", hl.dsp.window.close())
 -- so it is intentionally not ported.
 
 -- start the launcher
--- quickshell launcher; swap back to rofi by uncommenting the next line and removing the qs one
---hl.bind(mod .. " + D", hl.dsp.exec_cmd("rofi -modi drun -show drun -sidebar-mode -show-icons"))
 hl.bind(mod .. " + D", hl.dsp.exec_cmd("qs ipc call launcher toggle"))
 
 -- play/pause spotify (scripts are WM-agnostic, reused from the i3 dir)
@@ -177,9 +175,6 @@ hl.bind(mod .. " + O", hl.dsp.window.resize({ x = 10, y = 0, relative = true }))
 -- apps
 hl.bind(mod .. " + minus", hl.dsp.exec_cmd("alacritty"))
 hl.bind(mod .. " + backslash", hl.dsp.exec_cmd("firefox"))
--- flameshot is X11-specific (unreliable on wlroots); use hyprshot or
--- grim+slurp instead
---hl.bind(mod .. " + S", hl.dsp.exec_cmd("flameshot gui"))
 hl.bind(mod .. " + E", hl.dsp.exec_cmd("thunar"))
 hl.bind(mod .. " + C", hl.dsp.exec_cmd("calendarwidget"))
 
@@ -239,8 +234,7 @@ hl.window_rule({ match = { class = "(?i)xencelabs" }, float = true })
 hl.window_rule({ match = { class = "calendarwidget" }, float = true, pin = true, border_size = 0 })
 hl.window_rule({ match = { class = "calculatorwidget" }, float = true, pin = true, border_size = 0 })
 
--- quickshell launcher (rofi replacement) is a plain window; float it
--- without decoration
+-- Float the quickshell launcher without decoration
 hl.window_rule({
   match = { class = "(?i)quickshell", title = "^launcher$" },
   float = true,
@@ -256,9 +250,6 @@ hl.window_rule({ match = { class = "Spotify" }, workspace = "10 silent" })
 ------------------------------------------------------------
 
 hl.on("hyprland.start", function()
-  -- quickshell bar; swap back to polybar by uncommenting the next line
-  -- and removing the quickshell one
-  --hl.exec_cmd(home .. "/.config/polybar/launch.sh")
   hl.exec_cmd(home .. "/.config/quickshell/launch.sh")
 
   -- i3: xset s off / xset dpms 0 0 3600 are X11-only; use hypridle with
@@ -268,7 +259,6 @@ hl.on("hyprland.start", function()
   -- i3 used feh + wallpaper/black.jpg; misc.background_color covers a
   -- solid color natively, so no wallpaper tool is needed
 
-  -- hl.exec_cmd(home .. "/.config/i3/scripts/start-dunst.sh")
   -- streamdeck-ui's key emulation (pynput) is X11-only
   --hl.exec_cmd(home .. "/src/github/system-repos/streamdeck-ui/start.sh")
   hl.exec_cmd("solaar --window hide")
