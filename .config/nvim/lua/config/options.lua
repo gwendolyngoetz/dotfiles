@@ -9,9 +9,12 @@ vim.opt.cursorline = true
 vim.opt.emoji = false
 vim.opt.expandtab = true
 vim.opt.foldmethod = "expr"
-vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.o.foldexpr = vim.treesitter.foldexpr
 vim.opt.foldlevel = 9999
-vim.opt.foldtext = "v:lua.custom_foldtext()"
+vim.o.foldtext = function()
+    local line = vim.fn.getline(vim.v.foldstart)
+    return " " .. line:gsub("^%s", "")
+end
 vim.opt.fillchars = { eob = " ", fold = " " }
 vim.opt.guifont = "monospace:h17"
 vim.opt.hlsearch = true
@@ -58,17 +61,6 @@ vim.g.python3_host_prog = "/usr/bin/python3"
 -- Let Snacks Explorer handle directory arguments and :edit on directories.
 vim.g.loaded_netrwPlugin = 1
 vim.g.loaded_nvim_dir_plugin = true
-
-function _G.custom_foldtext()
-    local foldicon = ""
-    local line = vim.fn.getline(vim.v.foldstart)
-
-    if line:match("^%s") then
-        return foldicon .. line:sub(2)
-    end
-
-    return foldicon .. " " .. line
-end
 
 --vim.opt.viewoptions:remove("options")
 

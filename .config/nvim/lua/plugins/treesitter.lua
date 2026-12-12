@@ -43,7 +43,7 @@ local config = function(_, opts)
                 vim.treesitter.start(args.buf, lang)
             end
             if not no_indent[lang] then
-                vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+                vim.bo[args.buf].indentexpr = require("nvim-treesitter").indentexpr
             end
         end,
     })

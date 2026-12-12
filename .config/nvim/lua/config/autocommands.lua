@@ -67,11 +67,11 @@ autocmd("LspAttach", {
         map("<leader>ws", picker.lsp_workspace_symbols, "Workspace symbols")
 
         if client:supports_method("textDocument/foldingRange") then
-            local win = vim.fn.bufwinid(ev.buf)
-            if win ~= -1 then
-                vim.wo[win][0].foldmethod = "expr"
-                vim.wo[win][0].foldexpr = "v:lua.vim.lsp.foldexpr()"
-            end
+            -- LspAttach runs in the attached buffer's context, even when ev.win shows another buffer.
+            local win = vim.wo[0][0]
+            win.foldmethod = "expr"
+            win.foldexpr = vim.lsp.foldexpr
+            win.foldtext = vim.lsp.foldtext
         end
     end,
 })
