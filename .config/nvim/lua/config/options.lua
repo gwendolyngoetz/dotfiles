@@ -55,8 +55,9 @@ vim.g.loaded_ruby_provider = 0
 vim.g.loaded_node_provider = 0
 vim.g.python3_host_prog = "/usr/bin/python3"
 
--- Let Neovim's built-in directory browser handle local directories.
+-- Let Snacks Explorer handle directory arguments and :edit on directories.
 vim.g.loaded_netrwPlugin = 1
+vim.g.loaded_nvim_dir_plugin = true
 
 function _G.custom_foldtext()
     local foldicon = ""

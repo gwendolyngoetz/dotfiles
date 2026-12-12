@@ -49,6 +49,3 @@ vim.keymap.set("v", ">", ">gv", { desc = "Indent" })
 -- Diagnostics
 vim.keymap.set("n", "<leader>m", vim.diagnostic.open_float, { desc = "Show diagnostic float" })
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostic location list" })
-
--- Native directory browser
-vim.keymap.set("n", "-", "<Plug>(nvim-dir-up)", { desc = "Open parent directory" })
