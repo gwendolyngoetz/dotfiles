@@ -12,7 +12,7 @@ Quickshell (0.3.1) rail, sidecar, app launcher and notification daemon for sway.
 | `Theme.qml` | design tokens of the rail, popovers, sidecar, launcher and notifications |
 | `services/` | singletons behind them: time, workspaces, system stats, weather, air quality, vault, audio, Spotify, the open popover |
 | `widgets/` | shared pieces: text styles, stroke icons, buttons, panels, app icons or letters, stat tiles, the Spotify player |
-| `rail/` | the rail on `Config.leftOutput` and its Vault, Volume, Controls, Tray and Spotify popovers; the one on `Config.rightOutput` has only the clock and workspaces |
+| `rail/` | the rail on `Config.leftOutput` and its Vault, Volume, Controls, Tray and Spotify popovers; the one on `Config.rightOutput` has only the clock and workspaces. Each rail lists its own output's workspaces, or both when the other rail is missing |
 | `sidecar/` | the sidecar on `Config.rightOutput`: cards over a drawn landscape (`*.svg`) |
 | `launcher/` | the app launcher: search field, three cards, list |
 | `notifications/Notifications.qml` | the notification daemon: `NotificationServer`, the stack of cards, "Clear all" |

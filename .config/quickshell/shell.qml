@@ -20,6 +20,9 @@ ShellRoot {
     // the rail moves to whatever screen is left while its own is off
     readonly property ShellScreen railScreen: screensNamed(Config.leftOutput)[0] ?? Quickshell.screens[0] ?? null
 
+    // the right monitor's rail shows its workspaces; without one the rail with the popovers shows both
+    readonly property var rightRailScreens: screensNamed(Config.rightOutput).filter(s => s !== railScreen)
+
     Variants {
         model: root.railScreen === null ? [] : [root.railScreen]
 
@@ -28,7 +31,10 @@ ShellRoot {
 
             required property ShellScreen modelData
 
-            Rail { screen: left.modelData }
+            Rail {
+                screen: left.modelData
+                showRight: root.rightRailScreens.length === 0
+            }
 
             PopoverLayer { railScreen: left.modelData }
         }
@@ -36,12 +42,13 @@ ShellRoot {
 
     // not while the rail with the popovers is on that screen
     Variants {
-        model: root.screensNamed(Config.rightOutput).filter(s => s !== root.railScreen)
+        model: root.rightRailScreens
 
         delegate: Rail {
             required property ShellScreen modelData
             screen: modelData
             hasPopovers: false
+            showLeft: false
         }
     }
 
